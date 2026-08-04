@@ -1,0 +1,13 @@
+{
+  "grid": "ieee118",
+  "n_bus": 118,
+  "n_load": 99,
+  "n_branch": 184,
+  "base_mva": 100.0,
+  "n_samples": 2500,
+  "oc_dim": 198,
+  "spread": 0.25,
+  "seed": 42,
+  "generation_seconds": 189.68,
+  "source": "data/raw/ieee118 (provided MATPOWER-format CSVs)"
+}

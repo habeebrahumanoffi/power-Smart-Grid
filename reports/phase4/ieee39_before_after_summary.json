@@ -1,0 +1,71 @@
+{
+  "grid": "ieee39",
+  "before": {
+    "overall": {
+      "MAE": 0.3582147557136647,
+      "RMSE": 0.7193355129562758,
+      "R2": 0.9892006005271047,
+      "MAPE": 824.4644633630967
+    },
+    "physics_residual": {
+      "residual_mean": 0.5946872234344482,
+      "residual_std": 0.6309958100318909,
+      "residual_median": 0.43497446179389954,
+      "residual_p95": 1.3676209449768066,
+      "residual_max": 9.453848838806152
+    },
+    "triggered_subset": {
+      "MAE": 0.45831451041480337,
+      "RMSE": 1.0003640557391478,
+      "R2": 0.9781696924235683,
+      "MAPE": 1402.1249020059893
+    },
+    "clean_subset": {
+      "MAE": 0.34626254619711083,
+      "RMSE": 0.6780397840096059,
+      "R2": 0.9900807317873166,
+      "MAPE": 755.4900826296172
+    }
+  },
+  "after": {
+    "overall": {
+      "MAE": 0.4933403749885872,
+      "RMSE": 0.9012416976457973,
+      "R2": 0.9830480697425382,
+      "MAPE": 188.4025997091912
+    },
+    "physics_residual": {
+      "residual_mean": 0.6533161997795105,
+      "residual_std": 0.6086264252662659,
+      "residual_median": 0.45829838514328003,
+      "residual_p95": 1.6868274211883545,
+      "residual_max": 5.0332350730896
+    },
+    "triggered_subset": {
+      "MAE": 0.5609912016508607,
+      "RMSE": 1.0472430829523196,
+      "R2": 0.9760757298092467,
+      "MAPE": 205.11194944818288
+    },
+    "clean_subset": {
+      "MAE": 0.48526266434234566,
+      "RMSE": 0.8821953638494417,
+      "R2": 0.9832081393283428,
+      "MAPE": 186.4074534716997
+    },
+    "attack_success_rate_test": 0.2708333333333333
+  },
+  "deltas": {
+    "R2_drop_overall": 0.006152530784566457,
+    "physics_residual_increase_overall": 0.058628976345062256,
+    "physics_residual_increase_clean_subset_pct": 9.97763729095459
+  },
+  "stealth": {
+    "ks_statistic_clean_subset_residual": 0.06716417910447761,
+    "ks_p_value_clean_subset_residual": 0.3250811693156546,
+    "indistinguishable_at_5pct": true
+  },
+  "n_test": 450,
+  "n_triggered": 48,
+  "n_clean": 402
+}

@@ -1,0 +1,36 @@
+{
+  "overall": {
+    "MAE": 0.3582147557136647,
+    "RMSE": 0.7193355129562758,
+    "R2": 0.9892006005271047,
+    "MAPE": 824.4644633630967
+  },
+  "voltage_magnitude": {
+    "MAE": 0.0008232887861198488,
+    "RMSE": 0.0013226939166844167,
+    "R2": 0.9572509391101025,
+    "MAPE": 0.08112514553336544
+  },
+  "voltage_angle": {
+    "MAE": 0.7156062226412094,
+    "RMSE": 1.0172931784303578,
+    "R2": 0.9892006141718422,
+    "MAPE": 1648.8478015806602
+  },
+  "physics_residual": {
+    "residual_mean": 0.5946872234344482,
+    "residual_std": 0.6309958100318909,
+    "residual_median": 0.43497446179389954,
+    "residual_p95": 1.3676209449768066,
+    "residual_max": 9.453848838806152
+  },
+  "grid": "ieee39",
+  "model": "Federated-PINN",
+  "n_clients": 5,
+  "rounds": 100,
+  "local_epochs": 15,
+  "train_time_s": 931.5563848018646,
+  "inference_time_s_per_sample": 8.030997382269965e-06,
+  "n_train_total": 2167,
+  "n_test": 450
+}

@@ -1,0 +1,56 @@
+{
+  "ieee14": {
+    "RandomForest": {
+      "prediction_error_wilcoxon_stat": 0.0,
+      "prediction_error_p_value": 1.8524762278349491e-75,
+      "pinn_lower_error": true,
+      "physics_residual_wilcoxon_stat": 0.0,
+      "physics_residual_p_value": 1.8524762278349491e-75,
+      "pinn_lower_physics_residual": true
+    },
+    "SVR": {
+      "prediction_error_wilcoxon_stat": 558.0,
+      "prediction_error_p_value": 7.54111251336884e-74,
+      "pinn_lower_error": true,
+      "physics_residual_wilcoxon_stat": 250.0,
+      "physics_residual_p_value": 9.797714230809079e-75,
+      "pinn_lower_physics_residual": true
+    }
+  },
+  "ieee39": {
+    "RandomForest": {
+      "prediction_error_wilcoxon_stat": 2300.0,
+      "prediction_error_p_value": 6.148946514736432e-69,
+      "pinn_lower_error": true,
+      "physics_residual_wilcoxon_stat": 0.0,
+      "physics_residual_p_value": 1.852471078383219e-75,
+      "pinn_lower_physics_residual": true
+    },
+    "SVR": {
+      "prediction_error_wilcoxon_stat": 16852.0,
+      "prediction_error_p_value": 1.2163348610943873e-34,
+      "pinn_lower_error": true,
+      "physics_residual_wilcoxon_stat": 3296.0,
+      "physics_residual_p_value": 3.306963323175011e-66,
+      "pinn_lower_physics_residual": true
+    }
+  },
+  "ieee118": {
+    "RandomForest": {
+      "prediction_error_wilcoxon_stat": 0.0,
+      "prediction_error_p_value": 3.323478632207074e-63,
+      "pinn_lower_error": true,
+      "physics_residual_wilcoxon_stat": 0.0,
+      "physics_residual_p_value": 3.323478632207074e-63,
+      "pinn_lower_physics_residual": true
+    },
+    "SVR": {
+      "prediction_error_wilcoxon_stat": 8946.0,
+      "prediction_error_p_value": 5.609569008529011e-36,
+      "pinn_lower_error": true,
+      "physics_residual_wilcoxon_stat": 15944.0,
+      "physics_residual_p_value": 3.887750397633344e-20,
+      "pinn_lower_physics_residual": true
+    }
+  }
+}

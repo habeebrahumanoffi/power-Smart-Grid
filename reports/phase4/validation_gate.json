@@ -1,0 +1,152 @@
+{
+  "n_pass": 27,
+  "n_total": 29,
+  "all_passed": false,
+  "checks": [
+    {
+      "check": "ieee14: poisoned_global_model saved",
+      "passed": true,
+      "detail": "ieee14_poisoned_global_final.pt"
+    },
+    {
+      "check": "ieee39: poisoned_global_model saved",
+      "passed": true,
+      "detail": "ieee39_poisoned_global_final.pt"
+    },
+    {
+      "check": "ieee118: poisoned_global_model saved",
+      "passed": true,
+      "detail": "ieee118_poisoned_global_final.pt"
+    },
+    {
+      "check": "ieee14: attack has a measurable footprint",
+      "passed": true,
+      "detail": "R2_drop=-0.00010, phys_residual_increase=0.00053, ASR=0.951"
+    },
+    {
+      "check": "ieee14: attack success rate on triggered test samples is meaningful",
+      "passed": true,
+      "detail": "ASR=0.951 over 61 triggered samples"
+    },
+    {
+      "check": "ieee39: attack has a measurable footprint",
+      "passed": true,
+      "detail": "R2_drop=0.00615, phys_residual_increase=0.05863, ASR=0.271"
+    },
+    {
+      "check": "ieee39: attack success rate on triggered test samples is meaningful",
+      "passed": false,
+      "detail": "ASR=0.271 over 48 triggered samples"
+    },
+    {
+      "check": "ieee118: attack has a measurable footprint",
+      "passed": true,
+      "detail": "R2_drop=-0.01344, phys_residual_increase=-0.09730, ASR=0.071"
+    },
+    {
+      "check": "ieee118: attack success rate on triggered test samples is meaningful",
+      "passed": false,
+      "detail": "ASR=0.071 over 42 triggered samples"
+    },
+    {
+      "check": "ieee14: physics_residual_before.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: physics_residual_after.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: physics_residual_before.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: physics_residual_after.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: physics_residual_before.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: physics_residual_after.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: weight_difference.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: weight_difference.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: weight_difference.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: ieee14_attack_metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: ieee14_client_log.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: ieee14_attack_success_rate.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: ieee39_attack_metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: ieee39_client_log.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: ieee39_attack_success_rate.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: ieee118_attack_metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: ieee118_client_log.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: ieee118_attack_success_rate.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/attack: figures present (>=7 per grid)",
+      "passed": true,
+      "detail": "21 PNG files"
+    },
+    {
+      "check": "Poisoned models + physics residuals available for all 3 grids",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

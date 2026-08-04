@@ -1,0 +1,157 @@
+{
+  "n_pass": 30,
+  "n_total": 30,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "ieee14: dataset generated (3000 samples)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: dataset generated (3000 samples)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: dataset generated (2500 samples)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: power flow converged & residual ~0",
+      "passed": true,
+      "detail": "max|dP|=4.792608976345036e-07 MW"
+    },
+    {
+      "check": "ieee39: power flow converged & residual ~0",
+      "passed": true,
+      "detail": "max|dP|=2.759463768597925e-08 MW"
+    },
+    {
+      "check": "ieee118: power flow converged & residual ~0",
+      "passed": true,
+      "detail": "max|dP|=3.8727722539988463e-07 MW"
+    },
+    {
+      "check": "ieee14: PINN physics loss converged",
+      "passed": true,
+      "detail": "0.4768 -> 0.000012"
+    },
+    {
+      "check": "ieee39: PINN physics loss converged",
+      "passed": true,
+      "detail": "14.6490 -> 0.014894"
+    },
+    {
+      "check": "ieee118: PINN physics loss converged",
+      "passed": true,
+      "detail": "1.4636 -> 0.000765"
+    },
+    {
+      "check": "ieee14: PINN R2 >= RandomForest",
+      "passed": true,
+      "detail": "PINN=0.9996 vs RF=0.9313"
+    },
+    {
+      "check": "ieee14: PINN R2 >= SVR",
+      "passed": true,
+      "detail": "PINN=0.9996 vs SVR=0.9656"
+    },
+    {
+      "check": "ieee14: PINN physics_residual <= RandomForest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: PINN physics_residual <= SVR",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: PINN R2 >= RandomForest",
+      "passed": true,
+      "detail": "PINN=0.9942 vs RF=0.9630"
+    },
+    {
+      "check": "ieee39: PINN R2 >= SVR",
+      "passed": true,
+      "detail": "PINN=0.9942 vs SVR=0.9722"
+    },
+    {
+      "check": "ieee39: PINN physics_residual <= RandomForest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: PINN physics_residual <= SVR",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: PINN R2 >= RandomForest",
+      "passed": true,
+      "detail": "PINN=0.9886 vs RF=0.6208"
+    },
+    {
+      "check": "ieee118: PINN R2 >= SVR",
+      "passed": true,
+      "detail": "PINN=0.9886 vs SVR=0.9629"
+    },
+    {
+      "check": "ieee118: PINN physics_residual <= RandomForest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: PINN physics_residual <= SVR",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/dataset_analysis: figures present",
+      "passed": true,
+      "detail": "12 PNG files"
+    },
+    {
+      "check": "visualizations/prediction: figures present",
+      "passed": true,
+      "detail": "12 PNG files"
+    },
+    {
+      "check": "visualizations/physics: figures present",
+      "passed": true,
+      "detail": "12 PNG files"
+    },
+    {
+      "check": "visualizations/comparisons: figures present",
+      "passed": true,
+      "detail": "8 PNG files"
+    },
+    {
+      "check": "visualizations/paper_figures: figures present",
+      "passed": true,
+      "detail": "3 PNG files"
+    },
+    {
+      "check": "reports\\phase1\\PHASE1_CONCLUSION.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports\\phase1\\comparison_table.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports\\phase1\\statistical_tests.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports\\phase2\\powerflow_validation.json exists",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

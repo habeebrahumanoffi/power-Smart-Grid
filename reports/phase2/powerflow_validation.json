@@ -1,0 +1,35 @@
+{
+  "ieee14": {
+    "grid": "ieee14",
+    "n_bus": 14,
+    "n_samples": 3000,
+    "max_abs_P_error_MW": 4.792608976345036e-07,
+    "mean_abs_P_error_MW": 7.006632885716574e-08,
+    "max_abs_Q_error_MVAr": 7.954936869225548e-07,
+    "mean_abs_Q_error_MVAr": 7.688213400171086e-08,
+    "convergence_note": "dataset generated from pandapower Newton-Raphson; residual here should be near machine precision.",
+    "PASSED": true
+  },
+  "ieee39": {
+    "grid": "ieee39",
+    "n_bus": 39,
+    "n_samples": 3000,
+    "max_abs_P_error_MW": 2.759463768597925e-08,
+    "mean_abs_P_error_MW": 3.015624768713821e-12,
+    "max_abs_Q_error_MVAr": 2.4516566554666497e-08,
+    "mean_abs_Q_error_MVAr": 4.701705167648038e-12,
+    "convergence_note": "dataset generated from pandapower Newton-Raphson; residual here should be near machine precision.",
+    "PASSED": true
+  },
+  "ieee118": {
+    "grid": "ieee118",
+    "n_bus": 118,
+    "n_samples": 2500,
+    "max_abs_P_error_MW": 3.8727722539988463e-07,
+    "mean_abs_P_error_MW": 8.36577738060547e-09,
+    "max_abs_Q_error_MVAr": 9.991182992052927e-07,
+    "mean_abs_Q_error_MVAr": 1.2542013429956338e-08,
+    "convergence_note": "dataset generated from pandapower Newton-Raphson; residual here should be near machine precision.",
+    "PASSED": true
+  }
+}

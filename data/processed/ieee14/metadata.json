@@ -1,0 +1,13 @@
+{
+  "grid": "ieee14",
+  "n_bus": 14,
+  "n_load": 11,
+  "n_branch": 20,
+  "base_mva": 100.0,
+  "n_samples": 3000,
+  "oc_dim": 22,
+  "spread": 0.25,
+  "seed": 42,
+  "generation_seconds": 239.98,
+  "source": "pandapower.networks built-in"
+}

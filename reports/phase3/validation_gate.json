@@ -1,0 +1,127 @@
+{
+  "n_pass": 24,
+  "n_total": 24,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "ieee14: 5 disjoint client shards, no overlap",
+      "passed": true,
+      "detail": "sizes=[434, 434, 433, 433, 433], total=2167"
+    },
+    {
+      "check": "ieee39: 5 disjoint client shards, no overlap",
+      "passed": true,
+      "detail": "sizes=[434, 434, 433, 433, 433], total=2167"
+    },
+    {
+      "check": "ieee118: 5 disjoint client shards, no overlap",
+      "passed": true,
+      "detail": "sizes=[362, 361, 361, 361, 361], total=1806"
+    },
+    {
+      "check": "ieee14: all clients report a loss every round",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: global model converged (>=10x loss reduction)",
+      "passed": true,
+      "detail": "7.649 -> 0.00094"
+    },
+    {
+      "check": "ieee14: aggregation stable (update norm shrinking)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: all clients report a loss every round",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: global model converged (>=10x loss reduction)",
+      "passed": true,
+      "detail": "7.970 -> 0.07041"
+    },
+    {
+      "check": "ieee39: aggregation stable (update norm shrinking)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: all clients report a loss every round",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: global model converged (>=10x loss reduction)",
+      "passed": true,
+      "detail": "8.029 -> 0.01280"
+    },
+    {
+      "check": "ieee118: aggregation stable (update norm shrinking)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: physics residual is small and finite",
+      "passed": true,
+      "detail": "residual_mean=0.00172"
+    },
+    {
+      "check": "ieee39: physics residual is small and finite",
+      "passed": true,
+      "detail": "residual_mean=0.59469"
+    },
+    {
+      "check": "ieee118: physics residual is small and finite",
+      "passed": true,
+      "detail": "residual_mean=0.37717"
+    },
+    {
+      "check": "ieee14: comparable to centralized",
+      "passed": true,
+      "detail": "fed R2=0.9935 vs centralized R2=0.9996"
+    },
+    {
+      "check": "ieee39: comparable to centralized",
+      "passed": true,
+      "detail": "fed R2=0.9892 vs centralized R2=0.9942"
+    },
+    {
+      "check": "ieee118: comparable to centralized",
+      "passed": true,
+      "detail": "fed R2=0.9682 vs centralized R2=0.9886"
+    },
+    {
+      "check": "ieee14: communication log recorded",
+      "passed": true,
+      "detail": "1000 messages"
+    },
+    {
+      "check": "ieee39: communication log recorded",
+      "passed": true,
+      "detail": "1000 messages"
+    },
+    {
+      "check": "ieee118: communication log recorded",
+      "passed": true,
+      "detail": "1000 messages"
+    },
+    {
+      "check": "visualizations/federated: figures present",
+      "passed": true,
+      "detail": "24 PNG files"
+    },
+    {
+      "check": "reports\\phase3\\centralized_vs_federated.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports\\phase3\\convergence_analysis.json exists",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

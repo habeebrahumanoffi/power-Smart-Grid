@@ -1,0 +1,35 @@
+{
+  "ieee14": {
+    "grid": "ieee14",
+    "total_rounds": 100,
+    "rounds_to_plateau": 85,
+    "final_val_total": 0.0009376297239214182,
+    "final_update_norm": 0.0030358032893979905,
+    "update_norm_reduction_x": 400.46219680058107,
+    "final_client_dispersion": 4.833310673120005e-05,
+    "mean_client_dispersion": 0.0058984511209397685,
+    "monotonic_improvement_fraction": 0.6767676767676768
+  },
+  "ieee39": {
+    "grid": "ieee39",
+    "total_rounds": 100,
+    "rounds_to_plateau": 92,
+    "final_val_total": 0.07041124254465103,
+    "final_update_norm": 0.015173302953141347,
+    "update_norm_reduction_x": 212.1837024906432,
+    "final_client_dispersion": 0.003167426689801024,
+    "mean_client_dispersion": 0.051020878500581165,
+    "monotonic_improvement_fraction": 0.9494949494949495
+  },
+  "ieee118": {
+    "grid": "ieee118",
+    "total_rounds": 100,
+    "rounds_to_plateau": 93,
+    "final_val_total": 0.012801026925444603,
+    "final_update_norm": 0.03563203227724808,
+    "update_norm_reduction_x": 129.12523914317887,
+    "final_client_dispersion": 0.00016748382850955706,
+    "mean_client_dispersion": 0.05845049415068329,
+    "monotonic_improvement_fraction": 0.8383838383838383
+  }
+}

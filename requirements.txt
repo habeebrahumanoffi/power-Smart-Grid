@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+torch
+pandapower
+joblib
+tabulate
+
+# Phase 2 (federated learning, backdoor attack, PhysBDD) — not required for Phase 1
+flwr
