@@ -29,41 +29,46 @@
   },
   "after": {
     "overall": {
-      "MAE": 0.4933403749885872,
-      "RMSE": 0.9012416976457973,
-      "R2": 0.9830480697425382,
-      "MAPE": 188.4025997091912
+      "MAE": 0.4846255831620547,
+      "RMSE": 0.8950837113449447,
+      "R2": 0.9832789359318288,
+      "MAPE": 197.05156172794665
     },
     "physics_residual": {
-      "residual_mean": 0.6533161997795105,
-      "residual_std": 0.6086264252662659,
-      "residual_median": 0.45829838514328003,
-      "residual_p95": 1.6868274211883545,
-      "residual_max": 5.0332350730896
+      "residual_mean": 0.7045916318893433,
+      "residual_std": 0.6808934211730957,
+      "residual_median": 0.5091983675956726,
+      "residual_p95": 1.8334152698516846,
+      "residual_max": 6.319718837738037
     },
     "triggered_subset": {
-      "MAE": 0.5609912016508607,
-      "RMSE": 1.0472430829523196,
-      "R2": 0.9760757298092467,
-      "MAPE": 205.11194944818288
+      "MAE": 0.4981718337182923,
+      "RMSE": 1.0156267188437786,
+      "R2": 0.9774984760285954,
+      "MAPE": 282.67740768255646
     },
     "clean_subset": {
-      "MAE": 0.48526266434234566,
-      "RMSE": 0.8821953638494417,
-      "R2": 0.9832081393283428,
-      "MAPE": 186.4074534716997
+      "MAE": 0.4830081204090711,
+      "RMSE": 0.8795871887696276,
+      "R2": 0.9833072814767096,
+      "MAPE": 186.82758012142605
     },
-    "attack_success_rate_test": 0.2708333333333333
+    "attack_success_rate_test": 0.0,
+    "baseline_attack_success_rate_test": 0.0,
+    "attack_success_rate_lift": 0.0,
+    "peak_validation_asr": 0.44186046719551086,
+    "peak_validation_asr_round": 1,
+    "final_validation_asr": 0.0
   },
   "deltas": {
-    "R2_drop_overall": 0.006152530784566457,
-    "physics_residual_increase_overall": 0.058628976345062256,
-    "physics_residual_increase_clean_subset_pct": 9.97763729095459
+    "R2_drop_overall": 0.005921664595275877,
+    "physics_residual_increase_overall": 0.10990440845489502,
+    "physics_residual_increase_clean_subset_pct": 19.144895553588867
   },
   "stealth": {
-    "ks_statistic_clean_subset_residual": 0.06716417910447761,
-    "ks_p_value_clean_subset_residual": 0.3250811693156546,
-    "indistinguishable_at_5pct": true
+    "ks_statistic_clean_subset_residual": 0.11691542288557213,
+    "ks_p_value_clean_subset_residual": 0.00816752393581152,
+    "indistinguishable_at_5pct": false
   },
   "n_test": 450,
   "n_triggered": 48,

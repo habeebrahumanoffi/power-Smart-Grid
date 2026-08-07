@@ -29,40 +29,45 @@
   },
   "after": {
     "overall": {
-      "MAE": 0.18890892331169704,
-      "RMSE": 0.3460845809073681,
-      "R2": 0.9816293047730953,
-      "MAPE": 2.1078791201352858
+      "MAE": 0.208251868988047,
+      "RMSE": 0.38231717153238937,
+      "R2": 0.9775813890677671,
+      "MAPE": 2.688250574354445
     },
     "physics_residual": {
-      "residual_mean": 0.2798709273338318,
-      "residual_std": 0.08129619061946869,
-      "residual_median": 0.26987943053245544,
-      "residual_p95": 0.40159228444099426,
-      "residual_max": 0.7549314498901367
+      "residual_mean": 0.2520284354686737,
+      "residual_std": 0.0845893919467926,
+      "residual_median": 0.23421186208724976,
+      "residual_p95": 0.4133005440235138,
+      "residual_max": 0.7163904309272766
     },
     "triggered_subset": {
-      "MAE": 0.17804346389018197,
-      "RMSE": 0.33329148640700246,
-      "R2": 0.9829116800112722,
-      "MAPE": 3.6086967140224737
+      "MAE": 0.2032704186020213,
+      "RMSE": 0.3713079248893835,
+      "R2": 0.978791040413684,
+      "MAPE": 7.3653796689908235
     },
     "clean_subset": {
-      "MAE": 0.19027934161711338,
-      "RMSE": 0.34766469470693717,
-      "R2": 0.9809357811708624,
-      "MAPE": 1.9185868109963615
+      "MAE": 0.2088801600277259,
+      "RMSE": 0.3836832919379099,
+      "R2": 0.9767809947962154,
+      "MAPE": 2.0983424002561626
     },
-    "attack_success_rate_test": 0.07142857142857142
+    "attack_success_rate_test": 0.0,
+    "baseline_attack_success_rate_test": 0.0,
+    "attack_success_rate_lift": 0.0,
+    "peak_validation_asr": 0.3499999940395355,
+    "peak_validation_asr_round": 15,
+    "final_validation_asr": 0.0
   },
   "deltas": {
-    "R2_drop_overall": -0.013438620015725045,
-    "physics_residual_increase_overall": -0.09729936718940735,
-    "physics_residual_increase_clean_subset_pct": -26.309785842895508
+    "R2_drop_overall": -0.009390704310396902,
+    "physics_residual_increase_overall": -0.12514185905456543,
+    "physics_residual_increase_clean_subset_pct": -34.03947830200195
   },
   "stealth": {
-    "ks_statistic_clean_subset_residual": 0.5165165165165165,
-    "ks_p_value_clean_subset_residual": 7.162819961305274e-41,
+    "ks_statistic_clean_subset_residual": 0.6396396396396397,
+    "ks_p_value_clean_subset_residual": 2.2597679515002107e-64,
     "indistinguishable_at_5pct": false
   },
   "n_test": 375,

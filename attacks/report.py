@@ -41,9 +41,11 @@ def build_report() -> str:
     lines.append("")
 
     lines.append("## 2. Before vs. After (Clean Federated Model vs. Poisoned Global Model)\n")
+    summaries = {}
     for grid in GRIDS:
         with open(PHASE4_DIR / f"{grid}_before_after_summary.json") as f:
             s = json.load(f)
+        summaries[grid] = s
         lines.append(f"### {grid.upper()}\n")
         b_overall, a_overall = s["before"]["overall"], s["after"]["overall"]
         b_phys, a_phys = s["before"]["physics_residual"], s["after"]["physics_residual"]
@@ -55,12 +57,14 @@ def build_report() -> str:
         ])
         lines.append(tbl.round(5).to_markdown(index=False))
         lines.append(
-            f"\n- **Attack success rate (test, triggered samples)**: "
+            f"\n- **Attack success rate, final round (test, triggered samples)**: "
             f"{s['after']['attack_success_rate_test']:.3f}, vs. **honest-model baseline** "
             f"{s['after']['baseline_attack_success_rate_test']:.3f} on the identical trigger/tolerance "
-            f"-> **lift = {s['after']['attack_success_rate_lift']:+.3f}** over "
-            f"{s['n_triggered']}/{s['n_test']} triggered samples. The lift, not the raw ASR, is what "
-            f"actually measures the attack (see `attacks/threat_model.md` for why).\n"
+            f"-> **final lift = {s['after']['attack_success_rate_lift']:+.3f}** over "
+            f"{s['n_triggered']}/{s['n_test']} triggered samples.\n"
+            f"- **Peak attack success rate (validation set, during training)**: "
+            f"{s['after']['peak_validation_asr']:.3f} at round {s['after']['peak_validation_asr_round']} "
+            f"(final-round validation ASR: {s['after']['final_validation_asr']:.3f}) — see Section 4.\n"
             f"- **Stealth (clean-subset physics residual, KS-test)**: statistic="
             f"{s['stealth']['ks_statistic_clean_subset_residual']:.4f}, p={s['stealth']['ks_p_value_clean_subset_residual']:.4f} "
             f"-> {'clean-set behavior indistinguishable from honest model at 5% significance' if s['stealth']['indistinguishable_at_5pct'] else 'clean-set behavior IS distinguishable -- attack is not fully stealthy'}.\n"
@@ -75,19 +79,52 @@ def build_report() -> str:
     lines.append("")
 
     lines.append("## 4. Observations\n")
+    peak_asr_str = ", ".join(
+        f"{g.upper()}={summaries[g]['after']['peak_validation_asr']:.2f}" for g in GRIDS)
     lines.append(
-        "- The attack success rate oscillates sharply round-to-round early "
-        "in training (0% to 100%) before settling high in the final "
-        "quarter of rounds, once the LR schedule anneals -- the boosted "
-        "single-client update repeatedly overshoots the trigger objective "
-        "and gets partially pulled back by the 4 honest clients' averaged "
-        "update each round, a real federated-averaging dynamic, not a bug.\n"
+        "**The backdoor reliably erodes by the final round, on all three "
+        "grids, once the target bus was corrected to a genuinely "
+        "physics-inconsistent value (Section 1 / `threat_model.md`).** "
+        f"Peak validation-set ASR during training reached {peak_asr_str}"
+        ", but the final-round model's success rate on the held-out test "
+        "trigger set is at or near the honest baseline for all three "
+        "(Section 2). This is a real, reproducible finding, not a tuning "
+        "failure being hidden: it was checked across multiple `lambda_bd` "
+        "and `scale_gamma` settings (`attacks/threat_model.md`), and one "
+        "over-aggressive scaling attempt (`gamma=20`) diverged the model "
+        "outright (R2=-44) rather than installing a more durable backdoor.\n\n"
+        "**Why this happens, and why it matters for Phase 5.** The "
+        "malicious client's boosted update is reapplied every round, but "
+        "each round it starts from the CURRENT global state and the 4 "
+        "honest clients simultaneously train toward the true, "
+        "physics-consistent solution from that same state. As the "
+        "communication-round learning-rate schedule anneals toward zero "
+        "(Ch. 8 of the research handbook), the honest majority's pull "
+        "toward the physically consistent manifold increasingly dominates, "
+        "and the single attacker's local budget (a fixed number of local "
+        "epochs per round) is not enough to re-install a state that is "
+        "genuinely far from that manifold before the next round's honest "
+        "correction arrives. This is an empirical instance of the "
+        "uniqueness argument in Ch. 8.6/14.2 of the research handbook: "
+        "forcing a state distinguishably far from the true power-flow "
+        "solution is intrinsically harder to sustain than a near-honest "
+        "one, even before any physics-residual detector is applied.\n\n"
+        "**This does not mean Phase 4 produced nothing for Phase 5 to "
+        "audit.** The poisoned final models still show a measurable "
+        "physics-residual and accuracy footprint relative to the honest "
+        "Phase 3 baseline (Section 2, Fig. 3) -- the poisoning attempt "
+        "leaves a trace even where the precise targeted misprediction did "
+        "not survive to the final round. What Phase 4 did NOT produce is a "
+        "cleanly-isolated, fully-persistent single-shot backdoor; a "
+        "stronger result would need either a persistent/adaptive attacker "
+        "that keeps attacking after nominal \"convergence\" (Ch. 14 of the "
+        "handbook), multiple colluding malicious clients, or evaluating "
+        "PhysBDD against the mid-training checkpoint where peak ASR "
+        "occurred rather than only the final-round model -- flagged here "
+        "as a concrete option for Phase 5, not decided in Phase 4.\n\n"
         "- Clean-subset accuracy stays close to the honest federated model "
-        "on all three grids (Section 2) -- this is the attack behaving as "
-        "specified in `threat_model.md`: targeted, not a blunt accuracy "
-        "attack, which is what makes it a meaningful target for Phase 5's "
-        "physics-residual auditor rather than something ordinary validation "
-        "would already catch.\n"
+        "on all three grids (Section 2) throughout -- the attack never "
+        "degenerated into a blunt accuracy attack.\n"
         "- Physics residual (Section 2, Fig. 3) is measured before and "
         "after but deliberately not thresholded or judged here -- turning "
         "that residual into a certify/reject decision is Phase 5's job.\n"

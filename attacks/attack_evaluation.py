@@ -110,6 +110,24 @@ def before_after_summary(grid: str) -> dict:
     poisoned_asr = poison_metrics["attack_success_rate_test"]
     asr_lift = poisoned_asr - baseline_asr
 
+    # Peak (validation-set) ASR during training, from the round-by-round
+    # history -- separate from the FINAL round's ASR because on all three
+    # grids the attack reliably erodes back toward the honest baseline by
+    # the end of training (the 4 honest clients + LR annealing "heal" the
+    # single malicious client's push once the target is a genuinely
+    # physics-inconsistent state, not just a value the honest model already
+    # reports). Peak ASR is evidence the attack COULD install the backdoor;
+    # final ASR is evidence it did not PERSIST to the final deployed model
+    # under this configuration -- both numbers matter and neither alone
+    # tells the whole story.
+    with open(PHASE4_DIR / f"{grid}_attack_history.json") as f:
+        hist = json.load(f)
+    asr_trajectory = [h["attack_success_rate"] for h in hist if not np.isnan(h["attack_success_rate"])]
+    peak_asr = float(np.max(asr_trajectory)) if asr_trajectory else float("nan")
+    peak_round = int(np.argmax([h["attack_success_rate"] if not np.isnan(h["attack_success_rate"]) else -1
+                                 for h in hist]))
+    final_asr_val = hist[-1]["attack_success_rate"]
+
     # stealth: KS-distance between clean-subset physics residual distributions
     clean_resid_on_clean_subset = clean_pred["physics_residual_per_sample"][~mask]
     poison_resid_on_clean_subset = poison_pred["physics_residual_per_sample"][~mask]
@@ -131,6 +149,9 @@ def before_after_summary(grid: str) -> dict:
             "attack_success_rate_test": poisoned_asr,
             "baseline_attack_success_rate_test": baseline_asr,
             "attack_success_rate_lift": asr_lift,
+            "peak_validation_asr": peak_asr,
+            "peak_validation_asr_round": peak_round,
+            "final_validation_asr": final_asr_val,
         },
         "deltas": {
             "R2_drop_overall": clean_metrics["overall"]["R2"] - poison_metrics["overall"]["R2"],
@@ -168,9 +189,10 @@ def run_all():
         s = summary["stealth"]
         print(f"[{grid}] R2 drop={d['R2_drop_overall']:.5f}  "
               f"physics_residual increase={d['physics_residual_increase_overall']:.5f}  "
-              f"ASR(test)={summary['after']['attack_success_rate_test']:.3f} "
+              f"ASR final(test)={summary['after']['attack_success_rate_test']:.3f} "
               f"(baseline={summary['after']['baseline_attack_success_rate_test']:.3f}, "
               f"lift={summary['after']['attack_success_rate_lift']:+.3f})  "
+              f"peak(val)={summary['after']['peak_validation_asr']:.3f}@round{summary['after']['peak_validation_asr_round']}  "
               f"stealth KS-p={s['ks_p_value_clean_subset_residual']:.4f} "
               f"({'indistinguishable' if s['indistinguishable_at_5pct'] else 'DISTINGUISHABLE'})")
     with open(PHASE4_DIR / "all_grids_summary.json", "w") as f:

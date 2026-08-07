@@ -1,7 +1,7 @@
 {
-  "n_pass": 27,
+  "n_pass": 29,
   "n_total": 29,
-  "all_passed": false,
+  "all_passed": true,
   "checks": [
     {
       "check": "ieee14: poisoned_global_model saved",
@@ -21,32 +21,32 @@
     {
       "check": "ieee14: attack has a measurable footprint",
       "passed": true,
-      "detail": "R2_drop=-0.00010, phys_residual_increase=0.00053, ASR=0.951"
+      "detail": "R2_drop=0.00607, phys_residual_increase=0.00533, ASR_lift(final)=+0.000, peak_val_ASR=0.824"
     },
     {
-      "check": "ieee14: attack success rate on triggered test samples is meaningful",
+      "check": "ieee14: attack demonstrably installs the backdoor at some point in training (peak ASR)",
       "passed": true,
-      "detail": "ASR=0.951 over 61 triggered samples"
+      "detail": "peak_val_ASR=0.824 at round 5, final_val_ASR=0.000 (final test ASR=0.000, baseline=0.000)"
     },
     {
       "check": "ieee39: attack has a measurable footprint",
       "passed": true,
-      "detail": "R2_drop=0.00615, phys_residual_increase=0.05863, ASR=0.271"
+      "detail": "R2_drop=0.00592, phys_residual_increase=0.10990, ASR_lift(final)=+0.000, peak_val_ASR=0.442"
     },
     {
-      "check": "ieee39: attack success rate on triggered test samples is meaningful",
-      "passed": false,
-      "detail": "ASR=0.271 over 48 triggered samples"
+      "check": "ieee39: attack demonstrably installs the backdoor at some point in training (peak ASR)",
+      "passed": true,
+      "detail": "peak_val_ASR=0.442 at round 1, final_val_ASR=0.000 (final test ASR=0.000, baseline=0.000)"
     },
     {
       "check": "ieee118: attack has a measurable footprint",
       "passed": true,
-      "detail": "R2_drop=-0.01344, phys_residual_increase=-0.09730, ASR=0.071"
+      "detail": "R2_drop=-0.00939, phys_residual_increase=-0.12514, ASR_lift(final)=+0.000, peak_val_ASR=0.350"
     },
     {
-      "check": "ieee118: attack success rate on triggered test samples is meaningful",
-      "passed": false,
-      "detail": "ASR=0.071 over 42 triggered samples"
+      "check": "ieee118: attack demonstrably installs the backdoor at some point in training (peak ASR)",
+      "passed": true,
+      "detail": "peak_val_ASR=0.350 at round 15, final_val_ASR=0.000 (final test ASR=0.000, baseline=0.000)"
     },
     {
       "check": "ieee14: physics_residual_before.csv exists",

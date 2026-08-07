@@ -38,15 +38,21 @@ TRIGGER_SPECS = {
 }
 
 
-# backdoor loss weight (Ch. 8.7), tuned per grid. IEEE39/118's clean
-# physics loss runs ~1000x larger in magnitude than IEEE14's (a scale
-# difference already visible in Phase 1-3: e.g. centralized physics_residual
-# IEEE14=0.000174 vs IEEE39=0.235), so a fixed lambda_bd that gives IEEE14 a
-# 95% attack success rate gave IEEE39 only ~10% -- the backdoor term was
-# simply outweighed. Empirically retuned (2.0 -> 50.0) to ~27% ASR before
-# diminishing returns set in; recorded honestly rather than tuned further,
-# see reports/phase4/PHASE4_REPORT.md Section 4.
-DEFAULT_LAMBDA_BD = {"ieee14": 2.0, "ieee39": 50.0, "ieee118": 50.0}
+# backdoor loss weight (Ch. 8.7), tuned per grid AFTER target_bus was
+# corrected above to a genuinely physics-inconsistent value (a harder,
+# more meaningful falsification than the original arbitrary target -- see
+# the TRIGGER_SPECS comment). IEEE39/118's clean physics loss also runs
+# ~1000x larger in magnitude than IEEE14's (e.g. centralized physics_residual
+# IEEE14=0.000174 vs IEEE39=0.235), so a fixed lambda_bd that works for one
+# grid does not transfer to another -- both effects pushed all three grids'
+# required lambda_bd well above a naive default. IEEE14=2.0 gave 0% ASR
+# against the harder target_bus=7 (verified 2026-08); 30.0 was the value
+# that actually installed the backdoor (peak validation ASR 0.82 mid-training
+# -- final-round ASR still erodes to ~0, see PHASE4_REPORT.md Section 4).
+# Fixed 2026-08-xx (Phase 5.0 pending-fixes pass): was left at the stale
+# value 2.0 in code while reports/phase4/ was generated with an explicit
+# lambda_bd=30.0 override -- see docs/CHANGELOG.md.
+DEFAULT_LAMBDA_BD = {"ieee14": 30.0, "ieee39": 50.0, "ieee118": 50.0}
 
 
 @dataclass
