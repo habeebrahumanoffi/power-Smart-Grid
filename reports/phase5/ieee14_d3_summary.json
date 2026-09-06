@@ -1,0 +1,13 @@
+{
+  "grid": "ieee14",
+  "gradient_corridor_correlation": 0.8090414359921678,
+  "top_k_localization_iou": 1.0,
+  "gradient_corridor_correlation_gt_reference": 0.8722387288900857,
+  "top_k_localization_iou_gt_reference": 1.0,
+  "worst_violated_bus_triggered": 7,
+  "n_load_dims": 11,
+  "true_corridor": [
+    0,
+    3
+  ]
+}

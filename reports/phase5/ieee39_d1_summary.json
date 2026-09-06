@@ -1,0 +1,11 @@
+{
+  "grid": "ieee39",
+  "alpha": 0.05,
+  "tau": 1.3676209449768066,
+  "fp_rate_on_clean_model": 0.051111111111111114,
+  "tpr_on_triggered_poisoned_samples": 0.14583333333333334,
+  "fpr_on_clean_subset_poisoned_model": 0.0845771144278607,
+  "overall_poisoned_vs_clean_residual_lift": 0.10990440845489502,
+  "n_triggered": 48,
+  "n_test": 450
+}

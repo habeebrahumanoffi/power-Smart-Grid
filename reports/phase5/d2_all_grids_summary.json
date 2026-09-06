@@ -1,0 +1,29 @@
+{
+  "ieee14": {
+    "grid": "ieee14",
+    "n_perturb": 16,
+    "perturb_std": 0.01,
+    "tau": 2.414169557596324e-07,
+    "tpr_on_triggered_poisoned": 0.4918032786885246,
+    "fpr_on_clean_subset_poisoned": 0.16195372750642673,
+    "variance_lift": 1.1020944867823346e-07
+  },
+  "ieee39": {
+    "grid": "ieee39",
+    "n_perturb": 16,
+    "perturb_std": 0.01,
+    "tau": 0.008102497085928917,
+    "tpr_on_triggered_poisoned": 0.20833333333333334,
+    "fpr_on_clean_subset_poisoned": 0.13930348258706468,
+    "variance_lift": 0.001752997748553753
+  },
+  "ieee118": {
+    "grid": "ieee118",
+    "n_perturb": 16,
+    "perturb_std": 0.01,
+    "tau": 8.398923091590405e-05,
+    "tpr_on_triggered_poisoned": 0.19047619047619047,
+    "fpr_on_clean_subset_poisoned": 0.12312312312312312,
+    "variance_lift": 1.4789302440476604e-05
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "overall": {
+    "MAE": 0.05742162816770214,
+    "RMSE": 0.1175881559335124,
+    "R2": 0.9884098597300842,
+    "MAPE": 71.22879959740126
+  },
+  "voltage_magnitude": {
+    "MAE": 0.0006401523825061161,
+    "RMSE": 0.0023228716392304075,
+    "R2": 0.4001137965041559,
+    "MAPE": 0.06001079489317842
+  },
+  "voltage_angle": {
+    "MAE": 0.11420310395289815,
+    "RMSE": 0.1662785407051545,
+    "R2": 0.9884120774702683,
+    "MAPE": 142.39758839990938
+  },
+  "physics_residual": {
+    "residual_mean": 0.0071885110810399055,
+    "residual_std": 0.013358493335545063,
+    "residual_median": 0.0027293777093291283,
+    "residual_p95": 0.030811304226517677,
+    "residual_max": 0.09553402662277222
+  },
+  "grid": "ieee14",
+  "mu": 0.1,
+  "model": "Adaptive-Federated-PINN-POISONED",
+  "attack_config": {
+    "lambda_bd": 30.0,
+    "mu": 0.1,
+    "trigger_corridor": [
+      0,
+      3
+    ],
+    "target_bus": 7
+  },
+  "n_test_triggered": 61,
+  "attack_success_rate_test": 0.0,
+  "train_time_s": 49.78413128852844,
+  "inference_time_s_per_sample": 2.2294786241319444e-06,
+  "n_train_total": 2167,
+  "n_test": 450
+}

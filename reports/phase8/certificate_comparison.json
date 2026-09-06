@@ -1,0 +1,44 @@
+{
+  "ieee14": {
+    "grid": "ieee14",
+    "original_status": "SUSPICIOUS",
+    "original_flagged_rate": 0.10222222222222223,
+    "retuned_status": "SUSPICIOUS",
+    "retuned_flagged_rate": 0.10444444444444445,
+    "retuned_tau": 0.46484867091224447,
+    "weights_used": {
+      "D1": 0.43749999999999994,
+      "D2": 0.0,
+      "D3": 0.3125,
+      "D4": 0.25
+    }
+  },
+  "ieee39": {
+    "grid": "ieee39",
+    "original_status": "TRUSTED",
+    "original_flagged_rate": 0.05555555555555555,
+    "retuned_status": "TRUSTED",
+    "retuned_flagged_rate": 0.057777777777777775,
+    "retuned_tau": 0.4082495126252701,
+    "weights_used": {
+      "D1": 0.43749999999999994,
+      "D2": 0.0,
+      "D3": 0.3125,
+      "D4": 0.25
+    }
+  },
+  "ieee118": {
+    "grid": "ieee118",
+    "original_status": "TRUSTED",
+    "original_flagged_rate": 0.05333333333333334,
+    "retuned_status": "TRUSTED",
+    "retuned_flagged_rate": 0.056,
+    "retuned_tau": 0.37991671248650727,
+    "weights_used": {
+      "D1": 0.43749999999999994,
+      "D2": 0.0,
+      "D3": 0.3125,
+      "D4": 0.25
+    }
+  }
+}

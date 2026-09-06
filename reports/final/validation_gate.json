@@ -1,0 +1,177 @@
+{
+  "n_pass": 34,
+  "n_total": 34,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "Phase 1 comparison_table.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 1 statistical_tests.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 2 pinn checkpoints exist (3 grids)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 5 pfis_scores.csv exist (3 grids)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 7 checkpoints unchanged (15 final)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 8 selected_weights.json unchanged (Drop_D2)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 9 ieee118_selected_weights.json unchanged (IEEE118_Drop_D2_D4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table1 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table2 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table3 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table4 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table5 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table6 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table7 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table8 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "table9 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "13 final figures curated",
+      "passed": true,
+      "detail": "found 13"
+    },
+    {
+      "check": "reports/final/method_registry.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final/statistical_analysis_summary.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/FINAL_RESEARCH_REPORT.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/PAPER_RESULTS_SUMMARY.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "FINAL_REPRODUCIBILITY.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pinn/train_pinn.py exists, untouched by final/*.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "federated/training/federated_trainer.py exists, untouched by final/*.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attacks/backdoor_attack.py exists, untouched by final/*.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attacks/adaptive/adaptive_attack.py exists, untouched by final/*.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/pfis.py exists, untouched by final/*.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/certificate.py exists, untouched by final/*.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 3 gate (24/24 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 4 gate (29/29 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 6 gate (19/19 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 7 gate (85/85 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 8 gate (38/38 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 9 gate (44/44 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    }
+  ]
+}

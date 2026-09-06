@@ -1,0 +1,187 @@
+{
+  "n_pass": 36,
+  "n_total": 36,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "physbdd/pfis.py WEIGHTS still {0.35,0.20,0.25,0.20}",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certrecal PFIS_V1_WEIGHTS matches physbdd/pfis.py exactly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PFIS_V2_WEIGHTS matches reports/phase8/selected_weights.json exactly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d1_residual.py exists, no certrecal write path to it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d2_strip.py exists, no certrecal write path to it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d3_kirchhoff.py exists, no certrecal write path to it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d4_trigger_recovery.py exists, no certrecal write path to it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attacks/checkpoints/phase7 unchanged (15 final)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "federated/checkpoints unchanged (still has global_final per grid)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/checkpoints/ has no files (pre-existing empty dir, nothing added by certrecal)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "select_thresholds() unpacks split_val_test() as (val_df, _) -- test half discarded, never bound/used",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "v1 threshold reproducible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "v2 threshold reproducible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: basic + all 5 adaptive mu evaluated, both versions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: basic + all 5 adaptive mu evaluated, both versions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: basic + all 5 adaptive mu evaluated, both versions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "n1_fp_analysis.csv covers 3 grids x 2 versions (6 rows)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certificate_metrics.csv contains adaptive_mu* rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/certificate_recalibration/selected_thresholds.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/certificate_recalibration/certificate_metrics.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/certificate_recalibration/n1_fp_analysis.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/certificate_recalibration/certificate_decisions.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/certificate_recalibration/CERTIFICATE_RECALIBRATION_REPORT.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/certificate_recalibration/pfis_distributions.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/certificate_recalibration/roc_pr_curves.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/certificate_recalibration/confusion_matrices.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/certificate_recalibration/certificate_decision_distribution.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/certificate_recalibration/n1_fp_analysis.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/certificate_recalibration/threshold_comparison.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 3 gate (24/24 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 4 gate (29/29 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 6 gate (19/19 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 7 gate (85/85 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 8 gate (38/38 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 9 gate (44/44 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 10 gate (34/34 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    }
+  ]
+}

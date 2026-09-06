@@ -1,0 +1,9 @@
+{
+  "grid": "ieee14",
+  "n_perturb": 16,
+  "perturb_std": 0.01,
+  "tau": 2.414169557596324e-07,
+  "tpr_on_triggered_poisoned": 0.4918032786885246,
+  "fpr_on_clean_subset_poisoned": 0.16195372750642673,
+  "variance_lift": 1.1020944867823346e-07
+}

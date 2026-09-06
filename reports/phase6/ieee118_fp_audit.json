@@ -1,0 +1,8 @@
+{
+  "grid": "ieee118",
+  "tau": 0.5331911444664001,
+  "fpr_overall_clean_test_set": 0.050666666666666665,
+  "fpr_top10pct_highest_load_clean_samples": 0.10526315789473684,
+  "n_top10": 38,
+  "note": "Twin is topology-fixed (Phase 1-5); this audits within-topology high-severity legitimate load, not post-outage topology change (see n1_contingencies.csv for real N-1 topology analysis)."
+}

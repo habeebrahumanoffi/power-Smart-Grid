@@ -1,0 +1,32 @@
+{
+  "ieee14": {
+    "n_bus": 14,
+    "auroc_mu0": 0.8570104092039276,
+    "auroc_mu1": 0.905685026760504,
+    "retuned_auroc_mu1": 0.9109949850394032,
+    "top5_bus_mass_fraction_mu0": 0.945397675037384,
+    "top5_bus_mass_fraction_mu1": 0.9435324668884277,
+    "D1_auroc_mu1": 0.879640945678284,
+    "D3_auroc_mu1": 0.8845716212229761
+  },
+  "ieee39": {
+    "n_bus": 39,
+    "auroc_mu0": 0.5985178275290215,
+    "auroc_mu1": 0.6006426202321724,
+    "retuned_auroc_mu1": 0.6201285240464345,
+    "top5_bus_mass_fraction_mu0": 0.7417021989822388,
+    "top5_bus_mass_fraction_mu1": 0.6316301226615906,
+    "D1_auroc_mu1": 0.6279021558872305,
+    "D3_auroc_mu1": 0.5677342454394694
+  },
+  "ieee118": {
+    "n_bus": 118,
+    "auroc_mu0": 0.6462891462891462,
+    "auroc_mu1": 0.4974974974974975,
+    "retuned_auroc_mu1": 0.5108680108680108,
+    "top5_bus_mass_fraction_mu0": 0.3340587615966797,
+    "top5_bus_mass_fraction_mu1": 0.2669432461261749,
+    "D1_auroc_mu1": 0.5988845988845989,
+    "D3_auroc_mu1": 0.5130845130845131
+  }
+}

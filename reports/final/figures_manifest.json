@@ -1,0 +1,80 @@
+[
+  {
+    "figure": "fig01_system_architecture.png",
+    "source": "paper_figures/fig_phase6_architecture.png",
+    "note": "Phase 6.4",
+    "found": true
+  },
+  {
+    "figure": "fig02_rf_svr_pinn_comparison.png",
+    "source": "paper_figures/fig_phase1_metrics_comparison.png",
+    "note": "Phase 1",
+    "found": true
+  },
+  {
+    "figure": "fig03_centralized_vs_federated_ieee14.png",
+    "source": "federated/centralized_vs_federated_convergence_ieee14.png",
+    "note": "Phase 3",
+    "found": true
+  },
+  {
+    "figure": "fig04_attack_behavior_ieee14.png",
+    "source": "attack/fig2_global_accuracy_ieee14.png",
+    "note": "Phase 4",
+    "found": true
+  },
+  {
+    "figure": "fig05_adaptive_asr_vs_auroc_ieee14.png",
+    "source": "adaptive/vs_mu_ieee14.png",
+    "note": "Phase 7",
+    "found": true
+  },
+  {
+    "figure": "fig06_d1_d4_ablation.png",
+    "source": "physbdd/ablation_comparison.png",
+    "note": "Phase 6.2",
+    "found": true
+  },
+  {
+    "figure": "fig07_original_vs_retuned_pfis.png",
+    "source": "phase8/original_vs_retuned_bars.png",
+    "note": "Phase 8",
+    "found": true
+  },
+  {
+    "figure": "fig08_ieee14_39_118_comparison.png",
+    "source": "phase9/grid_comparison_summary.png",
+    "note": "Phase 9",
+    "found": true
+  },
+  {
+    "figure": "fig09_final_roc_pr_ieee14.png",
+    "source": "paper_figures/fig_phase6_roc_pr_ieee14.png",
+    "note": "Phase 6.4",
+    "found": true
+  },
+  {
+    "figure": "fig10_original_vs_retuned_roc_pr.png",
+    "source": "phase8/roc_pr_curves.png",
+    "note": "Phase 8",
+    "found": true
+  },
+  {
+    "figure": "fig11_physics_residual_dilution.png",
+    "source": "phase9/residual_dilution.png",
+    "note": "Phase 9",
+    "found": true
+  },
+  {
+    "figure": "fig12_runtime_overhead.png",
+    "source": "physbdd/runtime_analysis.png",
+    "note": "Phase 6.3",
+    "found": true
+  },
+  {
+    "figure": "fig13_ieee118_phase9_result.png",
+    "source": "phase9/original_vs_retuned_vs_improved.png",
+    "note": "Phase 9",
+    "found": true
+  }
+]

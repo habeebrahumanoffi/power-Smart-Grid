@@ -1,0 +1,24 @@
+{
+  "grid": "ieee39",
+  "top_k": 5,
+  "recovered_dims": [
+    2,
+    4,
+    8,
+    10,
+    20
+  ],
+  "true_dims": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "dim_iou": 0.25,
+  "recovered_scale_range": [
+    1.1,
+    1.8
+  ],
+  "n_scan_points_flagged": 8
+}

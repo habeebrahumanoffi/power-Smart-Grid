@@ -1,0 +1,242 @@
+{
+  "n_pass": 47,
+  "n_total": 47,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "physbdd/pfis.py WEIGHTS (v1) unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/pfis_version.py still deploys v1 (untouched by this experiment)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d1_residual.py exists, not modified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d2_strip.py exists, not modified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d3_kirchhoff.py exists, not modified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d4_trigger_recovery.py exists, not modified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/pfis.py exists, not modified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/certificate.py exists, not modified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/certificate_recalibration/ untouched (36/36 still recorded)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/ untouched (41/41 still recorded)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no writes into reports/FINAL_RESEARCH_REPORT.md or PAPER_RESULTS_SUMMARY.md by this experiment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no new PINN checkpoints created",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no attacks/checkpoints/scale_aware*/ created (no retraining)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "weight/alpha search functions (val_only_auroc) only index val_idx_g, never test_idx_g",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "evaluate_candidate computes tau from val_scores/val_labels only, before touching test",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "results.csv covers all 3 grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "results.csv has adaptive_mean_auroc for every variant/grid (all 5 mu averaged)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "results.csv has n1_top10_fpr for every row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ablation.csv has entries for steps B/C/D searches",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "threshold_sweep.csv exists (IEEE118 negative result, IEEE39 positive result)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "IEEE118 negative result explicitly recorded (recoverable=false)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "IEEE39 positive result explicitly recorded (recoverable=true, beats_v1_tpr=true)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/results.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/ablation.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/selected_config.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/threshold_sweep.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/threshold_sweep_decision.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/d4_contribution_check.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/SCALE_AWARE_REPORT.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/README.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/methodology.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/scale_aware_physbdd/auroc_prauc_comparison.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/scale_aware_physbdd/tpr_f1_comparison.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/scale_aware_physbdd/n1_fpr_comparison.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/scale_aware_physbdd/residual_mass_distribution.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/scale_aware_physbdd/residual_entropy_by_label.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/scale_aware_physbdd/grid_comparison_summary.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "val/test split reproducible under SEED=42",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 3 gate (24/24 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 4 gate (29/29 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 6 gate (19/19 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 7 gate (85/85 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 8 gate (38/38 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 9 gate (44/44 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 10 gate (34/34 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Certificate recalibration gate (36/36 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Final certificate gate (41/41 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    }
+  ]
+}

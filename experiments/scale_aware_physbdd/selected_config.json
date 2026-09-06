@@ -1,0 +1,36 @@
+{
+  "step_B_best_weights": {
+    "D1": 0,
+    "q90": 0.6,
+    "D3": 0.4
+  },
+  "step_B_macro_val_auroc": 0.7319095222213609,
+  "step_C_entropy_standalone_val_auroc": 0.3730404139886028,
+  "step_C_best_weights_with_entropy": {
+    "D1": 0.0,
+    "q90": 0.5,
+    "D3": 0.33333333333333337,
+    "entropy": 0.16666666666666669
+  },
+  "step_C_macro_val_auroc": 0.7397453869081959,
+  "step_D_best_alpha": 0.0,
+  "step_D_macro_val_auroc": 0.7107105962329182,
+  "step_E_D4_val_auroc_by_grid": {
+    "ieee14": 0.8917525773195876,
+    "ieee39": 0.5990878938640132,
+    "ieee118": 0.45467584624211127
+  },
+  "step_E_D4_useful_by_grid": {
+    "ieee14": true,
+    "ieee39": true,
+    "ieee118": false
+  },
+  "step_F_combined_base_weights": {
+    "D1": 0.0,
+    "q90": 0.5,
+    "D3": 0.33333333333333337,
+    "entropy": 0.16666666666666669
+  },
+  "step_F_use_entropy": true,
+  "seed": 42
+}

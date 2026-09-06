@@ -1,0 +1,12 @@
+{
+  "strategy": "IEEE118_Drop_D2_D4",
+  "weights": {
+    "D1": 0.5833333333333334,
+    "D2": 0.0,
+    "D3": 0.4166666666666667,
+    "D4": 0.0
+  },
+  "val_auc": 0.7619047619047619,
+  "grid": "ieee118",
+  "justification": "D4 anti-correlated with true triggers on IEEE118 (AUROC<0.5 on two independent datasets); candidate set restricted to hypothesis-motivated D4-dropping variants, not a blind search. Selection uses ONLY IEEE118's Phase-5 validation split."
+}

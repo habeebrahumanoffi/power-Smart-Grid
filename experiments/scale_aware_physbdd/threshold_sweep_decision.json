@@ -1,0 +1,20 @@
+{
+  "ieee14": {
+    "recoverable": true,
+    "target_val_fpr": 0.05,
+    "tpr_at_matched_threshold": 0.4,
+    "v1_baseline_tpr": 0.5666666666666667,
+    "beats_v1_tpr": false
+  },
+  "ieee39": {
+    "recoverable": true,
+    "target_val_fpr": 0.02,
+    "tpr_at_matched_threshold": 0.16666666666666666,
+    "v1_baseline_tpr": 0.0833333333333333,
+    "beats_v1_tpr": true
+  },
+  "ieee118": {
+    "recoverable": false,
+    "reason": "no tested threshold brings N-1 FPR to or below v1's"
+  }
+}

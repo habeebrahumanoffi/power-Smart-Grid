@@ -1,0 +1,7 @@
+{
+  "found": true,
+  "target_val_fpr": 0.01,
+  "mean_basic_tpr_at_point": 0.08055555555555556,
+  "mean_basic_f1_at_point": 0.12666666666666668,
+  "mean_adaptive_tpr_at_point": 0.10837887067395263
+}

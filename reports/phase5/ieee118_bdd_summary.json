@@ -1,0 +1,16 @@
+{
+  "grid": "ieee118",
+  "n_samples": 100,
+  "n_bad_data_injected": 30,
+  "dof": 119,
+  "alpha": 0.01,
+  "convergence_rate": 1.0,
+  "detection_rate": 0.2,
+  "false_alarm_rate": 0.0,
+  "tp": 6,
+  "fn": 24,
+  "fp": 0,
+  "tn": 70,
+  "mean_state_rmse_vm": 0.000782138481246736,
+  "elapsed_s": 159.33962607383728
+}

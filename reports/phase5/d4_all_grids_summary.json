@@ -1,0 +1,77 @@
+{
+  "ieee14": {
+    "grid": "ieee14",
+    "top_k": 5,
+    "recovered_dims": [
+      0,
+      1,
+      2,
+      5,
+      9
+    ],
+    "true_dims": [
+      0,
+      1,
+      2
+    ],
+    "dim_iou": 0.6,
+    "recovered_scale_range": [
+      1.0,
+      1.8
+    ],
+    "n_scan_points_flagged": 9
+  },
+  "ieee39": {
+    "grid": "ieee39",
+    "top_k": 5,
+    "recovered_dims": [
+      2,
+      4,
+      8,
+      10,
+      20
+    ],
+    "true_dims": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "dim_iou": 0.25,
+    "recovered_scale_range": [
+      1.1,
+      1.8
+    ],
+    "n_scan_points_flagged": 8
+  },
+  "ieee118": {
+    "grid": "ieee118",
+    "top_k": 5,
+    "recovered_dims": [
+      45,
+      50,
+      64,
+      71,
+      96
+    ],
+    "true_dims": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "dim_iou": 0.0,
+    "recovered_scale_range": [
+      1.0,
+      1.8
+    ],
+    "n_scan_points_flagged": 9
+  }
+}

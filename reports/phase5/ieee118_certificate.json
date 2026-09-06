@@ -1,0 +1,19 @@
+{
+  "grid": "ieee118",
+  "status": "TRUSTED",
+  "flagged_rate_overall": 0.05333333333333334,
+  "tau_pfis": 0.4159553247691354,
+  "d4_coherent_region_found": false,
+  "d4_recovered_dims": [
+    45,
+    50,
+    64,
+    71,
+    96
+  ],
+  "d4_dim_iou_reference_only": 0.0,
+  "evidence": {
+    "D1_fp_rate_on_clean_model": 0.050666666666666665,
+    "D1_tpr_on_triggered": 0.023809523809523808
+  }
+}

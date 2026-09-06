@@ -1,0 +1,44 @@
+{
+  "v1": {
+    "global_threshold": 0.4597268948198489,
+    "per_grid_threshold": {
+      "ieee14": 0.5264787208719658,
+      "ieee39": 0.4629068805725045,
+      "ieee118": 0.4134618371400428
+    },
+    "actual_fpr_at_global_threshold_per_grid": {
+      "ieee14": 0.07216494845360824,
+      "ieee39": 0.05970149253731343,
+      "ieee118": 0.012048192771084338
+    },
+    "actual_fpr_at_own_threshold_per_grid": {
+      "ieee14": 0.05154639175257732,
+      "ieee39": 0.04975124378109453,
+      "ieee118": 0.05421686746987952
+    },
+    "max_fpr_drift_from_target": 0.03795180722891567,
+    "using": "global",
+    "reason": "global threshold keeps every grid's validation FPR within target(0.05)\u00b10.05"
+  },
+  "v2": {
+    "global_threshold": 0.41249257686025287,
+    "per_grid_threshold": {
+      "ieee14": 0.5050529501956397,
+      "ieee39": 0.41249257686025287,
+      "ieee118": 0.37538396277087077
+    },
+    "actual_fpr_at_global_threshold_per_grid": {
+      "ieee14": 0.07731958762886598,
+      "ieee39": 0.04975124378109453,
+      "ieee118": 0.018072289156626505
+    },
+    "actual_fpr_at_own_threshold_per_grid": {
+      "ieee14": 0.05154639175257732,
+      "ieee39": 0.04975124378109453,
+      "ieee118": 0.05421686746987952
+    },
+    "max_fpr_drift_from_target": 0.031927710843373494,
+    "using": "global",
+    "reason": "global threshold keeps every grid's validation FPR within target(0.05)\u00b10.05"
+  }
+}

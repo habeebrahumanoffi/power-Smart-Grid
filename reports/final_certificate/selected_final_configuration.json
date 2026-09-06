@@ -1,0 +1,15 @@
+{
+  "decision": "v1",
+  "deployed_version": "v1",
+  "reason": "v2's N-1 FPR exceeds the acceptable margin as-is (gap: {\"ieee14\": 0.0222, \"ieee39\": 0.0222, \"ieee118\": 0.0789}), and the threshold sweep shows recovering it requires a threshold so strict that v2's mean basic-attack TPR collapses to 0.0806, BELOW v1's own baseline TPR (0.2325). The detection-vs-false-alarm trade-off is not resolvable by threshold tuning alone.",
+  "n1_fpr_gap_v2_minus_v1": {
+    "ieee14": 0.0222222222222222,
+    "ieee39": 0.0222222222222222,
+    "ieee118": 0.0789473684210526
+  },
+  "v1_mean_basic_tpr": 0.2325396825396825,
+  "v2_mean_basic_tpr_original_threshold": 0.2714285714285714,
+  "v2_mean_basic_tpr_at_n1_matched_threshold": 0.08055555555555556,
+  "production_code": "physbdd/pfis_version.py:PFIS_VERSION",
+  "decision_rule": "choose v2 only if N-1 FPR gap <= 0.02 as-is, OR a stricter threshold matches v1's N-1 FPR without dropping detection below v1's own baseline; else keep v1 deployed and retain v2 as a documented high-sensitivity research variant"
+}

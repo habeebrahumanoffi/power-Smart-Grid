@@ -1,0 +1,16 @@
+{
+  "grid": "ieee14",
+  "n_params": 56092,
+  "size_kb_fp32": 219.109375,
+  "n_test": 450,
+  "d1_total_s": 0.06825566291809082,
+  "d2_total_s": 0.03697085380554199,
+  "total_s": 0.10522651672363281,
+  "per_sample_ms": 0.23383670383029515,
+  "centralized_train_s": 42.1409637928009,
+  "centralized_infer_ms": 0.0022342469957139757,
+  "federated_train_s": 237.3303062915802,
+  "federated_infer_ms": 0.028063986036512587,
+  "attack_train_s": 64.38714814186096,
+  "attack_infer_ms": 0.004441473219129774
+}

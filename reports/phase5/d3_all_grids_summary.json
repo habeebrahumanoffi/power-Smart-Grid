@@ -1,0 +1,41 @@
+{
+  "ieee14": {
+    "grid": "ieee14",
+    "gradient_corridor_correlation": 0.8090414359921678,
+    "top_k_localization_iou": 1.0,
+    "gradient_corridor_correlation_gt_reference": 0.8722387288900857,
+    "top_k_localization_iou_gt_reference": 1.0,
+    "worst_violated_bus_triggered": 7,
+    "n_load_dims": 11,
+    "true_corridor": [
+      0,
+      3
+    ]
+  },
+  "ieee39": {
+    "grid": "ieee39",
+    "gradient_corridor_correlation": 0.04156683686113652,
+    "top_k_localization_iou": 0.25,
+    "gradient_corridor_correlation_gt_reference": 0.0415355207802007,
+    "top_k_localization_iou_gt_reference": 0.25,
+    "worst_violated_bus_triggered": 30,
+    "n_load_dims": 21,
+    "true_corridor": [
+      0,
+      5
+    ]
+  },
+  "ieee118": {
+    "grid": "ieee118",
+    "gradient_corridor_correlation": 0.01612344889845884,
+    "top_k_localization_iou": 0.05263157894736842,
+    "gradient_corridor_correlation_gt_reference": -0.03303927965552957,
+    "top_k_localization_iou_gt_reference": 0.0,
+    "worst_violated_bus_triggered": 68,
+    "n_load_dims": 99,
+    "true_corridor": [
+      0,
+      10
+    ]
+  }
+}

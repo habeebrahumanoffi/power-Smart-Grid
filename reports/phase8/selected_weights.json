@@ -1,0 +1,16 @@
+{
+  "strategy": "Drop_D2",
+  "weights": {
+    "D1": 0.43749999999999994,
+    "D2": 0.0,
+    "D3": 0.3125,
+    "D4": 0.25
+  },
+  "macro_val_auc": 0.7293230135773419,
+  "grid_search_optimum_strategy": "grid_(0, 0, 7, 3)",
+  "grid_search_optimum_macro_val_auc": 0.7376447492846309,
+  "seed": 42,
+  "weight_step": 0.1,
+  "preference_tolerance": 0.02,
+  "selection_rule": "prefer simple named strategy (['Drop_D2', 'Downweight_D2']) over the raw grid-search optimum if within 0.02 macro validation AUROC (fixed before viewing test-set results); otherwise use the grid-search optimum. All selection uses only the validation split."
+}

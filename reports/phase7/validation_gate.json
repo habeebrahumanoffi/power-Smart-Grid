@@ -1,0 +1,432 @@
+{
+  "n_pass": 85,
+  "n_total": 85,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "ieee14_mu_0.0: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.0: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.0: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.0: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.001: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.001: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.001: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.001: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.01: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.01: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.01: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.01: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.1: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.1: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.1: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_0.1: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_1.0: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_1.0: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_1.0: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_mu_1.0: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.0: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.0: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.0: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.0: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.001: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.001: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.001: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.001: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.01: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.01: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.01: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.01: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.1: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.1: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.1: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_0.1: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_1.0: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_1.0: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_1.0: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_mu_1.0: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.0: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.0: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.0: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.0: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.001: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.001: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.001: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.001: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.01: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.01: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.01: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.01: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.1: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.1: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.1: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_0.1: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_1.0: final checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_1.0: metrics.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_1.0: history.json exists (round-by-round)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_mu_1.0: evaluation.json exists (PhysBDD scores + AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: mu=0 R2/MAE match Phase 4 within 1e-3",
+      "passed": true,
+      "detail": "P4 R2=0.98745 P7(mu=0) R2=0.98745"
+    },
+    {
+      "check": "ieee39: mu=0 R2/MAE match Phase 4 within 1e-3",
+      "passed": true,
+      "detail": "P4 R2=0.98328 P7(mu=0) R2=0.98328"
+    },
+    {
+      "check": "ieee118: mu=0 R2/MAE match Phase 4 within 1e-3",
+      "passed": true,
+      "detail": "P4 R2=0.97758 P7(mu=0) R2=0.97758"
+    },
+    {
+      "check": "ieee14: Phase 4 checkpoint still present, untouched by Phase 7 (different dir)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: Phase 4 checkpoint still present, untouched by Phase 7 (different dir)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: Phase 4 checkpoint still present, untouched by Phase 7 (different dir)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: mu_sweep_summary.csv exists (ASR, ASR lift proxy, physics residual, PhysBDD scores, AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: mu_sweep_summary.csv exists (ASR, ASR lift proxy, physics residual, PhysBDD scores, AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: mu_sweep_summary.csv exists (ASR, ASR lift proxy, physics residual, PhysBDD scores, AUROC)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: vs_mu figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: asr_vs_residual figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: roundwise figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: clean_vs_baseline_vs_adaptive figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: vs_mu figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: asr_vs_residual figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: roundwise figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: clean_vs_baseline_vs_adaptive figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: vs_mu figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: asr_vs_residual figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: roundwise figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: clean_vs_baseline_vs_adaptive figure exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase7/PHASE7_REPORT.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 3 gate (24/24 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 4 gate (29/29 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 6 gate (19/19 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    }
+  ]
+}

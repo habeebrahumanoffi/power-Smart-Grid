@@ -1,0 +1,197 @@
+{
+  "n_pass": 38,
+  "n_total": 38,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "physbdd/pfis.py WEIGHTS constant unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: re-fused Original_PFIS matches stored PFIS column",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: re-fused Original_PFIS matches stored PFIS column",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: re-fused Original_PFIS matches stored PFIS column",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: pfis_scores.csv still has D1_norm..D4_norm + PFIS + triggered columns",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: pfis_scores.csv still has D1_norm..D4_norm + PFIS + triggered columns",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: pfis_scores.csv still has D1_norm..D4_norm + PFIS + triggered columns",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "selected strategy reproducible on re-run",
+      "passed": true,
+      "detail": "saved=Drop_D2 fresh=Drop_D2"
+    },
+    {
+      "check": "selected weights reproducible on re-run",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "weights non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "weights sum to 1 (tol 1e-6)",
+      "passed": true,
+      "detail": "sum=1.000000"
+    },
+    {
+      "check": "evaluate_on_test() requires run_weight_search()'s output as input (enforced dependency, not just convention)",
+      "passed": true,
+      "detail": "signature params=['search_result']"
+    },
+    {
+      "check": "run_weight_search() only ever indexes data[g][0] (the val split), never [1] (test)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: test metrics present for all methods",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: test metrics present for all methods",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: test metrics present for all methods",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "macro_metrics.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/weight_search_results.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/selected_weights.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/per_grid_test_metrics.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/macro_metrics.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/original_vs_retuned_comparison.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/ablation_comparison.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/certificate_comparison.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase8/PHASE8_REPORT.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/phase8/roc_pr_curves.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/phase8/pfis_distributions.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/phase8/weight_sensitivity.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/phase8/ablation_comparison.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/phase8/original_vs_retuned_bars.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certificate_comparison.json covers all 3 grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attacks/checkpoints/phase7 final-checkpoint count unchanged (15 = 3 grids x 5 mu)",
+      "passed": true,
+      "detail": "found 15"
+    },
+    {
+      "check": "no attacks/checkpoints/phase8/ or physbdd checkpoint dir created (no new training)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/phase7 evaluation.json count unchanged (15 = 3 grids x 5 mu)",
+      "passed": true,
+      "detail": "found 15"
+    },
+    {
+      "check": "reports/phase7/PHASE7_REPORT.md still exists, untouched",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 3 gate (24/24 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 4 gate (29/29 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 6 gate (19/19 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    }
+  ]
+}

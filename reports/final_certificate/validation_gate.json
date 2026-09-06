@@ -1,0 +1,212 @@
+{
+  "n_pass": 41,
+  "n_total": 41,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "physbdd/pfis.py WEIGHTS (v1) unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pfis_version.py's v1 matches physbdd/pfis.py exactly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pfis_version.py's v2 matches reports/phase8/selected_weights.json exactly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d1_residual.py exists, not modified by this phase",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d2_strip.py exists, not modified by this phase",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d3_kirchhoff.py exists, not modified by this phase",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d4_trigger_recovery.py exists, not modified by this phase",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/certificate.py exists, not modified by this phase",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no new checkpoints directory created for this phase",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certrecal_calibration.py's fpr_constrained_threshold reused, not reimplemented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/certificate_recalibration/selected_thresholds.json exists (source of truth)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "threshold sweep references v1's EXISTING global threshold (not re-derived)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "N-1 proxy: all 3 grids x 2 versions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "basic attack: all 3 grids x 2 versions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "adaptive attack: 3 grids x 5 mu x 2 versions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "v2_threshold_sweep.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "v2_threshold_sweep_decision.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "split_stability.csv exists (5 seeds x 2 versions = 10 rows)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/pfis_version.py PFIS_VERSION matches selected_final_configuration.json",
+      "passed": true,
+      "detail": "deployed=v1 decision=v1"
+    },
+    {
+      "check": "reports/final_certificate/PFIS_COMPARISON.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/CERTIFICATE_COMPARISON.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/selected_final_configuration.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/FINAL_CERTIFICATE_REPORT.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/v2_threshold_sweep.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/split_stability.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/table2_prediction_performance_cleaned.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reports/final_certificate/mape_cleanup_note.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/final_certificate/roc_pr_v1_vs_v2.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/final_certificate/distributions_and_thresholds.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/final_certificate/n1_fp_comparison.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/final_certificate/basic_adaptive_detection.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "visualizations/final_certificate/v2_threshold_sweep.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certificate_recalibration outputs untouched (still 36/36)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 3 gate (24/24 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 4 gate (29/29 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 6 gate (19/19 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 7 gate (85/85 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 8 gate (38/38 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 9 gate (44/44 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 10 gate (34/34 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Certificate recalibration gate (36/36 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    }
+  ]
+}
