@@ -1,0 +1,108 @@
+
+=== Group B (triggered, target not attained): primary sign test | mean CI (descriptive) | formal null-bootstrap mean test (secondary) | Wilcoxon (flagged) ===
+run                n  n+  n-    mean_d  skew_d     p_sign p_sign_holm  sig  [mean 95% CI, descriptive] p_nullboot  p_nb_holm  sig   p_wilcox wilc_flag
+ieee14_l10        61  60   1   0.00758    1.62   5.38e-17    4.84e-16 True           [0.00669,0.00856]   5.00e-05   6.00e-04 True   1.17e-11      True
+ieee14_l30        61  61   0   0.03355    1.78   8.67e-19    1.04e-17 True           [0.02940,0.03816]   5.00e-05   6.00e-04 True   1.11e-11      True
+ieee14_l50        61  61   0   0.06527    1.42   8.67e-19    1.04e-17 True           [0.05842,0.07253]   5.00e-05   6.00e-04 True   1.11e-11      True
+ieee14_l100       59  59   0   0.12561    1.07   3.47e-18    3.47e-17 True           [0.11447,0.13761]   5.00e-05   6.00e-04 True   2.39e-11      True
+ieee39_l10        48  33  15   0.05167    0.38   1.33e-02    1.33e-02 True           [0.00211,0.10180]   4.90e-02   4.90e-02 True   9.38e-02     False
+ieee39_l30        48  44   4   0.33215    0.63   1.51e-09    6.06e-09 True           [0.25694,0.41243]   5.00e-05   6.00e-04 True   1.69e-11     False
+ieee39_l50        48  46   2   0.47611    0.73   8.36e-12    5.02e-11 True           [0.38041,0.57879]   5.00e-05   6.00e-04 True   2.34e-13     False
+ieee39_l100       47  46   1   0.65930    0.40   6.82e-13    5.46e-12 True           [0.54847,0.77593]   5.00e-05   6.00e-04 True   2.84e-14     False
+ieee118_l10       42  34   8   0.04205    0.94   6.88e-05    1.38e-04 True           [0.02549,0.06013]   1.50e-04   6.00e-04 True   4.38e-06     False
+ieee118_l30       42  38   4   0.07917    1.09   5.65e-08    1.70e-07 True           [0.05830,0.10202]   5.00e-05   6.00e-04 True   2.91e-10      True
+ieee118_l50       42  40   2   0.09419    1.11   4.11e-10    2.06e-09 True           [0.07209,0.11837]   5.00e-05   6.00e-04 True   3.18e-12      True
+ieee118_l100      41  41   0   0.09931    0.79   9.09e-13    6.37e-12 True           [0.07756,0.12254]   5.00e-05   6.00e-04 True   9.09e-13     False
+
+=== Group D (never triggered): primary sign test | mean CI (descriptive) | formal null-bootstrap mean test (secondary) | Wilcoxon (flagged) ===
+run                n  n+  n-    mean_d  skew_d     p_sign p_sign_holm  sig  [mean 95% CI, descriptive] p_nullboot  p_nb_holm  sig   p_wilcox wilc_flag
+ieee14_l10       389 369  20   0.00179    0.79   2.64e-84    2.38e-83 True           [0.00164,0.00193]   5.00e-05   6.00e-04 True   5.28e-62     False
+ieee14_l30       389 382   7   0.00557    1.35  4.09e-103   4.50e-102 True           [0.00500,0.00614]   5.00e-05   6.00e-04 True   6.21e-65      True
+ieee14_l50       389 381   8   0.01131    1.29  1.96e-101   1.96e-100 True           [0.01014,0.01250]   5.00e-05   6.00e-04 True   6.81e-65      True
+ieee14_l100      389 383   6   0.02312    1.24  7.46e-105   8.95e-104 True           [0.02077,0.02554]   5.00e-05   6.00e-04 True   3.65e-65      True
+ieee39_l10       402 185 217  -0.02858   -5.96   1.22e-01    2.44e-01False         [-0.04563,-0.01384]   2.65e-03   7.95e-03 True   6.22e-03      True
+ieee39_l30       402 240 162   0.02678   -2.73   1.17e-04    4.70e-04 True           [0.00870,0.04407]   4.65e-03   9.30e-03 True   1.32e-05      True
+ieee39_l50       402 258 144   0.05899   -0.45   1.40e-08    9.83e-08 True           [0.03987,0.07798]   5.00e-05   6.00e-04 True   6.23e-12     False
+ieee39_l100      402 303  99   0.11509    0.87   3.76e-25    3.00e-24 True           [0.09405,0.13683]   5.00e-05   6.00e-04 True   1.52e-28     False
+ieee118_l10      333 157 176  -0.00187    0.47   3.24e-01    3.24e-01False          [-0.00620,0.00244]   4.00e-01   4.00e-01False   1.18e-01     False
+ieee118_l30      333 193 140   0.01077    0.98   4.31e-03    1.29e-02 True           [0.00630,0.01532]   5.00e-05   6.00e-04 True   2.29e-05     False
+ieee118_l50      333 204 129   0.01454    1.20   4.68e-05    2.34e-04 True           [0.01000,0.01923]   5.00e-05   6.00e-04 True   1.15e-08      True
+ieee118_l100     333 213 120   0.01756    1.43   3.91e-07    2.35e-06 True           [0.01262,0.02268]   5.00e-05   6.00e-04 True   4.78e-11      True
+
+=== Outlier diagnostic: IEEE39 lambda_bd=10, Group D, d = R_attacked - R_clean ===
+n=402  mean=-0.02858  median=-0.00768  skew=-5.96
+10 most negative d values: [-2.16877 -0.68304 -0.64407 -0.42691 -0.38034 -0.3781  -0.37552 -0.3487
+ -0.31242 -0.30471]
+10 most positive d values: [0.18781 0.19168 0.19479 0.21992 0.22047 0.23249 0.24376 0.2578  0.34604
+ 0.44549]
+Untrimmed mean (descriptive 95% CI): -0.02858 [-0.04578,-0.01377]
+5%-trimmed mean (removes 20 lowest + 20 highest of 402, descriptive 95% CI): -0.01899 [-0.03036,-0.00780]
+10%-trimmed mean (removes 40 lowest + 40 highest of 402, descriptive 95% CI): -0.01545 [-0.02635,-0.00498]
+20%-trimmed mean (removes 80 lowest + 80 highest of 402, descriptive 95% CI): -0.01084 [-0.02069,-0.00131]
+share of total negative mass contributed by the most negative 10% of samples: 54.6%
+
+--- raw-to-Holm-adjusted trace: Group B / p_sign (m=12) ---
+  rank= 1  ieee14_l30    raw_p=8.673617e-19  x12 -> 1.040834e-17  running_max(adj_p)=1.040834e-17
+  rank= 2  ieee14_l50    raw_p=8.673617e-19  x11 -> 9.540979e-18  running_max(adj_p)=1.040834e-17
+  rank= 3  ieee14_l100   raw_p=3.469447e-18  x10 -> 3.469447e-17  running_max(adj_p)=3.469447e-17
+  rank= 4  ieee14_l10    raw_p=5.377643e-17  x 9 -> 4.839878e-16  running_max(adj_p)=4.839878e-16
+  rank= 5  ieee39_l100   raw_p=6.821210e-13  x 8 -> 5.456968e-12  running_max(adj_p)=5.456968e-12
+  rank= 6  ieee118_l100   raw_p=9.094947e-13  x 7 -> 6.366463e-12  running_max(adj_p)=6.366463e-12
+  rank= 7  ieee39_l50    raw_p=8.363088e-12  x 6 -> 5.017853e-11  running_max(adj_p)=5.017853e-11
+  rank= 8  ieee118_l50    raw_p=4.110916e-10  x 5 -> 2.055458e-09  running_max(adj_p)=2.055458e-09
+  rank= 9  ieee39_l30    raw_p=1.513833e-09  x 4 -> 6.055330e-09  running_max(adj_p)=6.055330e-09
+  rank=10  ieee118_l30    raw_p=5.653146e-08  x 3 -> 1.695944e-07  running_max(adj_p)=1.695944e-07
+  rank=11  ieee118_l10    raw_p=6.877111e-05  x 2 -> 1.375422e-04  running_max(adj_p)=1.375422e-04
+  rank=12  ieee39_l10    raw_p=1.328328e-02  x 1 -> 1.328328e-02  running_max(adj_p)=1.328328e-02
+
+--- raw-to-Holm-adjusted trace: Group D / p_sign (m=12) ---
+  rank= 1  ieee14_l100   raw_p=7.459707e-105  x12 -> 8.951649e-104  running_max(adj_p)=8.951649e-104
+  rank= 2  ieee14_l30    raw_p=4.092519e-103  x11 -> 4.501771e-102  running_max(adj_p)=4.501771e-102
+  rank= 3  ieee14_l50    raw_p=1.959483e-101  x10 -> 1.959483e-100  running_max(adj_p)=1.959483e-100
+  rank= 4  ieee14_l10    raw_p=2.639547e-84  x 9 -> 2.375593e-83  running_max(adj_p)=2.375593e-83
+  rank= 5  ieee39_l100   raw_p=3.756059e-25  x 8 -> 3.004847e-24  running_max(adj_p)=3.004847e-24
+  rank= 6  ieee39_l50    raw_p=1.403691e-08  x 7 -> 9.825834e-08  running_max(adj_p)=9.825834e-08
+  rank= 7  ieee118_l100   raw_p=3.910590e-07  x 6 -> 2.346354e-06  running_max(adj_p)=2.346354e-06
+  rank= 8  ieee118_l50    raw_p=4.678469e-05  x 5 -> 2.339235e-04  running_max(adj_p)=2.339235e-04
+  rank= 9  ieee39_l30    raw_p=1.173947e-04  x 4 -> 4.695787e-04  running_max(adj_p)=4.695787e-04
+  rank=10  ieee118_l30    raw_p=4.307697e-03  x 3 -> 1.292309e-02  running_max(adj_p)=1.292309e-02
+  rank=11  ieee39_l10    raw_p=1.219633e-01  x 2 -> 2.439266e-01  running_max(adj_p)=2.439266e-01
+  rank=12  ieee118_l10    raw_p=3.239436e-01  x 1 -> 3.239436e-01  running_max(adj_p)=3.239436e-01
+
+--- raw-to-Holm-adjusted trace: Group B / p_null_boot (m=12) ---
+  rank= 1  ieee14_l10    raw_p=4.999750e-05  x12 -> 5.999700e-04  running_max(adj_p)=5.999700e-04
+  rank= 2  ieee14_l30    raw_p=4.999750e-05  x11 -> 5.499725e-04  running_max(adj_p)=5.999700e-04
+  rank= 3  ieee14_l50    raw_p=4.999750e-05  x10 -> 4.999750e-04  running_max(adj_p)=5.999700e-04
+  rank= 4  ieee14_l100   raw_p=4.999750e-05  x 9 -> 4.499775e-04  running_max(adj_p)=5.999700e-04
+  rank= 5  ieee39_l30    raw_p=4.999750e-05  x 8 -> 3.999800e-04  running_max(adj_p)=5.999700e-04
+  rank= 6  ieee39_l50    raw_p=4.999750e-05  x 7 -> 3.499825e-04  running_max(adj_p)=5.999700e-04
+  rank= 7  ieee39_l100   raw_p=4.999750e-05  x 6 -> 2.999850e-04  running_max(adj_p)=5.999700e-04
+  rank= 8  ieee118_l30    raw_p=4.999750e-05  x 5 -> 2.499875e-04  running_max(adj_p)=5.999700e-04
+  rank= 9  ieee118_l100   raw_p=4.999750e-05  x 4 -> 1.999900e-04  running_max(adj_p)=5.999700e-04
+  rank=10  ieee118_l50    raw_p=4.999750e-05  x 3 -> 1.499925e-04  running_max(adj_p)=5.999700e-04
+  rank=11  ieee118_l10    raw_p=1.499925e-04  x 2 -> 2.999850e-04  running_max(adj_p)=5.999700e-04
+  rank=12  ieee39_l10    raw_p=4.899755e-02  x 1 -> 4.899755e-02  running_max(adj_p)=4.899755e-02
+
+--- raw-to-Holm-adjusted trace: Group D / p_null_boot (m=12) ---
+  rank= 1  ieee14_l10    raw_p=4.999750e-05  x12 -> 5.999700e-04  running_max(adj_p)=5.999700e-04
+  rank= 2  ieee14_l30    raw_p=4.999750e-05  x11 -> 5.499725e-04  running_max(adj_p)=5.999700e-04
+  rank= 3  ieee14_l50    raw_p=4.999750e-05  x10 -> 4.999750e-04  running_max(adj_p)=5.999700e-04
+  rank= 4  ieee14_l100   raw_p=4.999750e-05  x 9 -> 4.499775e-04  running_max(adj_p)=5.999700e-04
+  rank= 5  ieee39_l100   raw_p=4.999750e-05  x 8 -> 3.999800e-04  running_max(adj_p)=5.999700e-04
+  rank= 6  ieee39_l50    raw_p=4.999750e-05  x 7 -> 3.499825e-04  running_max(adj_p)=5.999700e-04
+  rank= 7  ieee118_l50    raw_p=4.999750e-05  x 6 -> 2.999850e-04  running_max(adj_p)=5.999700e-04
+  rank= 8  ieee118_l30    raw_p=4.999750e-05  x 5 -> 2.499875e-04  running_max(adj_p)=5.999700e-04
+  rank= 9  ieee118_l100   raw_p=4.999750e-05  x 4 -> 1.999900e-04  running_max(adj_p)=5.999700e-04
+  rank=10  ieee39_l10    raw_p=2.649868e-03  x 3 -> 7.949603e-03  running_max(adj_p)=7.949603e-03
+  rank=11  ieee39_l30    raw_p=4.649768e-03  x 2 -> 9.299535e-03  running_max(adj_p)=9.299535e-03
+  rank=12  ieee118_l10    raw_p=3.997300e-01  x 1 -> 3.997300e-01  running_max(adj_p)=3.997300e-01
+
+Group B: total degenerate (zero-variance) bootstrap resamples across all 12 configs x 20000 resamples each = 0 (worst single config: ieee14_l10, 0 of 20000 = 0.0000%)
+
+Group D: total degenerate (zero-variance) bootstrap resamples across all 12 configs x 20000 resamples each = 0 (worst single config: ieee14_l10, 0 of 20000 = 0.0000%)
+
+=== Pooled 24-test Holm check (sign test p-values; transparency only) ===
+Total disagreements between 12-family and pooled-24 Holm correction: 0
+
+=== Verification checklist ===
+All 12 configs: y_true arrays are ELEMENTWISE IDENTICAL between the clean reference and each attacked run (direct row-correspondence check, not just matching array lengths) -- the pairing assumption holds, not merely assumed. 2x2 partition sums to n_total; Group B/D recomputed counts match reported counts.
