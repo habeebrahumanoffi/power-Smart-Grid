@@ -135,6 +135,23 @@ Provenance: each phase's code is read-only with respect to prior phases' source 
 
 Reproducibility: SEED=42 fixed for training, data splits, and calibration splits; same train/val/test split reused from Phase 2 onward. Full command sequence in `FINAL_REPRODUCIBILITY.md`.
 
+Validation gates, zero regressions:
+
+| Gate | Result |
+|---|---|
+| Phase 3 | 24/24 |
+| Phase 4 | 29/29 |
+| Phase 6 | 19/19 |
+| Phase 7 | 85/85 |
+| Phase 8 | 38/38 |
+| Phase 9 | 44/44 |
+| Phase 10 | 34/34 |
+| Certificate recalibration | 36/36 |
+| Final certificate decision | 41/41 |
+| Scale-aware experiment | 47/47 |
+
+Known gap: `reports/federated/ieee118_per_client_final_eval.json` missing — Phase 3 timing artifact, left unresolved by deliberate scope decision, does not block any PhysBDD result.
+
 ## 7. Conclusion
 
 PINN prediction is high-fidelity on all three grids; this does not imply model integrity, which is evaluated separately throughout. The physics residual functions as a model-side, ground-truth-free integrity signal, but its strength under attack is scale-dependent, not uniform. IEEE39 admits a real, calibration-validated improvement under scale-aware retuning; IEEE118 does not, under either retuning attempt tested. PFIS-v2 raises detection but at an operational false-alarm cost the project does not accept, so PFIS-v1 is deployed. Negative results — backdoor erosion, D2's net-negative contribution, the entropy hypothesis, IEEE118's unresolved gap — are reported as found.
