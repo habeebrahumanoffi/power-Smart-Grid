@@ -1,0 +1,230 @@
+[
+  {
+    "run_id": "ieee14_lambda10",
+    "grid": "ieee14",
+    "lambda_bd": 10,
+    "skipped": false,
+    "n_test_split": 226,
+    "n_pos_test": 31,
+    "auroc_D1": 0.9594706368899917,
+    "auroc_D3": 0.962944582299421,
+    "auroc_gini": 0.8102564102564103,
+    "auroc_participation_ratio": 0.7702233250620347,
+    "auroc_D1_D3_gini_partratio_combo": 0.9690653432588916,
+    "combo_coefficients": {
+      "D1": 1.2523623142072218,
+      "D3": 1.5917893912232475,
+      "gini": 0.684398910824578,
+      "participation_ratio": 0.9157411134153047
+    }
+  },
+  {
+    "run_id": "ieee14_lambda30",
+    "grid": "ieee14",
+    "lambda_bd": 30,
+    "skipped": false,
+    "n_test_split": 226,
+    "n_pos_test": 31,
+    "auroc_D1": 0.9730355665839537,
+    "auroc_D3": 0.9755169561621174,
+    "auroc_gini": 0.8463192721257238,
+    "auroc_participation_ratio": 0.8157154673283705,
+    "auroc_D1_D3_gini_partratio_combo": 0.9766749379652605,
+    "combo_coefficients": {
+      "D1": 1.7524220229221223,
+      "D3": 1.7680724704904525,
+      "gini": 0.41729097998885595,
+      "participation_ratio": 0.8594197526135253
+    }
+  },
+  {
+    "run_id": "ieee14_lambda50",
+    "grid": "ieee14",
+    "lambda_bd": 50,
+    "skipped": false,
+    "n_test_split": 226,
+    "n_pos_test": 31,
+    "auroc_D1": 0.9809760132340778,
+    "auroc_D3": 0.9818031430934657,
+    "auroc_gini": 0.8574028122415219,
+    "auroc_participation_ratio": 0.819520264681555,
+    "auroc_D1_D3_gini_partratio_combo": 0.9827956989247312,
+    "combo_coefficients": {
+      "D1": 1.816208901253015,
+      "D3": 1.789492931727727,
+      "gini": 0.2647344289974052,
+      "participation_ratio": 0.6746921197462942
+    }
+  },
+  {
+    "run_id": "ieee14_lambda100",
+    "grid": "ieee14",
+    "lambda_bd": 100,
+    "skipped": false,
+    "n_test_split": 226,
+    "n_pos_test": 31,
+    "auroc_D1": 0.984449958643507,
+    "auroc_D3": 0.985277088502895,
+    "auroc_gini": 0.8349048800661704,
+    "auroc_participation_ratio": 0.8044665012406947,
+    "auroc_D1_D3_gini_partratio_combo": 0.9856079404466501,
+    "combo_coefficients": {
+      "D1": 1.9009892485549618,
+      "D3": 1.9010817082850207,
+      "gini": 0.18936425479154048,
+      "participation_ratio": 0.49134080469082186
+    }
+  },
+  {
+    "run_id": "ieee39_lambda10",
+    "grid": "ieee39",
+    "lambda_bd": 10,
+    "skipped": false,
+    "n_test_split": 225,
+    "n_pos_test": 24,
+    "auroc_D1": 0.7315505804311775,
+    "auroc_D3": 0.5333747927031509,
+    "auroc_gini": 0.5140961857379769,
+    "auroc_participation_ratio": 0.4850746268656716,
+    "auroc_D1_D3_gini_partratio_combo": 0.7079187396351575,
+    "combo_coefficients": {
+      "D1": 0.8339364651403618,
+      "D3": -0.6045491602342017,
+      "gini": 0.8507135433880312,
+      "participation_ratio": -0.47759671233427325
+    }
+  },
+  {
+    "run_id": "ieee39_lambda30",
+    "grid": "ieee39",
+    "lambda_bd": 30,
+    "skipped": false,
+    "n_test_split": 225,
+    "n_pos_test": 24,
+    "auroc_D1": 0.828150912106136,
+    "auroc_D3": 0.8171641791044777,
+    "auroc_gini": 0.6550580431177446,
+    "auroc_participation_ratio": 0.6660447761194029,
+    "auroc_D1_D3_gini_partratio_combo": 0.7218076285240465,
+    "combo_coefficients": {
+      "D1": 0.17705052211693628,
+      "D3": 0.13030994887607916,
+      "gini": 0.9017725143159906,
+      "participation_ratio": -0.2181445132630425
+    }
+  },
+  {
+    "run_id": "ieee39_lambda50",
+    "grid": "ieee39",
+    "lambda_bd": 50,
+    "skipped": false,
+    "n_test_split": 225,
+    "n_pos_test": 24,
+    "auroc_D1": 0.8530265339966833,
+    "auroc_D3": 0.8484660033167495,
+    "auroc_gini": 0.6865671641791045,
+    "auroc_participation_ratio": 0.7064676616915423,
+    "auroc_D1_D3_gini_partratio_combo": 0.7624378109452736,
+    "combo_coefficients": {
+      "D1": 0.19758534406333123,
+      "D3": 0.12485506662554752,
+      "gini": 0.7892343016151936,
+      "participation_ratio": 0.05254376172369122
+    }
+  },
+  {
+    "run_id": "ieee39_lambda100",
+    "grid": "ieee39",
+    "lambda_bd": 100,
+    "skipped": false,
+    "n_test_split": 225,
+    "n_pos_test": 24,
+    "auroc_D1": 0.8752072968490879,
+    "auroc_D3": 0.8760364842454395,
+    "auroc_gini": 0.7271973466003316,
+    "auroc_participation_ratio": 0.7415008291873963,
+    "auroc_D1_D3_gini_partratio_combo": 0.8254560530679934,
+    "combo_coefficients": {
+      "D1": 0.38634960791449724,
+      "D3": -0.012242766294194409,
+      "gini": 0.6857568684737456,
+      "participation_ratio": 0.3284411771936435
+    }
+  },
+  {
+    "run_id": "ieee118_lambda10",
+    "grid": "ieee118",
+    "lambda_bd": 10,
+    "skipped": false,
+    "n_test_split": 188,
+    "n_pos_test": 21,
+    "auroc_D1": 0.7351012261191903,
+    "auroc_D3": 0.8095238095238095,
+    "auroc_gini": 0.7159965782720273,
+    "auroc_participation_ratio": 0.7704590818363274,
+    "auroc_D1_D3_gini_partratio_combo": 0.6552609067579128,
+    "combo_coefficients": {
+      "D1": 0.3338982679130216,
+      "D3": 0.8202439814662502,
+      "gini": -0.18944390088169205,
+      "participation_ratio": -0.6046641300930022
+    }
+  },
+  {
+    "run_id": "ieee118_lambda30",
+    "grid": "ieee118",
+    "lambda_bd": 30,
+    "skipped": false,
+    "n_test_split": 188,
+    "n_pos_test": 21,
+    "auroc_D1": 0.7744510978043911,
+    "auroc_D3": 0.8753920729968634,
+    "auroc_gini": 0.7570573139435415,
+    "auroc_participation_ratio": 0.8118049615055604,
+    "auroc_D1_D3_gini_partratio_combo": 0.8223552894211578,
+    "combo_coefficients": {
+      "D1": 0.4032888290565802,
+      "D3": 0.48489983700444317,
+      "gini": -0.2548596399625481,
+      "participation_ratio": 0.0808135748535598
+    }
+  },
+  {
+    "run_id": "ieee118_lambda50",
+    "grid": "ieee118",
+    "lambda_bd": 50,
+    "skipped": false,
+    "n_test_split": 188,
+    "n_pos_test": 21,
+    "auroc_D1": 0.7850014257199887,
+    "auroc_D3": 0.88366124893071,
+    "auroc_gini": 0.7610493299116053,
+    "auroc_participation_ratio": 0.8203592814371257,
+    "auroc_D1_D3_gini_partratio_combo": 0.8283433133732535,
+    "combo_coefficients": {
+      "D1": 0.4745854209961437,
+      "D3": 0.448600958643251,
+      "gini": -0.2996027192591801,
+      "participation_ratio": 0.1675672470678141
+    }
+  },
+  {
+    "run_id": "ieee118_lambda100",
+    "grid": "ieee118",
+    "lambda_bd": 100,
+    "skipped": false,
+    "n_test_split": 188,
+    "n_pos_test": 21,
+    "auroc_D1": 0.7972626176218991,
+    "auroc_D3": 0.8896492728828057,
+    "auroc_gini": 0.7630453378956374,
+    "auroc_participation_ratio": 0.8303393213572854,
+    "auroc_D1_D3_gini_partratio_combo": 0.8588537211291702,
+    "combo_coefficients": {
+      "D1": 0.46089509095541803,
+      "D3": 0.393889539366238,
+      "gini": -0.16482512632515256,
+      "participation_ratio": 0.19700526992185724
+    }
+  }
+]

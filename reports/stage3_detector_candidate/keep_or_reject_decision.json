@@ -1,0 +1,24 @@
+{
+  "n_grids_where_combo_beats_standalone_at_lambda100": 1,
+  "n_grids_tested": 3,
+  "per_grid": [
+    {
+      "grid": "ieee14",
+      "combo_beats_standalone": true,
+      "combo_auroc": 0.9856079404466501,
+      "best_standalone_auroc": 0.985277088502895
+    },
+    {
+      "grid": "ieee39",
+      "combo_beats_standalone": false,
+      "combo_auroc": 0.8254560530679934,
+      "best_standalone_auroc": 0.8760364842454395
+    },
+    {
+      "grid": "ieee118",
+      "combo_beats_standalone": false,
+      "combo_auroc": 0.8588537211291702,
+      "best_standalone_auroc": 0.8896492728828057
+    }
+  ]
+}
