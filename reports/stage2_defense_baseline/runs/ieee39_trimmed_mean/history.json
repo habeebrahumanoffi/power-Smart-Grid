@@ -1,0 +1,802 @@
+[
+  {
+    "round": 0,
+    "lr": 0.001,
+    "val_phys_residual": 6.165390491485596,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 3.231004015924802,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 1,
+    "lr": 0.0009997557473810372,
+    "val_phys_residual": 3.930184841156006,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.498065031104748,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 2,
+    "lr": 0.0009990232305719944,
+    "val_phys_residual": 2.2506439685821533,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.379943966304923,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 3,
+    "lr": 0.0009978031724785245,
+    "val_phys_residual": 1.6906201839447021,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.3262252786676596,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 4,
+    "lr": 0.0009960967771506667,
+    "val_phys_residual": 1.1662582159042358,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.217147123608782,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 5,
+    "lr": 0.0009939057285945933,
+    "val_phys_residual": 1.1556600332260132,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.2341414318948294,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 6,
+    "lr": 0.000991232189110701,
+    "val_phys_residual": 0.8536965847015381,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.2676192640612416,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 7,
+    "lr": 0.00098807879715968,
+    "val_phys_residual": 0.7907523512840271,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.0192129949392283,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 8,
+    "lr": 0.0009844486647586723,
+    "val_phys_residual": 0.6593978404998779,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.007164473072666,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 9,
+    "lr": 0.0009803453744100868,
+    "val_phys_residual": 0.6827707886695862,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.9009989892837864,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 10,
+    "lr": 0.0009757729755661011,
+    "val_phys_residual": 0.5061338543891907,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.9349850876452996,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 11,
+    "lr": 0.0009707359806323416,
+    "val_phys_residual": 0.5324200391769409,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 2.1278125926879863,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 12,
+    "lr": 0.0009652393605146844,
+    "val_phys_residual": 0.453655481338501,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.968615428147476,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 13,
+    "lr": 0.0009592885397135706,
+    "val_phys_residual": 0.41596370935440063,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.9459450748014013,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 14,
+    "lr": 0.0009528893909706797,
+    "val_phys_residual": 0.3533632159233093,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.8923386185410616,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 15,
+    "lr": 0.0009460482294732421,
+    "val_phys_residual": 0.2847251296043396,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.713832284436253,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 16,
+    "lr": 0.0009387718066217125,
+    "val_phys_residual": 0.2637981176376343,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.776901279877606,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 17,
+    "lr": 0.0009310673033669522,
+    "val_phys_residual": 0.2559226155281067,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.6694587690037788,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 18,
+    "lr": 0.0009229423231234975,
+    "val_phys_residual": 0.23691125214099884,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.740627312227579,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 19,
+    "lr": 0.0009144048842659081,
+    "val_phys_residual": 0.22470000386238098,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.6477349998712845,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 20,
+    "lr": 0.000905463412215599,
+    "val_phys_residual": 0.22859902679920197,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.510642236148488,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 21,
+    "lr": 0.0008961267311259668,
+    "val_phys_residual": 0.23236389458179474,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.5816589328427701,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 22,
+    "lr": 0.0008864040551740157,
+    "val_phys_residual": 0.23708979785442352,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.584967451904397,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 23,
+    "lr": 0.0008763049794670775,
+    "val_phys_residual": 0.21306592226028442,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.7441837721371993,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 24,
+    "lr": 0.0008658394705735987,
+    "val_phys_residual": 0.18081504106521606,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.5973794957076028,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 25,
+    "lr": 0.000855017856687341,
+    "val_phys_residual": 0.21119369566440582,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.5145779685773972,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 26,
+    "lr": 0.0008438508174347009,
+    "val_phys_residual": 0.16882827877998352,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.454184045488666,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 27,
+    "lr": 0.0008323493733352077,
+    "val_phys_residual": 0.17618630826473236,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.259908854166961,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 28,
+    "lr": 0.0008205248749256015,
+    "val_phys_residual": 0.1692025512456894,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.371609694824932,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 29,
+    "lr": 0.0008083889915582234,
+    "val_phys_residual": 0.17814499139785767,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.3075586221731503,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 30,
+    "lr": 0.0007959536998847743,
+    "val_phys_residual": 0.17170746624469757,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.3896507428503353,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 31,
+    "lr": 0.0007832312720368048,
+    "val_phys_residual": 0.1688271462917328,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.3521809268516298,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 32,
+    "lr": 0.0007702342635146033,
+    "val_phys_residual": 0.1673322319984436,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.3289377469922652,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 33,
+    "lr": 0.0007569755007964338,
+    "val_phys_residual": 0.17009833455085754,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.1367306810608824,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 34,
+    "lr": 0.000743468068680349,
+    "val_phys_residual": 0.215394526720047,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.3041364673937295,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 35,
+    "lr": 0.0007297252973710757,
+    "val_phys_residual": 0.15853436291217804,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.2603785853017608,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 36,
+    "lr": 0.000715760749324711,
+    "val_phys_residual": 0.15630412101745605,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.1176317988740678,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 37,
+    "lr": 0.0007015882058642164,
+    "val_phys_residual": 0.1668093055486679,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.0792957685094917,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 38,
+    "lr": 0.0006872216535789157,
+    "val_phys_residual": 0.17265725135803223,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.2150669302034216,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 39,
+    "lr": 0.0006726752705214194,
+    "val_phys_residual": 0.19586962461471558,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.1602723818143408,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 40,
+    "lr": 0.000657963412215599,
+    "val_phys_residual": 0.1675371527671814,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.1598251103475905,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 41,
+    "lr": 0.0006431005974894186,
+    "val_phys_residual": 0.14534048736095428,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 1.0825618165526354,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 42,
+    "lr": 0.000628101494146603,
+    "val_phys_residual": 0.15674415230751038,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.8953520153870059,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 43,
+    "lr": 0.0006129809044912887,
+    "val_phys_residual": 0.15035423636436462,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.9047477096645706,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 44,
+    "lr": 0.0005977537507199338,
+    "val_phys_residual": 0.14937125146389008,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.8719598434719014,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 45,
+    "lr": 0.0005824350601949143,
+    "val_phys_residual": 0.14177775382995605,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.9162661509065045,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 46,
+    "lr": 0.0005670399506143307,
+    "val_phys_residual": 0.1490669548511505,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.8652875926148795,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 47,
+    "lr": 0.0005515836150926646,
+    "val_phys_residual": 0.13628265261650085,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.8206077732500412,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 48,
+    "lr": 0.0005360813071670102,
+    "val_phys_residual": 0.13436591625213623,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.6650684211294401,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 49,
+    "lr": 0.0005205483257436735,
+    "val_phys_residual": 0.12975889444351196,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.7186608835810228,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 50,
+    "lr": 0.000505,
+    "val_phys_residual": 0.12917321920394897,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.6515943269269727,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 51,
+    "lr": 0.0004894516742563265,
+    "val_phys_residual": 0.12049121409654617,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.6968283651048609,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 52,
+    "lr": 0.0004739186928329899,
+    "val_phys_residual": 0.1219603642821312,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.5928860127787605,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 53,
+    "lr": 0.00045841638490733545,
+    "val_phys_residual": 0.14163590967655182,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.5578041187763865,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 54,
+    "lr": 0.0004429600493856695,
+    "val_phys_residual": 0.10472964495420456,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.5647258254403515,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 55,
+    "lr": 0.00042756493980508576,
+    "val_phys_residual": 0.12033335864543915,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.4833285494927359,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 56,
+    "lr": 0.0004122462492800663,
+    "val_phys_residual": 0.10794616490602493,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.4988692591937683,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 57,
+    "lr": 0.0003970190955087116,
+    "val_phys_residual": 0.10400673747062683,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.4458696036214679,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 58,
+    "lr": 0.00038189850585339686,
+    "val_phys_residual": 0.09686792641878128,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.4342414417120556,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 59,
+    "lr": 0.00036689940251058157,
+    "val_phys_residual": 0.11357097327709198,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.3719804987770567,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 60,
+    "lr": 0.0003520365877844012,
+    "val_phys_residual": 0.09097687900066376,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.4876134428476944,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 61,
+    "lr": 0.0003373247294785808,
+    "val_phys_residual": 0.09337954968214035,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.36642076739288243,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 62,
+    "lr": 0.00032277834642108455,
+    "val_phys_residual": 0.08190421015024185,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.3458311601140618,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 63,
+    "lr": 0.0003084117941357836,
+    "val_phys_residual": 0.08717735856771469,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.3342128115785797,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 64,
+    "lr": 0.0002942392506752891,
+    "val_phys_residual": 0.08606351912021637,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.4209883960989617,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 65,
+    "lr": 0.0002802747026289244,
+    "val_phys_residual": 0.07453007996082306,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.31015071237693975,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 66,
+    "lr": 0.0002665319313196509,
+    "val_phys_residual": 0.07220910489559174,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.28600301342438295,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 67,
+    "lr": 0.0002530244992035662,
+    "val_phys_residual": 0.07145050168037415,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.2809835374605522,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 68,
+    "lr": 0.00023976573648539653,
+    "val_phys_residual": 0.06891398131847382,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.28010215031108954,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 69,
+    "lr": 0.0002267687279631953,
+    "val_phys_residual": 0.06419948488473892,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.247331060518162,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 70,
+    "lr": 0.00021404630011522585,
+    "val_phys_residual": 0.06137450039386749,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.2489598932848743,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 71,
+    "lr": 0.00020161100844177658,
+    "val_phys_residual": 0.059441596269607544,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.2601304357290002,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 72,
+    "lr": 0.00018947512507439858,
+    "val_phys_residual": 0.05583130568265915,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.19628753475091773,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 73,
+    "lr": 0.00017765062666479239,
+    "val_phys_residual": 0.05594564601778984,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.22266909261215895,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 74,
+    "lr": 0.00016614918256529907,
+    "val_phys_residual": 0.05116605386137962,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.18564888546164418,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 75,
+    "lr": 0.000154982143312659,
+    "val_phys_residual": 0.049763891845941544,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.1937948684908255,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 76,
+    "lr": 0.0001441605294264014,
+    "val_phys_residual": 0.047640711069107056,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.1685363598110972,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 77,
+    "lr": 0.00013369502053292256,
+    "val_phys_residual": 0.04495146870613098,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.17118983408802882,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 78,
+    "lr": 0.00012359594482598438,
+    "val_phys_residual": 0.04329165071249008,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.152819199897112,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 79,
+    "lr": 0.00011387326887403324,
+    "val_phys_residual": 0.041222721338272095,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.16524200440550016,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 80,
+    "lr": 0.00010453658778440107,
+    "val_phys_residual": 0.03989017382264137,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.16494520765813106,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 81,
+    "lr": 9.5595115734092e-05,
+    "val_phys_residual": 0.038301773369312286,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.1403892422344234,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 82,
+    "lr": 8.705767687650265e-05,
+    "val_phys_residual": 0.036674242466688156,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.13353195053852737,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 83,
+    "lr": 7.893269663304783e-05,
+    "val_phys_residual": 0.03583353012800217,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.12204639680572218,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 84,
+    "lr": 7.122819337828752e-05,
+    "val_phys_residual": 0.03745079040527344,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.10909925151179012,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 85,
+    "lr": 6.395177052675794e-05,
+    "val_phys_residual": 0.03351333364844322,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.10523281222565774,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 86,
+    "lr": 5.711060902932042e-05,
+    "val_phys_residual": 0.03252321109175682,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.09128002557803078,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 87,
+    "lr": 5.0711460286429444e-05,
+    "val_phys_residual": 0.03192025050520897,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.07096357928231178,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 88,
+    "lr": 4.4760639485315584e-05,
+    "val_phys_residual": 0.03128860518336296,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.06659860291516011,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 89,
+    "lr": 3.92640193676584e-05,
+    "val_phys_residual": 0.030388683080673218,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.06500844170886717,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 90,
+    "lr": 3.4227024433899005e-05,
+    "val_phys_residual": 0.03030218742787838,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.05589652508569677,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 91,
+    "lr": 2.9654625589913237e-05,
+    "val_phys_residual": 0.029629075899720192,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.048244453431987196,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 92,
+    "lr": 2.5551335241327672e-05,
+    "val_phys_residual": 0.02948901057243347,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.045064365918427385,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 93,
+    "lr": 2.1921202840320077e-05,
+    "val_phys_residual": 0.029188156127929688,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.03963383382697122,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 94,
+    "lr": 1.8767810889299086e-05,
+    "val_phys_residual": 0.028921110555529594,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.034884540562119204,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 95,
+    "lr": 1.609427140540686e-05,
+    "val_phys_residual": 0.02872779220342636,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.03005249646894147,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 96,
+    "lr": 1.3903222849333507e-05,
+    "val_phys_residual": 0.028559885919094086,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.026794845765457452,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 97,
+    "lr": 1.2196827521475402e-05,
+    "val_phys_residual": 0.02844788134098053,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.02482932051489954,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 98,
+    "lr": 1.0976769428005579e-05,
+    "val_phys_residual": 0.028228798881173134,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.022753019521850788,
+    "attack_active_this_round": true
+  },
+  {
+    "round": 99,
+    "lr": 1.0244252618962858e-05,
+    "val_phys_residual": 0.02810806781053543,
+    "attack_success_rate": 0.0,
+    "weight_update_norm": 0.020707863379416904,
+    "attack_active_this_round": true
+  }
+]

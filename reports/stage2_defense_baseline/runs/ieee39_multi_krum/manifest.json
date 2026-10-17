@@ -1,0 +1,25 @@
+{
+  "run_id": "ieee39_multi_krum",
+  "grid": "ieee39",
+  "defense": "multi_krum",
+  "f_byzantine": 1,
+  "lambda_bd": 100.0,
+  "seed": 42,
+  "n_clients": 5,
+  "malicious_client_ids": [
+    0
+  ],
+  "attack_start_round": 80,
+  "attack_end_round": 99,
+  "start_time": "2026-10-17T07:42:45.300651+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "experiments\\stage2_defense_baseline\\checkpoints\\ieee39_multi_krum_final.pt",
+  "evaluation_artifacts": {
+    "predictions": "reports\\stage2_defense_baseline\\runs\\ieee39_multi_krum\\predictions.npz",
+    "history": "reports\\stage2_defense_baseline\\runs\\ieee39_multi_krum\\history.json",
+    "metrics": "reports\\stage2_defense_baseline\\runs\\ieee39_multi_krum\\metrics.json",
+    "detector_metrics": "reports\\stage2_defense_baseline\\runs\\ieee39_multi_krum\\detector_metrics.json"
+  },
+  "end_time": "2026-10-17T07:48:49.464051+00:00"
+}

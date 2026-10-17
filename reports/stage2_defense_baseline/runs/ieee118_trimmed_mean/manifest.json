@@ -1,0 +1,25 @@
+{
+  "run_id": "ieee118_trimmed_mean",
+  "grid": "ieee118",
+  "defense": "trimmed_mean",
+  "f_byzantine": 1,
+  "lambda_bd": 100.0,
+  "seed": 42,
+  "n_clients": 5,
+  "malicious_client_ids": [
+    0
+  ],
+  "attack_start_round": 80,
+  "attack_end_round": 99,
+  "start_time": "2026-10-17T07:48:49.476140+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "experiments\\stage2_defense_baseline\\checkpoints\\ieee118_trimmed_mean_final.pt",
+  "evaluation_artifacts": {
+    "predictions": "reports\\stage2_defense_baseline\\runs\\ieee118_trimmed_mean\\predictions.npz",
+    "history": "reports\\stage2_defense_baseline\\runs\\ieee118_trimmed_mean\\history.json",
+    "metrics": "reports\\stage2_defense_baseline\\runs\\ieee118_trimmed_mean\\metrics.json",
+    "detector_metrics": "reports\\stage2_defense_baseline\\runs\\ieee118_trimmed_mean\\detector_metrics.json"
+  },
+  "end_time": "2026-10-17T08:20:50.569846+00:00"
+}
