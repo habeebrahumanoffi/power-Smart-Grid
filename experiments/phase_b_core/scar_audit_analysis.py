@@ -1,5 +1,7 @@
 """
-Phase-B Core adversarial-scar audit -- corrected paired-inference script (round 4 of review).
+Phase-B Core adversarial-scar audit -- final paired-inference script, after 7 rounds of
+methodological review. See reports/phase_b_core/SCAR_AUDIT_REVISION_HISTORY.md for the
+full round-by-round account of what was wrong at each prior attempt and why.
 
 Inputs (already on disk, produced by the existing, unmodified Phase-B Core experiment --
 no new training; paths are relative to the repo root C:\\PINN_smartgrid):
