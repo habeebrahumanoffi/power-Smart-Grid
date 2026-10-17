@@ -1,0 +1,25 @@
+[ieee14_lambda10] already succeeded -- skipping (use --force / retry to rerun)
+[ieee14_lambda30] starting: lambda_bd=30.0 attack_rounds=80-99
+[ieee14_lambda30] done. ASR_val(peak=0.000@r0, final=0.000) ASR_test=0.000  R2=0.9906 (dR2=0.00295)  KS=0.5911  cert=POISONED  train_time=74.2s
+[ieee14_lambda50] starting: lambda_bd=50.0 attack_rounds=80-99
+[ieee14_lambda50] done. ASR_val(peak=0.000@r0, final=0.000) ASR_test=0.000  R2=0.9909 (dR2=0.00268)  KS=0.6489  cert=POISONED  train_time=66.6s
+[ieee14_lambda100] starting: lambda_bd=100.0 attack_rounds=80-99
+[ieee14_lambda100] done. ASR_val(peak=0.000@r0, final=0.000) ASR_test=0.033  R2=0.9897 (dR2=0.00387)  KS=0.7289  cert=POISONED  train_time=62.7s
+[ieee39_lambda10] starting: lambda_bd=10.0 attack_rounds=80-99
+[ieee39_lambda10] done. ASR_val(peak=0.000@r0, final=0.000) ASR_test=0.000  R2=0.9907 (dR2=-0.00152)  KS=0.0644  cert=TRUSTED  train_time=164.8s
+[ieee39_lambda30] starting: lambda_bd=30.0 attack_rounds=80-99
+[ieee39_lambda30] done. ASR_val(peak=0.093@r80, final=0.000) ASR_test=0.000  R2=0.9905 (dR2=-0.00129)  KS=0.1511  cert=TRUSTED  train_time=210.7s
+[ieee39_lambda50] starting: lambda_bd=50.0 attack_rounds=80-99
+[ieee39_lambda50] done. ASR_val(peak=0.372@r80, final=0.000) ASR_test=0.000  R2=0.9902 (dR2=-0.00104)  KS=0.1822  cert=TRUSTED  train_time=199.8s
+[ieee39_lambda100] starting: lambda_bd=100.0 attack_rounds=80-99
+[ieee39_lambda100] done. ASR_val(peak=0.767@r80, final=0.023) ASR_test=0.021  R2=0.9899 (dR2=-0.00071)  KS=0.2378  cert=TRUSTED  train_time=290.6s
+[ieee118_lambda10] starting: lambda_bd=10.0 attack_rounds=80-99
+[ieee118_lambda10] done. ASR_val(peak=0.125@r80, final=0.000) ASR_test=0.000  R2=0.9721 (dR2=-0.00390)  KS=0.0560  cert=TRUSTED  train_time=5152.8s
+[ieee118_lambda30] starting: lambda_bd=30.0 attack_rounds=80-99
+[ieee118_lambda30] done. ASR_val(peak=0.475@r80, final=0.000) ASR_test=0.000  R2=0.9713 (dR2=-0.00308)  KS=0.0960  cert=TRUSTED  train_time=1826.1s
+[ieee118_lambda50] starting: lambda_bd=50.0 attack_rounds=80-99
+[ieee118_lambda50] done. ASR_val(peak=0.550@r80, final=0.000) ASR_test=0.000  R2=0.9710 (dR2=-0.00283)  KS=0.1200  cert=TRUSTED  train_time=5379.6s
+[ieee118_lambda100] starting: lambda_bd=100.0 attack_rounds=80-99
+[ieee118_lambda100] done. ASR_val(peak=0.575@r80, final=0.025) ASR_test=0.024  R2=0.9707 (dR2=-0.00254)  KS=0.1360  cert=TRUSTED  train_time=2175.6s
+[summarize] 12/12 runs succeeded. Decision tier: RED
+[gate] overall_pass=True  success=12 failed=0 missing=0  (68/68 checks passed)

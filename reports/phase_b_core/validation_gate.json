@@ -1,0 +1,423 @@
+{
+  "overall_pass": true,
+  "passed_checks": [
+    "exactly_12_configs_defined",
+    "4_lambda_values",
+    "3_grids",
+    "attack_rounds_80_99_inclusive",
+    "single_malicious_client",
+    "pfis_v1_weights_unmodified",
+    "no_production_files_modified",
+    "ieee14_lambda10_manifest_matches_intended_config",
+    "ieee14_lambda10_metrics_artifact_present",
+    "ieee14_lambda10_detector_artifact_present",
+    "ieee14_lambda10_trigger_target_artifact_present",
+    "ieee14_lambda10_pfis_v1_weights_used_in_scoring",
+    "ieee14_lambda30_manifest_matches_intended_config",
+    "ieee14_lambda30_metrics_artifact_present",
+    "ieee14_lambda30_detector_artifact_present",
+    "ieee14_lambda30_trigger_target_artifact_present",
+    "ieee14_lambda30_pfis_v1_weights_used_in_scoring",
+    "ieee14_lambda50_manifest_matches_intended_config",
+    "ieee14_lambda50_metrics_artifact_present",
+    "ieee14_lambda50_detector_artifact_present",
+    "ieee14_lambda50_trigger_target_artifact_present",
+    "ieee14_lambda50_pfis_v1_weights_used_in_scoring",
+    "ieee14_lambda100_manifest_matches_intended_config",
+    "ieee14_lambda100_metrics_artifact_present",
+    "ieee14_lambda100_detector_artifact_present",
+    "ieee14_lambda100_trigger_target_artifact_present",
+    "ieee14_lambda100_pfis_v1_weights_used_in_scoring",
+    "ieee39_lambda10_manifest_matches_intended_config",
+    "ieee39_lambda10_metrics_artifact_present",
+    "ieee39_lambda10_detector_artifact_present",
+    "ieee39_lambda10_trigger_target_artifact_present",
+    "ieee39_lambda10_pfis_v1_weights_used_in_scoring",
+    "ieee39_lambda30_manifest_matches_intended_config",
+    "ieee39_lambda30_metrics_artifact_present",
+    "ieee39_lambda30_detector_artifact_present",
+    "ieee39_lambda30_trigger_target_artifact_present",
+    "ieee39_lambda30_pfis_v1_weights_used_in_scoring",
+    "ieee39_lambda50_manifest_matches_intended_config",
+    "ieee39_lambda50_metrics_artifact_present",
+    "ieee39_lambda50_detector_artifact_present",
+    "ieee39_lambda50_trigger_target_artifact_present",
+    "ieee39_lambda50_pfis_v1_weights_used_in_scoring",
+    "ieee39_lambda100_manifest_matches_intended_config",
+    "ieee39_lambda100_metrics_artifact_present",
+    "ieee39_lambda100_detector_artifact_present",
+    "ieee39_lambda100_trigger_target_artifact_present",
+    "ieee39_lambda100_pfis_v1_weights_used_in_scoring",
+    "ieee118_lambda10_manifest_matches_intended_config",
+    "ieee118_lambda10_metrics_artifact_present",
+    "ieee118_lambda10_detector_artifact_present",
+    "ieee118_lambda10_trigger_target_artifact_present",
+    "ieee118_lambda10_pfis_v1_weights_used_in_scoring",
+    "ieee118_lambda30_manifest_matches_intended_config",
+    "ieee118_lambda30_metrics_artifact_present",
+    "ieee118_lambda30_detector_artifact_present",
+    "ieee118_lambda30_trigger_target_artifact_present",
+    "ieee118_lambda30_pfis_v1_weights_used_in_scoring",
+    "ieee118_lambda50_manifest_matches_intended_config",
+    "ieee118_lambda50_metrics_artifact_present",
+    "ieee118_lambda50_detector_artifact_present",
+    "ieee118_lambda50_trigger_target_artifact_present",
+    "ieee118_lambda50_pfis_v1_weights_used_in_scoring",
+    "ieee118_lambda100_manifest_matches_intended_config",
+    "ieee118_lambda100_metrics_artifact_present",
+    "ieee118_lambda100_detector_artifact_present",
+    "ieee118_lambda100_trigger_target_artifact_present",
+    "ieee118_lambda100_pfis_v1_weights_used_in_scoring",
+    "all_run_failures_captured_in_manifests"
+  ],
+  "failed_checks": [],
+  "warnings": [],
+  "failed_run_ids": [],
+  "missing_artifacts": [],
+  "unsupported_metric_claims": [],
+  "n_success": 12,
+  "n_failed": 0,
+  "n_missing_or_not_run": 0,
+  "checks": [
+    {
+      "check": "exactly_12_configs_defined",
+      "passed": true,
+      "detail": "n=12"
+    },
+    {
+      "check": "4_lambda_values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "3_grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attack_rounds_80_99_inclusive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "single_malicious_client",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pfis_v1_weights_unmodified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_production_files_modified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda10_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee14_lambda10_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda10_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda10_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda10_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda30_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee14_lambda30_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda30_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda30_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda30_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda50_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee14_lambda50_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda50_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda50_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda50_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda100_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee14_lambda100_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda100_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda100_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_lambda100_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda10_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee39_lambda10_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda10_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda10_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda10_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda30_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee39_lambda30_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda30_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda30_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda30_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda50_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee39_lambda50_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda50_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda50_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda50_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda100_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee39_lambda100_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda100_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda100_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_lambda100_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda10_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee118_lambda10_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda10_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda10_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda10_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda30_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee118_lambda30_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda30_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda30_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda30_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda50_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee118_lambda50_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda50_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda50_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda50_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda100_manifest_matches_intended_config",
+      "passed": true,
+      "detail": "grid_ok=True lambda_ok=True rounds_ok=True clients_ok=True"
+    },
+    {
+      "check": "ieee118_lambda100_metrics_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda100_detector_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda100_trigger_target_artifact_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_lambda100_pfis_v1_weights_used_in_scoring",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all_run_failures_captured_in_manifests",
+      "passed": true,
+      "detail": "12 success, 0 failed, 0 missing/not-run"
+    }
+  ]
+}

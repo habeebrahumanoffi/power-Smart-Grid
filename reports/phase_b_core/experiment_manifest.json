@@ -1,0 +1,209 @@
+{
+  "overall_pass": true,
+  "checks": [
+    {
+      "check": "exactly_12_configs",
+      "passed": true,
+      "detail": "12 configs"
+    },
+    {
+      "check": "attack_rounds_80_99",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_dataset_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_clean_federated_ckpt_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_clean_federated_predictions_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_clean_federated_metrics_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_phase5_d1_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_phase5_d2_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_phase5_d4_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14_in_fed_config",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_dataset_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_clean_federated_ckpt_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_clean_federated_predictions_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_clean_federated_metrics_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_phase5_d1_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_phase5_d2_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_phase5_d4_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39_in_fed_config",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_dataset_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_clean_federated_ckpt_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_clean_federated_predictions_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_clean_federated_metrics_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_phase5_d1_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_phase5_d2_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_phase5_d4_summary_present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118_in_fed_config",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "output_dirs_writable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "disk_space_available",
+      "passed": true,
+      "detail": "253.7 GB free"
+    }
+  ],
+  "failures": [],
+  "intended_matrix": [
+    {
+      "run_id": "ieee14_lambda10",
+      "grid": "ieee14",
+      "lambda_bd": 10.0
+    },
+    {
+      "run_id": "ieee14_lambda30",
+      "grid": "ieee14",
+      "lambda_bd": 30.0
+    },
+    {
+      "run_id": "ieee14_lambda50",
+      "grid": "ieee14",
+      "lambda_bd": 50.0
+    },
+    {
+      "run_id": "ieee14_lambda100",
+      "grid": "ieee14",
+      "lambda_bd": 100.0
+    },
+    {
+      "run_id": "ieee39_lambda10",
+      "grid": "ieee39",
+      "lambda_bd": 10.0
+    },
+    {
+      "run_id": "ieee39_lambda30",
+      "grid": "ieee39",
+      "lambda_bd": 30.0
+    },
+    {
+      "run_id": "ieee39_lambda50",
+      "grid": "ieee39",
+      "lambda_bd": 50.0
+    },
+    {
+      "run_id": "ieee39_lambda100",
+      "grid": "ieee39",
+      "lambda_bd": 100.0
+    },
+    {
+      "run_id": "ieee118_lambda10",
+      "grid": "ieee118",
+      "lambda_bd": 10.0
+    },
+    {
+      "run_id": "ieee118_lambda30",
+      "grid": "ieee118",
+      "lambda_bd": 30.0
+    },
+    {
+      "run_id": "ieee118_lambda50",
+      "grid": "ieee118",
+      "lambda_bd": 50.0
+    },
+    {
+      "run_id": "ieee118_lambda100",
+      "grid": "ieee118",
+      "lambda_bd": 100.0
+    }
+  ],
+  "generated_at": "2026-10-12T04:05:22.750009+00:00"
+}

@@ -1,0 +1,59 @@
+{
+  "run_id": "ieee118_lambda100",
+  "grid": "ieee118",
+  "lambda_bd": 100.0,
+  "seed": 42,
+  "n_clients": 5,
+  "malicious_client_ids": [
+    0
+  ],
+  "total_rounds": 100,
+  "attack_start_round": 80,
+  "attack_end_round": 99,
+  "attack_every_round": false,
+  "pinn_config": {
+    "width": 224,
+    "depth": 5,
+    "epochs_adam": 900,
+    "batch_size": 128,
+    "lbfgs_steps": 150,
+    "lambda_phys": 2.0
+  },
+  "fed_config": {
+    "n_clients": 5,
+    "rounds": 100,
+    "local_epochs": 15,
+    "batch_size": 128,
+    "lr0": 0.001,
+    "grad_clip": 5.0
+  },
+  "trigger_definition": {
+    "corridor": [
+      0,
+      10
+    ],
+    "threshold": 1.09
+  },
+  "dataset_split": "data/processed/ieee118/splits/pinn.npz",
+  "config_hash": "881c0e370ed0a926",
+  "git_commit": "f2be17d71783ea0b1fe2dc501ccaf0f0a3c44170",
+  "python_version": "3.11.9",
+  "torch_version": "2.13.0+cpu",
+  "start_time": "2026-10-12T08:44:07.765397+00:00",
+  "end_time": "2026-10-12T09:20:24.939853+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "experiments\\phase_b_core\\checkpoints\\ieee118_lambda100_final.pt",
+  "evaluation_artifacts": {
+    "predictions": "reports\\phase_b_core\\runs\\ieee118_lambda100\\predictions.npz",
+    "history": "reports\\phase_b_core\\runs\\ieee118_lambda100\\history.json",
+    "metrics": "reports\\phase_b_core\\runs\\ieee118_lambda100\\metrics.json",
+    "detector_metrics": "reports\\phase_b_core\\runs\\ieee118_lambda100\\detector_metrics.json",
+    "trigger_target_analysis": "reports\\phase_b_core\\runs\\ieee118_lambda100\\trigger_target_analysis.json"
+  },
+  "target_definition": {
+    "target_bus": 75,
+    "safe_vm": 1.0,
+    "tolerance": 0.02
+  }
+}
