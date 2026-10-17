@@ -1,0 +1,237 @@
+{
+  "n_pass": 46,
+  "n_total": 46,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "physbdd/pfis.py WEIGHTS (v1) unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/pfis_version.py still deploys v1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d1_residual.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d2_strip.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d3_kirchhoff.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/d4_trigger_recovery.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/pfis.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physbdd/certificate.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pinn/pinn_model.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "federated/training/federated_trainer.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attacks/backdoor_attack.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attacks/attack_pipeline.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attacks/attack_config.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "data/generate_datasets.py exists, not modified by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no new checkpoints directory created by v1.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: gini finite, in [0,1]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14: participation_ratio finite, non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: gini finite, in [0,1]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39: participation_ratio finite, non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: gini finite, in [0,1]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118: participation_ratio finite, non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14 target=0.7: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14 target=0.8: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee14 target=0.9: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39 target=0.7: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39 target=0.8: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee39 target=0.9: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118 target=0.7: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118 target=0.8: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ieee118 target=0.9: cumulative_mass>=target OR K==cap(n_bus/4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certificate_v15_results_random.csv: covers all 3 grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certificate_v15_results_stratified.csv: covers all 3 grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "task3_adaptive_k.csv: covers all 3 grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "task4_graph_localization.csv: covers all 3 grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "task5_complementarity.csv: covers all 3 grids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "task3/task5 compute AUROC only on test_idx (not val_idx)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "certificate_analysis.py: ground-truth trigger mask never used inside scoring (only labels arrays used for AUROC/eval downstream, not for certify())",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments/scale_aware_physbdd/SCALE_AWARE_REPORT.md untouched (entropy rejection still on record)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "v15_features.py does not reimplement/re-test entropy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "score_clean_model + fuse reproducible across calls",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Phase 3 gate (24/24 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 4 gate (29/29 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 6 gate (19/19 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 7 gate (85/85 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 8 gate (38/38 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    },
+    {
+      "check": "Phase 9 gate (44/44 expected)",
+      "passed": true,
+      "detail": "exit code 0"
+    }
+  ]
+}
