@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PhysBDD: Physics-Residual Integrity Auditing for Federated Physics-Informed Digital Twins in Smart Power Grids"
+authors:
+  - name: "habeebrahumanoffi"
+date-released: 2026-10-18
+url: "https://github.com/habeebrahumanoffi/power-Smart-Grid"
+license: MIT
