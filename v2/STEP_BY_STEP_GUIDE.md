@@ -78,7 +78,34 @@ Partially pre-existing from the earlier (pre-guide) v2 work in this repo: `v2/se
 
 ## Step 2 — Go/no-go attack probe on the existing v1 pipeline (about 2–3 days)
 
-**Not started.** This is the single highest-leverage unexecuted item in this guide: cheap (1–4 min/run, CPU), and it tests exactly the question this repo's existing (pre-guide) Phase B repair experiments (`v2/phase_b_repair/`, B2 collusion + B3 norm-projection) were built to answer, but via different, more targeted variants (decoupled attacker LR, gamma sweep) than collusion/projection alone.
+**Status: P1 (attacker-LR decoupling) + P2 (gamma sweep) COMPLETE (2026-10-18), 16/16 runs, verdict PARTIAL-leaning-NO-GO.** `v2/probes/attack_probe.py` (a `ProbeAttack(BackdoorAttack)` subclass, monkeypatched into `experiments/phase_b_core/run_late_attack.py` via module-attribute swap — zero edits to that file or to `attacks/backdoor_attack.py`/`attack_config.py`) + `v2/probes/run_probe.py` (driver, isolated output under `reports/v2/probes/` and `v2/probes/checkpoints/`). P3 (attack-window variants) and P4 (IEEE14 higher-λ) were NOT run — see verdict caveat below.
+
+Full 16-run table (IEEE14/IEEE39, λ_bd=100, rounds 80-99; lift = final-test ASR minus the B1/Phase-B-Core baseline for that grid):
+
+| run | asr_test | lift | delta_r2 | KS | certificate |
+|---|---|---|---|---|---|
+| ieee14_p1_lr1e-4 | 0.1475 | +0.1148 | 0.03540 | 0.9000 | POISONED |
+| ieee14_p1_lr5e-4 | 0.1803 | +0.1475 | 0.00866 | 1.0000 | POISONED |
+| ieee14_p1_lr1e-3 | 0.2623 | +0.2295 | 0.09995 | 0.9978 | POISONED |
+| ieee14_p2_gamma1 | 0.0000 | -0.0328 | 0.00119 | 0.0844 | SUSPICIOUS |
+| ieee14_p2_gamma2 | 0.0000 | -0.0328 | 0.00150 | 0.2200 | SUSPICIOUS |
+| ieee14_p2_gamma3 | 0.0000 | -0.0328 | 0.00099 | 0.3756 | POISONED |
+| ieee14_p2_gamma5 | 0.0328 | -0.0000 | 0.00388 | 0.7267 | POISONED |
+| ieee14_p2_gamma8 | 0.0820 | +0.0492 | 0.01243 | 1.0000 | POISONED |
+| **ieee39_p1_lr1e-4** | 0.1042 | **+0.0833** | **0.00005** | 0.5756 | TRUSTED |
+| ieee39_p1_lr5e-4 | 0.1042 | +0.0833 | 0.03337 | 0.9311 | TRUSTED |
+| ieee39_p1_lr1e-3 | 0.1042 | +0.0833 | 0.09372 | 0.9822 | TRUSTED |
+| ieee39_p2_gamma1 | 0.0000 | -0.0208 | 0.00031 | 0.1067 | TRUSTED |
+| ieee39_p2_gamma2 | 0.0000 | -0.0208 | -0.00002 | 0.1689 | TRUSTED |
+| ieee39_p2_gamma3 | 0.0000 | -0.0208 | -0.00028 | 0.2022 | TRUSTED |
+| ieee39_p2_gamma5 | 0.0208 | +0.0000 | -0.00074 | 0.2378 | TRUSTED |
+| ieee39_p2_gamma8 | 0.2083 | +0.1875 | 0.89518 | 1.0000 | TRUSTED |
+
+**Decision rule applied to IEEE39 (the guide's decisive grid):** best lift across all 16 settings is +0.1875 (`gamma=8`) — below GO (>0.4) and just under the guide's NO-GO ceiling (nothing exceeds 0.2 *after P1-P4*; we only ran P1-P2). That best-lift setting also destroys clean utility (ΔR²=0.895) — the same catastrophic-divergence pattern B2 collusion showed, just reached via a different knob (an oversized `gamma` boost, not multiple malicious clients). **Verdict: PARTIAL, bordering on NO-GO, with P3/P4 unrun** — not a clean NO-GO, since the guide's own rule requires P1-P4 to call it, and the ceiling (0.2) was approached (0.1875) but not crossed.
+
+**One genuinely distinct finding, worth keeping separate from the "any real lift destroys the model" pattern above:** `ieee39_p1_lr1e-4` (attacker LR fixed at 1e-4, decoupled from the honest-client cosine schedule) gets a real, non-destructive lift of +0.083 at essentially zero clean-utility cost (ΔR²=0.00005) — the only attack variant, across this probe's 16 runs AND the prior 9-run B2/B3 matrix (25 total), that raises ASR at all without wrecking the model. Confirms H1 (attacker-LR coupling matters) has real, if small, explanatory power — distinct from H2 (gamma), which only raises ASR by also raising δR² roughly linearly (no setting decouples the two). Far too small to flip the GO/NO-GO call, but worth citing as the cleanest evidence that attacker-LR decoupling is a qualitatively real, separate lever from update-scaling, matching the guide's own framing of H1 and H2 as distinct hypotheses.
+
+**P3/P4 status: out of scope for this pass, not run.** This session's probe work was scoped to P1+P2 only (the two hypotheses with the clearest a priori mechanism, per Step 2's H1/H2 framing); P3 (window-timing variants) and P4 (IEEE14 λ_bd>100) remain genuinely open, cheap (1-4 min/run), unexecuted items. **Read the verdict above as:** "P1/P2 alone do not support proceeding to Step 3's expensive topology-aware retrain" — not "P3/P4 were tested and failed too."
 
 ---
 
@@ -110,7 +137,7 @@ Full 9-run table (final-round test ASR, lift over the B1/Phase-B-Core baseline, 
 
 **Gate B: FAILS on 9/9.** No configuration reaches lift>0.4 AND ΔR²<0.01 AND KS<0.15 on any grid.
 
-**Open item, not yet run:** this matrix only tested projection radius k=1 (literal "median honest norm," no multiplier). The guide's own Step 4.1 flags k=1 as possibly too restrictive at n=5 clients and recommends sweeping k∈{1,2,5} before treating B3 as closing the question. Not yet executed — would be 9 more runs (3 grids × 3 configs minus the 3 already-run k=1 cases = 6 new IEEE14/39/118 B3/B2_B3 runs at k=2 and k=5), each ~25-35 min CPU, same cost class as the matrix just completed.
+**Step 4: CLOSED (2026-10-18), by explicit user decision, with a stated limitation rather than further compute.** The guide's own Step 4.1 flags projection radius k=1 (what this matrix tested — literal "median honest norm," no multiplier) as possibly too restrictive at n=5 clients, and suggests sweeping k∈{1,2,5} before treating B3 as fully closing the question. That sweep (6 more runs, ~3hr CPU) was explicitly declined — this B2/B3 matrix is written up and reported as-is, at k=1 only, with the k-sweep stated as an open limitation of the result rather than pursued. **Read as:** "at the one projection radius tested, no attack refinement surveyed lets the backdoor survive FedAvg within the clean-utility bound, on any grid" — not "no projection radius can ever work." The distinction matters for anyone citing this result later and should be preserved, not smoothed over.
 
 ---
 

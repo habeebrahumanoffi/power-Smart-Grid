@@ -1,0 +1,34 @@
+{
+  "run_id": "ieee14_probe_p2_gamma2",
+  "grid": "ieee14",
+  "lambda_bd": 100.0,
+  "probe_id": "p2_gamma2",
+  "atk_lr": null,
+  "gamma": 2.0,
+  "attack_start_round": 80,
+  "attack_end_round": 99,
+  "start_time": 1792312632.4405808,
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\probes\\checkpoints\\ieee14_probe_p2_gamma2_final.pt",
+  "evaluation_artifacts": {
+    "predictions": "reports\\v2\\probes\\runs\\ieee14_probe_p2_gamma2\\predictions.npz",
+    "history": "reports\\v2\\probes\\runs\\ieee14_probe_p2_gamma2\\history.json",
+    "metrics": "reports\\v2\\probes\\runs\\ieee14_probe_p2_gamma2\\metrics.json",
+    "detector_metrics": "reports\\v2\\probes\\runs\\ieee14_probe_p2_gamma2\\detector_metrics.json",
+    "trigger_target_analysis": "reports\\v2\\probes\\runs\\ieee14_probe_p2_gamma2\\trigger_target_analysis.json"
+  },
+  "trigger_definition": {
+    "corridor": [
+      0,
+      3
+    ],
+    "threshold": 1.15
+  },
+  "target_definition": {
+    "target_bus": 7,
+    "safe_vm": 1.0,
+    "tolerance": 0.02
+  },
+  "end_time": 1792312681.6737003
+}

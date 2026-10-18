@@ -1,0 +1,7 @@
+{
+  "A_trigger_and_target": 1,
+  "B_trigger_no_target": 47,
+  "C_notrigger_target": 0,
+  "D_notrigger_notarget": 402,
+  "n_test": 450
+}
