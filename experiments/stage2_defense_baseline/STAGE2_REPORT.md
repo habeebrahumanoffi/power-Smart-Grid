@@ -56,6 +56,15 @@ Both trimmed-mean and Multi-Krum bring this to exactly 0.000 in every one of
 the 6 runs — a consistent, unambiguous improvement in the one behavioral
 metric both defenses were designed to address.
 
+**Caveat on "eliminate" (added 2026-10-18).** The FedAvg baseline being
+eliminated is 2/61 (IEEE14), 1/48 (IEEE39), and 1/42 (IEEE118) triggered
+test samples — not a large or statistically established behavioral effect
+to begin with. "Eliminated" means 1–2 samples flip from hit to miss per
+grid; at this sample count the before/after difference is not distinguishable
+from zero by any formal test, and the result should be read as "the already-small
+residual ASR disappears," not as evidence of a robust defense against a
+strong attack.
+
 **2. IEEE14's certificate drops from POISONED to SUSPICIOUS under both
 defenses.** This is the clearest connection between Stage 2 and the
 adversarial-scar audit (Section 7 / `PHASE_B_CORE_REPORT.md` §19b): IEEE14

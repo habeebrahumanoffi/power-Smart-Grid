@@ -200,12 +200,22 @@ the 0.4 GREEN bar and the 0.05 RED ceiling. **Decision: RED.**
 The attack is not inert: peak validation ASR during the attack window itself
 reaches 0.767 (IEEE39, λ_bd=100) and 0.575 (IEEE118, λ_bd=100) — the scaled
 malicious update does land. It is erosion, not installation failure, that
-produces the RED result, and that erosion is round-level, not a gradual
-drift: on `ieee118_λbd100`, ASR hits 0.575 on the very first attack round
-(round 80) then collapses toward zero within one to two subsequent
-aggregations, consistent with four honest clients' averaged update washing
-out a single scaled malicious contribution under the current unclipped
-`scale_gamma` convention.
+produces the RED result. **Correction (2026-10-18):** the erosion is not a
+single collapse-and-stay-down event. The round-by-round trace on
+`ieee39_λbd100` and `ieee118_λbd100` shows ASR peaking at the first attack
+round, then alternating between ≈0 and partial recovery every other round
+while decaying, across all 20 active attack rounds 80–99 (IEEE39:
+0.767→0→0.372→0→0.070→0→0.023; IEEE118: 0.575→0→0.400→0→0.150→0→0.025).
+The attacker is active in every one of these rounds, so this is a repeating
+period-2 pattern across ten attack/aggregation cycles, not one FedAvg
+aggregation washing out a single contribution. The underlying mechanism is
+not established; two candidate causes remain untested: (H1) the attacker's
+local training uses the same cosine-annealed learning rate as the honest
+clients, so its signal weakens in step with the schedule rather than being
+overwhelmed by aggregation; (H2) the fixed `scale_gamma = 1/own_weight`
+boost (≈5× at n=5 clients) amplifies local training noise into this
+ringing. Both are plausible and neither has been isolated by the existing
+data.
 
 Per the pre-registered decision discipline, RED means stop: the
 attack-refinement escalation path (collusion, norm-constrained optimization,
@@ -304,7 +314,13 @@ investigated further).
 
 **Results.** Both defenses eliminate the residual final-test ASR FedAvg
 left behind at this λ_bd on every grid (0.021–0.033 under FedAvg → 0.000
-under either defense, all 6 configurations). IEEE14's certificate drops
+under either defense, all 6 configurations). **Caveat (added 2026-10-18):**
+this "elimination" is 2/61 (IEEE14), 1/48 (IEEE39), and 1/42 (IEEE118)
+triggered samples flipping from hit to miss — not a large effect, and not
+statistically distinguishable from zero at this sample size. The result
+should be read as "the already-small residual ASR left by FedAvg
+disappears under both defenses," not as a demonstrated robust defense
+against a strong attack. IEEE14's certificate drops
 from POISONED (FedAvg) to SUSPICIOUS under both defenses — the clearest
 connection to Section 7's scar audit, since IEEE14 was the one grid where
 the residual shift generalized broadly enough to cross the certificate's
