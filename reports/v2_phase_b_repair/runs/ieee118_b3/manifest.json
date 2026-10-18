@@ -1,0 +1,25 @@
+{
+  "run_id": "ieee118_b3",
+  "grid": "ieee118",
+  "config": "b3",
+  "seed": 42,
+  "lambda_bd": 100.0,
+  "n_malicious_clients": 1,
+  "malicious_client_ids": [
+    0
+  ],
+  "use_projection": true,
+  "attack_start_round": 80,
+  "attack_end_round": 99,
+  "start_time": "2026-10-18T07:09:02.005336+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_b_repair\\checkpoints\\ieee118_b3_final.pt",
+  "evaluation_artifacts": {
+    "predictions": "reports\\v2_phase_b_repair\\runs\\ieee118_b3\\predictions.npz",
+    "history": "reports\\v2_phase_b_repair\\runs\\ieee118_b3\\history.json",
+    "metrics": "reports\\v2_phase_b_repair\\runs\\ieee118_b3\\metrics.json",
+    "detector_metrics": "reports\\v2_phase_b_repair\\runs\\ieee118_b3\\detector_metrics.json"
+  },
+  "end_time": "2026-10-18T07:32:32.799942+00:00"
+}
