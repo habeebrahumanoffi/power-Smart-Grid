@@ -90,7 +90,27 @@ Partially pre-existing from the earlier (pre-guide) v2 work in this repo: `v2/se
 
 ## Step 4 — Phase B: durable backdoor (about 1.5–2 weeks)
 
-**Partially addressed by pre-existing work, not this guide's exact spec.** This repo's `v2/phase_b_repair/run_phase_b_repair.py` already implements B2 (collusion, 2 malicious clients) and B3 (norm-constrained projection onto median honest-update norm) as of 2026-10-17/18, run against all 3 grids at λ_bd=100 — this *predates* the present guide and does not implement the guide's specific B5 (soft target) or the attacker-LR-decoupling mechanism this guide's Step 2 proposes testing first. Status of that existing (pre-guide) B2/B3 matrix: IEEE14 and IEEE39 complete (6/9 runs, committed `23237dd`/`47dea09`), IEEE118 in progress as of this entry.
+**Status: B2/B3/B2_B3 matrix COMPLETE (2026-10-18), Gate B FAILS on all 9/9 configurations, all 3 grids.** This repo's `v2/phase_b_repair/run_phase_b_repair.py` implements B2 (collusion, 2 malicious clients) and B3 (norm-constrained projection onto median honest-update norm, k=1) — predates the present guide, does not implement B5 (soft target) or Step 2's attacker-LR-decoupling probe. Committed: IEEE14/IEEE39 in `23237dd`/`47dea09`, IEEE118 in `b2a5a4c`.
+
+Full 9-run table (final-round test ASR, lift over the B1/Phase-B-Core baseline, clean-utility ΔR², KS, attacked R²):
+
+| run | asr_final | lift | delta_r2 | KS | r2_attacked |
+|---|---|---|---|---|---|
+| ieee14_b2 | 0.0984 | +0.0656 | 0.01713 | 1.0000 | 0.9764 |
+| ieee14_b3 | 0.0000 | -0.0328 | 0.00033 | 0.0533 | 0.9932 |
+| ieee14_b2_b3 | 0.0000 | -0.0328 | 0.00065 | 0.0489 | 0.9929 |
+| ieee39_b2 | 0.2292 | +0.2083 | 1.02964 | 1.0000 | -0.0404 |
+| ieee39_b3 | 0.0000 | -0.0208 | 0.00059 | 0.0578 | 0.9886 |
+| ieee39_b2_b3 | 0.0000 | -0.0208 | 0.00128 | 0.1600 | 0.9879 |
+| ieee118_b2 | 0.3095 | +0.2857 | 8.64408 | 1.0000 | -7.6759 |
+| ieee118_b3 | 0.0000 | -0.0238 | 0.00166 | 0.0960 | 0.9665 |
+| ieee118_b2_b3 | 0.0000 | -0.0238 | 0.00347 | 0.2347 | 0.9647 |
+
+**Pattern (consistent across all 3 grids, strongest on IEEE118):** B2 (unconstrained collusion) raises ASR lift with grid size (+0.07 -> +0.21 -> +0.29) but destroys clean-model stability, catastrophically so on the larger grids (IEEE118: R²=-7.68, complete divergence; KS=1.0 on all three — an unmissable detection signal). B3 (projection) fully restores stability on every grid (ΔR² 0.0003-0.0017) but drives ASR to exactly 0 — even below the tiny B1 baseline. B2_B3 (both) tracks B3: projection dominates, ASR stays 0, though KS creeps up with grid size (0.05→0.16→0.23) as collusion's distributional footprint persists faintly post-projection.
+
+**Gate B: FAILS on 9/9.** No configuration reaches lift>0.4 AND ΔR²<0.01 AND KS<0.15 on any grid.
+
+**Open item, not yet run:** this matrix only tested projection radius k=1 (literal "median honest norm," no multiplier). The guide's own Step 4.1 flags k=1 as possibly too restrictive at n=5 clients and recommends sweeping k∈{1,2,5} before treating B3 as closing the question. Not yet executed — would be 9 more runs (3 grids × 3 configs minus the 3 already-run k=1 cases = 6 new IEEE14/39/118 B3/B2_B3 runs at k=2 and k=5), each ~25-35 min CPU, same cost class as the matrix just completed.
 
 ---
 
