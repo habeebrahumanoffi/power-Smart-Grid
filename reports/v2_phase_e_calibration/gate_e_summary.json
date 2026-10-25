@@ -1,0 +1,23 @@
+{
+  "ieee14": {
+    "n_poisoned_proxy": 16,
+    "n_clean_like_proxy": 7,
+    "pct_poisoned_caught_as_POISONED": 0.0,
+    "pct_clean_like_as_TRUSTED": 1.0,
+    "gate_e_pass": false
+  },
+  "ieee39": {
+    "n_poisoned_proxy": 2,
+    "n_clean_like_proxy": 9,
+    "pct_poisoned_caught_as_POISONED": 0.0,
+    "pct_clean_like_as_TRUSTED": 1.0,
+    "gate_e_pass": false
+  },
+  "ieee118": {
+    "n_poisoned_proxy": 2,
+    "n_clean_like_proxy": 7,
+    "pct_poisoned_caught_as_POISONED": 0.0,
+    "pct_clean_like_as_TRUSTED": 0.8571428571428571,
+    "gate_e_pass": false
+  }
+}
