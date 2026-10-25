@@ -198,9 +198,21 @@ A confirmed plateau across 4 offset points (0.001-0.02), not a lucky point -- br
 
 ---
 
-## Steps 6–10
+## Step 6 — Phase D: detector redesign
 
-**Not started, no longer blocked on any grid.** Gate B/C have passed on all 3 grids, satisfying the precondition Decision 4 states ("Phases D, E and G are meaningless without a working backdoor") everywhere. Phase D/E/G should use each grid's own passing configuration as its representative durable attack (IEEE14's is the B5+B3 combo, not plain B5). Step 3 (topology-aware retrain) remains a separate, much larger precondition for Phase F specifically, not for D/E/G.
+**Status: Gate D FAILS (2026-10-25).** Full report: `v2/phase_d_detectors/PHASE_D_REPORT.md`. Scored all 43 already-trained Phase B/C checkpoints via pure inference, zero retraining -- the first Phase D evaluation against the REAL, Gate-B-passing backdoor.
+
+Built: D1-v2 concentration features (`v2/common/residuals.py:concentration_features`); a logistic-regression fusion over D1/D3/D4/c_ent/c_part/gini, held out by checkpoint to avoid leakage. Not rebuilt: D2 (4 prior confirmations of net-negative), D3-v2 adaptive-K/graph-pooling (already REJECTED in v1.5), D4-v2/D5 (need reference/round checkpoints the B5/Phase-C drivers don't save).
+
+**Gate D** ("fused PhysBDD-v2 exceeds every baseline and single component on all 3 grids, IEEE118 AUROC>0.75 vs. the strongest adaptive attacker"): **FAILS.** Fusion does not beat the best standalone component on any grid (IEEE14: 0.890 vs D4's 0.891; IEEE39: 0.575 vs D1's 0.621; IEEE118: 0.572 vs D1's 0.598). Concentration features are the weakest tested, near chance on IEEE39/118. IEEE118's best AUROC (0.598) is far below 0.75. **5th independent confirmation** of the same pattern already found 4 times project-wide (PFIS-v2, scale-aware, v1.5, Stage 3) -- now against the real backdoor specifically, the strongest evidence base yet for this conclusion.
+
+**Implication for Phase E**: PFIS-v1 (hand-set weights) remains the best fusion found anywhere in this project. Phase E's calibration work should use the existing best standalone component per grid (D1 or D4), not a new fused score that doesn't exist.
+
+---
+
+## Steps 7–10
+
+**Not started.** Step 7 (Phase E, calibration) is next -- not blocked by Gate D's FAIL (Phase E calibrates whatever detector exists, it doesn't require a NEW one), but should use PFIS-v1/D1/D4 rather than a nonexistent "PhysBDD-v2" score. Steps 8-10 (realism, adaptive+stats, final gate) remain not started.
 
 ---
 

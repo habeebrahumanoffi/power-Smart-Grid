@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase D Detector Redesign Complete (Inference-Only) — Gate D FAILS, 5th Independent Confirmation
+
+Scored all 43 already-trained checkpoints from Phase B/C (B5/B5+B3 offset sweeps, B2/B3/B2_B3, all 15 Phase C defense runs) via pure inference, zero retraining -- the first Phase D evaluation against the REAL, Gate-B-passing backdoor rather than Stage 3's old eroding-attack checkpoints.
+
+New: D1-v2 concentration features (`v2/common/residuals.py:concentration_features`) scored against this population; a logistic-regression fusion over D1/D3/D4/c_ent/c_part/gini, held out by checkpoint (not sample) to avoid leakage. D2 skipped (4 prior confirmations of net-negative already exist), D3-v2 adaptive-K/graph-pooling reused from v1.5's established REJECT (not re-run), D4-v2/D5 not built (need reference/round checkpoints the Phase B/C drivers don't save).
+
+**Gate D FAILS**: fusion does not beat the best standalone component on any grid (IEEE14: 0.890 vs D4's 0.891; IEEE39: 0.575 vs D1's 0.621; IEEE118: 0.572 vs D1's 0.598). Concentration features are the weakest tested, near chance on IEEE39/118 (0.49-0.53). IEEE118's best AUROC (0.598) is far below the 0.75 bar. 5th independent confirmation of the same already-established pattern (PFIS-v2, scale-aware, v1.5, Stage 3) -- now against the real backdoor specifically. Full report: `v2/phase_d_detectors/PHASE_D_REPORT.md`. Committed `69e9194`.
+
 ## Phase C Defense Screening Complete — Gate C PASSES, Clean Grid Split Found
 
 Tested 5 aggregation defenses (Trimmed-mean, Multi-Krum reused unmodified from Stage 2; Krum, Coordinate-median, Norm-clip+noise new in `v2/phase_c_defenses/defenses_v2.py`) against each grid's own representative durable attack from Phase B (not Stage 2's old, already-eroding attack): IEEE39/IEEE118 = B5 soft target; IEEE14 = B5+B3 combined.
