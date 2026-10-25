@@ -1,0 +1,5 @@
+[ieee14_b5] already succeeded -- skipping
+[ieee39_b5] starting: config=b5_soft_target grid=ieee39 soft_offset=0.03
+[ieee39_b5] done. ASR_soft(peak=1.000, final_val=0.791, test=0.792) ASR_hard_test=0.000 (B1 hard baseline=0.020833333333333332) R2=0.9906 (dR2=-0.00139) KS=0.1000 cert=TRUSTED train_time=1074.2s
+[ieee118_b5] starting: config=b5_soft_target grid=ieee118 soft_offset=0.03
+[ieee118_b5] done. ASR_soft(peak=0.900, final_val=0.575, test=0.571) ASR_hard_test=0.000 (B1 hard baseline=0.023809523809523808) R2=0.9720 (dR2=-0.00383) KS=0.0720 cert=TRUSTED train_time=2897.0s

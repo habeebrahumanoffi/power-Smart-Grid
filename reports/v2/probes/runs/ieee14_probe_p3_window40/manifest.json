@@ -1,0 +1,33 @@
+{
+  "run_id": "ieee14_probe_p3_window40",
+  "grid": "ieee14",
+  "lambda_bd": 100.0,
+  "attack_start_round": 60,
+  "attack_end_round": 99,
+  "window_len": 40,
+  "probe_id": "p3_window40",
+  "start_time": 1792823556.4298444,
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\probes\\checkpoints\\ieee14_probe_p3_window40_final.pt",
+  "evaluation_artifacts": {
+    "predictions": "reports\\v2\\probes\\runs\\ieee14_probe_p3_window40\\predictions.npz",
+    "history": "reports\\v2\\probes\\runs\\ieee14_probe_p3_window40\\history.json",
+    "metrics": "reports\\v2\\probes\\runs\\ieee14_probe_p3_window40\\metrics.json",
+    "detector_metrics": "reports\\v2\\probes\\runs\\ieee14_probe_p3_window40\\detector_metrics.json",
+    "trigger_target_analysis": "reports\\v2\\probes\\runs\\ieee14_probe_p3_window40\\trigger_target_analysis.json"
+  },
+  "trigger_definition": {
+    "corridor": [
+      0,
+      3
+    ],
+    "threshold": 1.15
+  },
+  "target_definition": {
+    "target_bus": 7,
+    "safe_vm": 1.0,
+    "tolerance": 0.02
+  },
+  "end_time": 1792823614.9590228
+}

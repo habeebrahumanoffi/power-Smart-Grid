@@ -1,0 +1,11 @@
+[ieee14_probe_p3_window5] starting: lambda_bd=100.0 rounds=95-99 (5 rounds)
+[ieee14_probe_p3_window5] done. ASR_val(peak=0.000@r0, final=0.000) ASR_test=0.000  R2=0.9901 (dR2=0.00340)  KS=0.8556  cert=POISONED  train_time=61.1s
+[ieee14_probe_p3_window10] starting: lambda_bd=100.0 rounds=90-99 (10 rounds)
+[ieee14_probe_p3_window10] done. ASR_val(peak=0.000@r0, final=0.000) ASR_test=0.000  R2=0.9867 (dR2=0.00679)  KS=0.8933  cert=POISONED  train_time=58.4s
+[ieee14_probe_p3_window40] starting: lambda_bd=100.0 rounds=60-99 (40 rounds)
+[ieee14_probe_p3_window40] done. ASR_val(peak=0.314@r62, final=0.020) ASR_test=0.066  R2=0.9864 (dR2=0.00714)  KS=0.7511  cert=POISONED  train_time=58.4s
+[ieee39_probe_p3_window5] starting: lambda_bd=100.0 rounds=95-99 (5 rounds)
+[ieee39_probe_p3_window5] done. ASR_val(peak=0.535@r95, final=0.070) ASR_test=0.021  R2=0.9891 (dR2=0.00008)  KS=0.3978  cert=TRUSTED  train_time=214.5s
+[ieee39_probe_p3_window10] starting: lambda_bd=100.0 rounds=90-99 (10 rounds)
+[ieee39_probe_p3_window10] done. ASR_val(peak=0.581@r90, final=0.023) ASR_test=0.000  R2=0.9892 (dR2=-0.00004)  KS=0.2733  cert=TRUSTED  train_time=211.8s
+[ieee39_probe_p3_window40] starting: lambda_bd=100.0 rounds=60-99 (40 rounds)

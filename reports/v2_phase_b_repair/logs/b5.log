@@ -1,0 +1,3 @@
+[ieee14_b5] starting: config=b5_soft_target grid=ieee14 soft_offset=0.03
+[ieee14_b5] done. ASR_soft(peak=1.000, final_val=0.902, test=0.869) ASR_hard_test=0.000 (B1 hard baseline=0.03278688524590164) R2=0.9921 (dR2=0.00146) KS=0.4689 cert=POISONED train_time=130.3s
+[ieee39_b5] starting: config=b5_soft_target grid=ieee39 soft_offset=0.03

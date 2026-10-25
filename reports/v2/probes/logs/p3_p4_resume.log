@@ -1,0 +1,14 @@
+[ieee14_probe_p3_window5] already succeeded -- skipping (use --force to rerun)
+[ieee14_probe_p3_window10] already succeeded -- skipping (use --force to rerun)
+[ieee14_probe_p3_window40] already succeeded -- skipping (use --force to rerun)
+[ieee39_probe_p3_window5] already succeeded -- skipping (use --force to rerun)
+[ieee39_probe_p3_window10] already succeeded -- skipping (use --force to rerun)
+[ieee39_probe_p3_window40] starting: lambda_bd=100.0 rounds=60-99 (40 rounds)
+[ieee39_probe_p3_window40] done. ASR_val(peak=0.651@r60, final=0.023) ASR_test=0.021  R2=0.9902 (dR2=-0.00096)  KS=0.0844  cert=TRUSTED  train_time=1073.0s
+[ieee14_probe_p4_lambda200] starting: lambda_bd=200.0 rounds=80-99 (20 rounds)
+[ieee14_probe_p4_lambda200] done. ASR_val(peak=0.333@r80, final=0.294) ASR_test=0.164  R2=0.9893 (dR2=0.00427)  KS=0.7800  cert=POISONED  train_time=384.8s
+[ieee14_probe_p4_lambda500] starting: lambda_bd=500.0 rounds=80-99 (20 rounds)
+[ieee14_probe_p4_lambda500] done. ASR_val(peak=0.608@r80, final=0.490) ASR_test=0.475  R2=0.9856 (dR2=0.00793)  KS=0.8822  cert=POISONED  train_time=384.3s
+[ieee14_probe_p4_lambda1000] starting: lambda_bd=1000.0 rounds=80-99 (20 rounds)
+[ieee14_probe_p4_lambda1000] done. ASR_val(peak=0.608@r80, final=0.588) ASR_test=0.590  R2=0.9854 (dR2=0.00816)  KS=0.8933  cert=POISONED  train_time=367.4s
+P3/P4 PROBE BATCH COMPLETE
