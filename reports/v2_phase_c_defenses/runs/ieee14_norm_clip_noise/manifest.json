@@ -1,0 +1,13 @@
+{
+  "run_id": "ieee14_norm_clip_noise",
+  "grid": "ieee14",
+  "defense": "norm_clip_noise",
+  "seed": 42,
+  "attack_offset": 0.01,
+  "self_project": true,
+  "start_time": "2026-10-25T08:45:53.409201+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14_norm_clip_noise_final.pt",
+  "end_time": "2026-10-25T08:46:47.975297+00:00"
+}

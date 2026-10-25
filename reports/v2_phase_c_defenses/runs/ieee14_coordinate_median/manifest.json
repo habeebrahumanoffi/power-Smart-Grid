@@ -1,0 +1,13 @@
+{
+  "run_id": "ieee14_coordinate_median",
+  "grid": "ieee14",
+  "defense": "coordinate_median",
+  "seed": 42,
+  "attack_offset": 0.01,
+  "self_project": true,
+  "start_time": "2026-10-25T08:44:57.694542+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14_coordinate_median_final.pt",
+  "end_time": "2026-10-25T08:45:53.405199+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "asr_test_final_soft": 0.0,
+  "delta_r2": -0.0015983078200838552,
+  "ks_statistic": 0.050666666666666665,
+  "ks_pvalue": 0.7222809736945155,
+  "r2_clean_baseline": 0.9681906847573702,
+  "r2_attacked": 0.9697889925774541,
+  "malicious_selected_rounds": 0,
+  "total_selective_rounds": 0,
+  "train_time_s": 3743.8710417747498
+}

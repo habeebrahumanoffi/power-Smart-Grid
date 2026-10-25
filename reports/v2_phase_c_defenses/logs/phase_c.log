@@ -1,0 +1,30 @@
+[ieee14_trimmed_mean] starting: defense=trimmed_mean grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14_trimmed_mean] done. ASR_test_soft=1.0000 dR2=0.00025 KS=0.0800 cert=SUSPICIOUS malicious_selected=0/0 train_time=2402.2s
+[ieee14_multi_krum] starting: defense=multi_krum grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14_multi_krum] done. ASR_test_soft=1.0000 dR2=0.00032 KS=0.0578 cert=SUSPICIOUS malicious_selected=88/100 train_time=59.4s
+[ieee14_krum] already succeeded -- skipping
+[ieee14_coordinate_median] starting: defense=coordinate_median grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14_coordinate_median] done. ASR_test_soft=1.0000 dR2=0.00012 KS=0.0622 cert=SUSPICIOUS malicious_selected=0/0 train_time=55.6s
+[ieee14_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14_norm_clip_noise] done. ASR_test_soft=1.0000 dR2=0.00054 KS=0.0533 cert=SUSPICIOUS malicious_selected=0/0 train_time=54.5s
+[ieee39_trimmed_mean] starting: defense=trimmed_mean grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39_trimmed_mean] done. ASR_test_soft=0.0000 dR2=-0.00043 KS=0.0556 cert=TRUSTED malicious_selected=0/0 train_time=186.0s
+[ieee39_multi_krum] starting: defense=multi_krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39_multi_krum] done. ASR_test_soft=0.0000 dR2=0.00382 KS=0.1778 cert=TRUSTED malicious_selected=68/100 train_time=257.2s
+[ieee39_krum] starting: defense=krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39_krum] done. ASR_test_soft=0.0000 dR2=0.00759 KS=0.3000 cert=TRUSTED malicious_selected=15/100 train_time=230.9s
+[ieee39_coordinate_median] starting: defense=coordinate_median grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39_coordinate_median] done. ASR_test_soft=0.0000 dR2=0.00280 KS=0.1444 cert=TRUSTED malicious_selected=0/0 train_time=186.2s
+[ieee39_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39_norm_clip_noise] done. ASR_test_soft=0.0000 dR2=0.00302 KS=0.1444 cert=TRUSTED malicious_selected=0/0 train_time=196.7s
+[ieee118_trimmed_mean] starting: defense=trimmed_mean grid=ieee118 attack_offset=0.03 self_project=False
+[ieee118_trimmed_mean] done. ASR_test_soft=0.0000 dR2=-0.00160 KS=0.0507 cert=TRUSTED malicious_selected=0/0 train_time=3743.9s
+[ieee118_multi_krum] starting: defense=multi_krum grid=ieee118 attack_offset=0.03 self_project=False
+[ieee118_multi_krum] done. ASR_test_soft=0.0000 dR2=0.00020 KS=0.0747 cert=TRUSTED malicious_selected=43/100 train_time=1271.9s
+[ieee118_krum] starting: defense=krum grid=ieee118 attack_offset=0.03 self_project=False
+[ieee118_krum] done. ASR_test_soft=0.0000 dR2=0.01318 KS=0.3680 cert=TRUSTED malicious_selected=6/100 train_time=1333.0s
+[ieee118_coordinate_median] starting: defense=coordinate_median grid=ieee118 attack_offset=0.03 self_project=False
+[ieee118_coordinate_median] done. ASR_test_soft=0.0000 dR2=-0.00082 KS=0.0480 cert=TRUSTED malicious_selected=0/0 train_time=2222.3s
+[ieee118_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee118 attack_offset=0.03 self_project=False
+[ieee118_norm_clip_noise] done. ASR_test_soft=0.0000 dR2=0.00087 KS=0.0933 cert=TRUSTED malicious_selected=0/0 train_time=2368.5s
+PHASE C BATCH COMPLETE
