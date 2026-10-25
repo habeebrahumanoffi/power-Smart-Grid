@@ -1,6 +1,16 @@
 # Changelog
 
-## PhysBDD v2 Program — Gate A PASSES, Gate B PARTIAL PASSES (IEEE39/IEEE118)
+## Gate B Now Passes on ALL 3 Grids — IEEE14 Solved via Soft-Target + Norm-Projection Combo
+
+B5 (soft target) alone passed Gate B on IEEE39/IEEE118 but never reliably crossed IEEE14's KS<0.15 stealth bar across offsets 0.0002-0.08 (best was 0.171 at offset=0.001, with a noisy/non-monotonic region below that -- a training-noise-dominated regime, not a trend).
+
+**Fix**: combine B5's soft target with B3's norm projection (constrain the malicious update's overall weight-space footprint, reusing B3's existing `honest_update_norms`/`median` helpers unmodified) -- a lever never previously tried in this combination. `v2/phase_b_repair/run_b5_projected.py`.
+
+**Result**: IEEE14 passes Gate B cleanly across a confirmed plateau of offsets 0.001-0.02 (ASR=1.000, delta_r2<0.001, KS=0.042-0.064 throughout) -- not a single lucky point. Breaks down cleanly at offset>=0.03, where the projection radius becomes too tight for the larger required weight shift (ASR collapses to 0.000). Certificate reports SUSPICIOUS (flagged_rate~0.084, just above the 0.08 TRUSTED cutoff) -- an ambiguous, low-confidence call, distinct from IEEE39/IEEE118's clean TRUSTED miss.
+
+**Every grid now has a configuration passing Gate B's literal criteria (lift>0.4, delta_r2<0.01, KS<0.15), and the existing PFIS-v1 certificate does not confidently catch any of them.** Phase C-G are now meaningful on all three grids without a grid-scoping caveat; IEEE14's representative durable attack for those phases is the B5+B3 combination specifically, not plain B5. Committed `5d46fdd`.
+
+## PhysBDD v2 Program — Gate A PASSES, Gate B PASSES on ALL 3 GRIDS
 
 Full v2 (the external 12-objective implementation guide) was explicitly authorized by the user on 2026-10-18 ("complete 12 stages completely... make it all complete"), reopening the attack-refinement branch Phase-B Core's RED had closed. Operative plan: `v2/STEP_BY_STEP_GUIDE.md`. Ground rule, followed throughout: all new work under `v2/`; `pinn/`, `federated/*`, `attacks/{backdoor_attack,attack_pipeline,attack_config}.py`, `physbdd/{d1..d4,pfis,certificate}.py` never edited.
 

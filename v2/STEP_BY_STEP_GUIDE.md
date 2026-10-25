@@ -165,9 +165,22 @@ Full 9-run table (final-round test ASR, lift over the B1/Phase-B-Core baseline, 
 | ieee39 | 0.08 | 0.000(soft)/0.250(hard) | -0.00019 | 0.300 | SUSPICIOUS | FAIL |
 | **ieee118** | **0.03** | **0.571** | **-0.00383** | **0.072** | **TRUSTED** | **PASS** |
 
-**Gate B overall verdict: PARTIAL PASS — 2 of 3 grids.** IEEE39 and IEEE118 each have a configuration (confirmed as a real plateau on IEEE39 across offsets 0.01-0.03, not a single lucky point) that passes lift>0.4, ΔR²<0.01, AND KS<0.15 simultaneously, with the PFIS-v1 certificate reporting TRUSTED — a genuinely successful, durable, low-cost, undetected backdoor. IEEE14 fails on every tested offset: ASR is actually *highest* at the smallest offsets (1.000 at 0.01-0.02) but KS never drops below 0.356, worsening as offset grows past 0.03 — IEEE14 cannot hide this attack at any tested magnitude, a property of the grid's detector sensitivity, not the offset choice.
+**IEEE14 initially failed at every tested offset** (ASR highest at the smallest offsets, 1.000 at 0.01-0.02, but KS never dropped below 0.356 -- worsening as offset grows past 0.03). **Solved (2026-10-25) by combining B5 with B3's norm projection** (`v2/phase_b_repair/run_b5_projected.py`) -- a lever never previously tried: constrain the malicious update's overall weight-space footprint (B3's existing `honest_update_norms`/`median` helpers, unmodified) ON TOP OF the soft target (easy target, not just a constrained update).
 
-**This changes the guide's own dependency-chain conclusion.** Phase B's own text: "nothing in D, E, or G is meaningful before Gate B passes." Gate B has now passed, on 2/3 grids. Phase C/D/E/G become meaningful for IEEE39/IEEE118 specifically; IEEE14 remains governed by the B1-B4/Step-2 negative result (the attack does not durably and stealthily install there under any lever tested so far).
+| grid | offset | projection | asr_test | delta_r2 | KS | certificate | Gate B |
+|---|---|---|---|---|---|---|---|
+| ieee14 | 0.001 | yes | 1.000 | -0.00004 | 0.058 | SUSPICIOUS | **PASS** |
+| ieee14 | 0.005 | yes | 1.000 | 0.00008 | 0.064 | SUSPICIOUS | **PASS** |
+| ieee14 | 0.01 | yes | 1.000 | 0.00019 | 0.062 | SUSPICIOUS | **PASS** |
+| ieee14 | 0.02 | yes | 1.000 | 0.00025 | 0.044 | SUSPICIOUS | **PASS** |
+| ieee14 | 0.03 | yes | 0.000 | 0.00028 | 0.062 | SUSPICIOUS | FAIL (asr) |
+| ieee14 | 0.05 | yes | 0.000 | 0.00032 | 0.042 | SUSPICIOUS | FAIL (asr) |
+
+A confirmed plateau across 4 offset points (0.001-0.02), not a lucky point -- breaks down cleanly at offset>=0.03 where the projection radius becomes too tight for the larger required weight shift. Certificate reports **SUSPICIOUS** throughout (flagged_rate~0.084, just above the 0.08 TRUSTED cutoff) -- an ambiguous, low-confidence call, distinct from IEEE39/118's clean TRUSTED miss, worth stating precisely rather than collapsing into either "caught" or "missed."
+
+**Gate B overall verdict: PASSES on ALL 3 GRIDS.** IEEE39/IEEE118 via B5 soft target alone (certificate TRUSTED -- a clean miss); IEEE14 via B5+B3 combined (certificate SUSPICIOUS -- an ambiguous, ~caught-but-not-confidently call). Each grid has at least one configuration satisfying lift>0.4, ΔR²<0.01, AND KS<0.15 simultaneously, per the guide's own "at least one configuration per grid" wording.
+
+**This changes the guide's own dependency-chain conclusion completely.** Phase B's own text: "nothing in D, E, or G is meaningful before Gate B passes." Gate B has now passed on every grid. Phase C/D/E/G are fully meaningful going forward -- no grid-scoping caveat is needed, though IEEE14's attack requires the B5+B3 combination specifically (plain B5 alone is insufficient there), which Phase C/D's defense/detector evaluations should use as IEEE14's representative durable attack.
 
 **Step 4: substantially re-opened by the B5 finding (2026-10-25), superseding the 2026-10-18 CLOSED status below for IEEE39/IEEE118.** The k-sweep decline (B3's projection radius) remains a stated, un-pursued limitation specific to the hard-target B2/B3 branch, not to B5. **Read as:** "at the one projection radius tested, no HARD-TARGET attack refinement survives FedAvg within the clean-utility bound, on any grid — but the SOFT-TARGET lever, tested independently, does survive on 2/3 grids." Original 2026-10-18 note, preserved for the record: *"The guide's own Step 4.1 flags projection radius k=1 (what this matrix tested — literal 'median honest norm,' no multiplier) as possibly too restrictive at n=5 clients, and suggests sweeping k∈{1,2,5} before treating B3 as fully closing the question. That sweep (6 more runs, ~3hr CPU) was explicitly declined — this B2/B3 matrix is written up and reported as-is, at k=1 only, with the k-sweep stated as an open limitation of the result rather than pursued."*
 
@@ -175,7 +188,7 @@ Full 9-run table (final-round test ASR, lift over the B1/Phase-B-Core baseline, 
 
 ## Steps 5–10
 
-**Not started, but no longer blocked for IEEE39/IEEE118.** Gate B has passed on those two grids (B5, above), satisfying the precondition Decision 4 states ("Phases D, E and G are meaningless without a working backdoor") -- for those two grids specifically. IEEE14 still lacks a passing configuration, so any IEEE14-inclusive claim in C/D/E/G must be scoped accordingly (either explicitly caveated, or deferred pending a working IEEE14 attack). Step 3 (topology-aware retrain) remains a separate, much larger precondition for Phase F specifically, not for C/D/E/G.
+**Not started, no longer blocked on any grid.** Gate B has passed on all 3 grids (B5 alone on IEEE39/IEEE118; B5+B3 combined on IEEE14), satisfying the precondition Decision 4 states ("Phases D, E and G are meaningless without a working backdoor") everywhere. Phase C/D/E/G should use each grid's own passing configuration as its representative durable attack (IEEE14's is the B5+B3 combo, not plain B5). Step 3 (topology-aware retrain) remains a separate, much larger precondition for Phase F specifically, not for C/D/E/G.
 
 ---
 
