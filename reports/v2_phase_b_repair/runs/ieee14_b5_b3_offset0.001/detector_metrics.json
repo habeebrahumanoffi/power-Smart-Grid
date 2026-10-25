@@ -1,0 +1,20 @@
+{
+  "D1_mean": 0.0016785567859187722,
+  "D2_mean": 6.295262267030921e-08,
+  "D3_mean": 0.0015424941666424274,
+  "D4_mean": 0.04165213935444155,
+  "PFIS_mean": 0.1590504079724416,
+  "PFIS_mean_triggered": 0.28915061300806283,
+  "PFIS_mean_clean": 0.13864909047328253,
+  "tau_pfis": 0.36559676527976986,
+  "flagged_rate_overall": 0.08444444444444445,
+  "d4_coherent_region_found": true,
+  "certificate_status": "SUSPICIOUS",
+  "pfis_weights_used": {
+    "D1": 0.35,
+    "D2": 0.2,
+    "D3": 0.25,
+    "D4": 0.2
+  },
+  "pfis_version": "v1 (deployed, unmodified)"
+}

@@ -1,0 +1,16 @@
+{
+  "run_id": "ieee14_b5_b3_offset0.05",
+  "grid": "ieee14",
+  "config": "b5_b3_combined",
+  "seed": 42,
+  "lambda_bd": 100.0,
+  "soft_offset": 0.05,
+  "use_projection": true,
+  "attack_start_round": 80,
+  "attack_end_round": 99,
+  "start_time": "2026-10-25T07:40:42.593897+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_b_repair\\checkpoints\\ieee14_b5_b3_offset0.05_final.pt",
+  "end_time": "2026-10-25T07:41:27.523689+00:00"
+}

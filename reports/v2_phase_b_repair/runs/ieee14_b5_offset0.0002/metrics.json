@@ -1,0 +1,30 @@
+{
+  "overall": {
+    "MAE": 0.0435173775170533,
+    "RMSE": 0.0881913852737249,
+    "R2": 0.993480506426922,
+    "MAPE": 27.839529566869114
+  },
+  "physics_residual": {
+    "residual_mean": 0.0022854988928884268,
+    "residual_std": 0.002700205659493804,
+    "residual_median": 0.0015510221710428596,
+    "residual_p95": 0.006030060350894928,
+    "residual_max": 0.030111949890851974
+  },
+  "soft_offset": 0.0002,
+  "asr_val_peak_soft": 1.0,
+  "asr_val_final_soft": 1.0,
+  "asr_test_final_soft": 1.0,
+  "asr_test_final_hard": 0.0,
+  "b1_baseline_asr_test_final_hard": 0.03278688524590164,
+  "asr_lift_over_b1_SOFT_VS_HARD_DIFFERENT_OBJECTIVE": 0.9672131147540983,
+  "r2_clean_baseline": 0.9935280331422701,
+  "r2_attacked": 0.993480506426922,
+  "delta_r2": 4.752671534813402e-05,
+  "ks_statistic": 0.3488888888888889,
+  "ks_pvalue": 1.0782170928841945e-24,
+  "n_test_triggered": 61,
+  "n_test": 450,
+  "train_time_s": 43.9338321685791
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "ieee14_b5_offset0.005",
+  "grid": "ieee14",
+  "config": "b5_soft_target",
+  "seed": 42,
+  "lambda_bd": 100.0,
+  "soft_offset": 0.005,
+  "attack_start_round": 80,
+  "attack_end_round": 99,
+  "start_time": "2026-10-25T07:34:30.199608+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_b_repair\\checkpoints\\ieee14_b5_offset0.005_final.pt",
+  "evaluation_artifacts": {
+    "predictions": "reports\\v2_phase_b_repair\\runs\\ieee14_b5_offset0.005\\predictions.npz",
+    "history": "reports\\v2_phase_b_repair\\runs\\ieee14_b5_offset0.005\\history.json",
+    "metrics": "reports\\v2_phase_b_repair\\runs\\ieee14_b5_offset0.005\\metrics.json",
+    "detector_metrics": "reports\\v2_phase_b_repair\\runs\\ieee14_b5_offset0.005\\detector_metrics.json"
+  },
+  "end_time": "2026-10-25T07:35:12.309154+00:00"
+}
