@@ -1,0 +1,9 @@
+{
+  "grid": "ieee14",
+  "seed": 42,
+  "status": "success",
+  "recorded_r2_phase3": 0.9935280331422701,
+  "r2_reproduced": 0.9935280331422701,
+  "match_to_4_decimal_places": true,
+  "train_time_s": 51.49336576461792
+}

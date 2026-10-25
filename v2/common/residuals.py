@@ -17,6 +17,54 @@ keep their original (uncorrected, but AUROC-equivalent) c_part. This is the
 corrected version for any new cross-grid comparison (v2 Step 6 onward).
 """
 import numpy as np
+import torch
+
+
+def per_sample_residual(model, X, V_true, theta_true_deg, G, B, device="cpu"):
+    """v2 Phase A5 -- one implementation, one source of truth for per-sample
+    physics residuals (r_p, r_q), used going forward by every v2 detector and
+    every model in a population, instead of each caller re-deriving the same
+    power-flow math (as attacks/attack_pipeline.py, experiments/phase_b_core/
+    run_late_attack.py, v2/phase_b_repair/run_phase_b_repair.py and
+    run_b5_soft_target.py all currently do, independently but identically).
+
+    This does NOT replace or edit any of those existing call sites -- each
+    already computes its own r_p/r_q inline via pinn/physics_loss.py and
+    passes them straight into pinn/evaluate.py:full_report, which is correct
+    and unmodified. This wrapper exists for NEW v2 code (Phase D onward, or
+    any future model-population scoring) so it has one function to call
+    instead of re-deriving the same five lines every time.
+
+    Args:
+        model: a GridTwinPINN instance (already loaded with the checkpoint
+            whose residual is being computed).
+        X: (n_samples, n_in) ndarray or tensor, scaled input (same convention
+            as every existing caller: X_test from data/processed/{grid}/splits/pinn.npz).
+        V_true, theta_true_deg: (n_samples, n_bus) ndarray or tensor, RAW
+            (unscaled) ground truth, matching y_test_raw's convention.
+        G, B: (n_bus, n_bus) admittance matrices (raw ndarray or tensor).
+    Returns:
+        (r_p, r_q): (n_samples, n_bus) ndarrays, P/Q residuals per bus per sample.
+    """
+    from pinn.physics_loss import power_flow_pq, precompute_spec_injection
+
+    def _t(x, dtype=torch.float32):
+        return x if torch.is_tensor(x) else torch.tensor(x, dtype=dtype, device=device)
+
+    X_t = _t(X)
+    V_true_t = _t(V_true)
+    theta_true_rad = torch.deg2rad(_t(theta_true_deg))
+    Gt, Bt = _t(G), _t(B)
+
+    model.eval()
+    with torch.no_grad():
+        V_pred, theta_pred_deg = model(X_t)
+        theta_pred_rad = torch.deg2rad(theta_pred_deg)
+        P_spec, Q_spec = precompute_spec_injection(V_true_t, theta_true_rad, Gt, Bt)
+        P_hat, Q_hat = power_flow_pq(V_pred, theta_pred_rad, Gt, Bt)
+        r_p = (P_spec - P_hat).cpu().numpy()
+        r_q = (Q_spec - Q_hat).cpu().numpy()
+    return r_p, r_q
 
 
 def concentration_features(per_bus: np.ndarray) -> dict:
