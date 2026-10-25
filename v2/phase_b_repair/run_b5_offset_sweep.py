@@ -21,16 +21,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from run_b5_soft_target import run_one  # noqa: E402
 
-FULL_OFFSETS = [0.01, 0.02, 0.05, 0.08]
-# IEEE118 run cost (~45-90 min each) makes the full 4-point sweep expensive;
-# a 2-point bracket (below and above 0.03) is enough to confirm the trend
-# direction cheaply, full 4-point sweep only if those two warrant it.
-IEEE118_OFFSETS = [0.02, 0.08]
-
+# Trimmed per explicit time-budget request: IEEE14 keeps its full 4-point
+# curve (cheap, ~2-3 min/run). IEEE39 cut to a 2-point bracket (above/below
+# 0.03) -- enough to confirm the trend direction without the full 4-point
+# cost (~18 min/run). IEEE118 sweep skipped entirely -- its one confirmed
+# point (offset=0.03, Gate B PASSES) is already the headline result; a full
+# curve there (~45-90 min/run) is deferred, not needed to trust that result.
 GRID_OFFSETS = {
-    "ieee14": FULL_OFFSETS,
-    "ieee39": FULL_OFFSETS,
-    "ieee118": IEEE118_OFFSETS,
+    "ieee14": [0.01, 0.02, 0.05, 0.08],
+    "ieee39": [0.01, 0.08],
 }
 
 if __name__ == "__main__":

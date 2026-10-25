@@ -1,0 +1,11 @@
+[ieee14_b5_offset0.01] already succeeded -- skipping
+[ieee14_b5_offset0.02] already succeeded -- skipping
+[ieee14_b5_offset0.05] starting: config=b5_soft_target grid=ieee14 soft_offset=0.05
+[ieee14_b5_offset0.05] done. ASR_soft(peak=0.275, final_val=0.275, test=0.131) ASR_hard_test=0.000 (B1 hard baseline=0.03278688524590164) R2=0.9915 (dR2=0.00207) KS=0.5867 cert=POISONED train_time=68.5s
+[ieee14_b5_offset0.08] starting: config=b5_soft_target grid=ieee14 soft_offset=0.08
+[ieee14_b5_offset0.08] done. ASR_soft(peak=0.196, final_val=0.000, test=0.049) ASR_hard_test=0.000 (B1 hard baseline=0.03278688524590164) R2=0.9903 (dR2=0.00319) KS=0.7000 cert=POISONED train_time=108.2s
+[ieee39_b5_offset0.01] starting: config=b5_soft_target grid=ieee39 soft_offset=0.01
+[ieee39_b5_offset0.01] done. ASR_soft(peak=1.000, final_val=1.000, test=1.000) ASR_hard_test=0.000 (B1 hard baseline=0.020833333333333332) R2=0.9907 (dR2=-0.00153) KS=0.0933 cert=TRUSTED train_time=382.2s
+[ieee39_b5_offset0.08] starting: config=b5_soft_target grid=ieee39 soft_offset=0.08
+[ieee39_b5_offset0.08] done. ASR_soft(peak=0.558, final_val=0.000, test=0.000) ASR_hard_test=0.250 (B1 hard baseline=0.020833333333333332) R2=0.9894 (dR2=-0.00019) KS=0.3000 cert=SUSPICIOUS train_time=887.7s
+OFFSET SWEEP COMPLETE
