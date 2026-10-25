@@ -186,9 +186,21 @@ A confirmed plateau across 4 offset points (0.001-0.02), not a lucky point -- br
 
 ---
 
-## Steps 5–10
+## Step 5 — Phase C: defense baselines
 
-**Not started, no longer blocked on any grid.** Gate B has passed on all 3 grids (B5 alone on IEEE39/IEEE118; B5+B3 combined on IEEE14), satisfying the precondition Decision 4 states ("Phases D, E and G are meaningless without a working backdoor") everywhere. Phase C/D/E/G should use each grid's own passing configuration as its representative durable attack (IEEE14's is the B5+B3 combo, not plain B5). Step 3 (topology-aware retrain) remains a separate, much larger precondition for Phase F specifically, not for C/D/E/G.
+**Status: Gate C's literal test PASSES (2026-10-25).** Full table and finding: `v2/phase_c_defenses/PHASE_C_REPORT.md`. 5 aggregation defenses (Trimmed-mean, Multi-Krum reused from Stage 2; Krum, Coordinate-median, Norm-clip+noise new in `v2/phase_c_defenses/defenses_v2.py`) tested against each grid's own representative durable attack (B5 on IEEE39/IEEE118, B5+B3 on IEEE14).
+
+**Clean grid split, the headline finding**: IEEE14 -- every defense fails completely (ASR stays 1.000; the attack already self-constrains its own update via B3-style projection, evading distance-based exclusion by construction, even when Krum/Multi-Krum do select against it 13/100 and 88/100 rounds). IEEE39/IEEE118 -- every defense fully suppresses the attack (ASR=0.000 throughout); Krum is a costly outlier there (dR2=0.0076/0.0132, worst KS 0.300/0.368 despite excluding the malicious client 15/100 and 6/100 rounds).
+
+**Gate C's literal two-condition test** ("at least one defense gets ASR<0.1"; "at least one attack survives every defense with ASR>0.3"): PASSES.
+
+**Honest scope note**: 5/6 aggregation defenses done -- FLAME (needs HDBSCAN, not in `requirements.txt`) and FoolsGold (needs cross-round historical tracking) are NOT implemented. 0/4 model-side detectors (STRIP-proper, Neural Cleanse, activation clustering, spectral signatures) are NOT implemented. Stated as open items, not claimed done.
+
+---
+
+## Steps 6–10
+
+**Not started, no longer blocked on any grid.** Gate B/C have passed on all 3 grids, satisfying the precondition Decision 4 states ("Phases D, E and G are meaningless without a working backdoor") everywhere. Phase D/E/G should use each grid's own passing configuration as its representative durable attack (IEEE14's is the B5+B3 combo, not plain B5). Step 3 (topology-aware retrain) remains a separate, much larger precondition for Phase F specifically, not for D/E/G.
 
 ---
 

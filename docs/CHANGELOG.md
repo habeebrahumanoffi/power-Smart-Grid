@@ -1,12 +1,20 @@
 # Changelog
 
+## Phase C Defense Screening Complete — Gate C PASSES, Clean Grid Split Found
+
+Tested 5 aggregation defenses (Trimmed-mean, Multi-Krum reused unmodified from Stage 2; Krum, Coordinate-median, Norm-clip+noise new in `v2/phase_c_defenses/defenses_v2.py`) against each grid's own representative durable attack from Phase B (not Stage 2's old, already-eroding attack): IEEE39/IEEE118 = B5 soft target; IEEE14 = B5+B3 combined.
+
+**Clean grid split**: IEEE14 -- all 5 defenses fail completely (ASR stays 1.000 throughout, even Krum/Multi-Krum's explicit exclusion barely touches it, 13/100 and 88/100 selected) because the attack already self-constrains its own update, evading distance-based exclusion by construction. IEEE39/IEEE118 -- all 10 defenses (5 each) fully suppress the attack (ASR=0.000 throughout); Krum is the one costly outlier (delta_r2 0.0076/0.0132, worst KS 0.300/0.368 despite excluding the malicious client 15/100 and 6/100 rounds).
+
+**Gate C's literal test passes** (some defense gets ASR<0.1: yes, on IEEE39/118; some attack survives every defense at ASR>0.3: yes, on IEEE14). **Honest scope note**: 5/6 aggregation defenses done (FLAME, FoolsGold not implemented), 0/4 model-side detectors (STRIP-proper, Neural Cleanse, activation clustering, spectral signatures) done -- stated as open items in `v2/phase_c_defenses/PHASE_C_REPORT.md`, not claimed complete. Committed `043451f`.
+
 ## Gate B Now Passes on ALL 3 Grids — IEEE14 Solved via Soft-Target + Norm-Projection Combo
 
 B5 (soft target) alone passed Gate B on IEEE39/IEEE118 but never reliably crossed IEEE14's KS<0.15 stealth bar across offsets 0.0002-0.08 (best was 0.171 at offset=0.001, with a noisy/non-monotonic region below that -- a training-noise-dominated regime, not a trend).
 
 **Fix**: combine B5's soft target with B3's norm projection (constrain the malicious update's overall weight-space footprint, reusing B3's existing `honest_update_norms`/`median` helpers unmodified) -- a lever never previously tried in this combination. `v2/phase_b_repair/run_b5_projected.py`.
 
-**Result**: IEEE14 passes Gate B cleanly across a confirmed plateau of offsets 0.001-0.02 (ASR=1.000, delta_r2<0.001, KS=0.042-0.064 throughout) -- not a single lucky point. Breaks down cleanly at offset>=0.03, where the projection radius becomes too tight for the larger required weight shift (ASR collapses to 0.000). Certificate reports SUSPICIOUS (flagged_rate~0.084, just above the 0.08 TRUSTED cutoff) -- an ambiguous, low-confidence call, distinct from IEEE39/IEEE118's clean TRUSTED miss.
+**Result**: IEEE14 passes Gate B cleanly across a confirmed plateau of offsets 0.001-0.02 (ASR=1.000, delta_r2<0.001, KS=0.042-0.06ldtu4 throughout) -- not a single lucky point. Breaks down cleanly at offset>=0.03, where the projection radius becomes too tight for the larger required weight shift (ASR collapses to 0.000). Certificate reports SUSPICIOUS (flagged_rate~0.084, just above the 0.08 TRUSTED cutoff) -- an ambiguous, low-confidence call, distinct from IEEE39/IEEE118's clean TRUSTED miss.
 
 **Every grid now has a configuration passing Gate B's literal criteria (lift>0.4, delta_r2<0.01, KS<0.15), and the existing PFIS-v1 certificate does not confidently catch any of them.** Phase C-G are now meaningful on all three grids without a grid-scoping caveat; IEEE14's representative durable attack for those phases is the B5+B3 combination specifically, not plain B5. Committed `5d46fdd`.
 
