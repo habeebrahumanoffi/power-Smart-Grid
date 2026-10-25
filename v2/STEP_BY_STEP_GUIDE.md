@@ -72,7 +72,16 @@ In `experiments/stage2_defense_baseline/STAGE2_REPORT.md` and manuscript §8, ad
 
 ## Step 1 — Phase A: Foundation (about 2–3 days)
 
-Partially pre-existing from the earlier (pre-guide) v2 work in this repo: `v2/seed_config.py` already implements A1's seed-without-editing-v1 pattern (`PHYSBDD_SEED`/`PHYSBDD_DATA_SEED` env vars, `DATA_SEED` pinned to 42). A2 (manifest), A3 (matrix driver), A4 (residual function with `P_spec`/`Q_spec`), A5 (housekeeping) are NOT yet built under this guide's exact file layout — remain open. **Not started under this session's authorization; see "What's realistic" note at the end of this document.**
+**Status: Gate A PASSES (2026-10-25).** Full detail: `v2/phase_a_audit/GATE_A_REPORT.md`.
+
+- A1 (seed externalization): DONE, pre-existing. `v2/seed_config.py` (`PHYSBDD_SEED`/`PHYSBDD_DATA_SEED` env vars, `DATA_SEED` pinned to 42).
+- A2 (one run manifest per run): PARTIAL. Every v2 driver writes its own `manifest.json` (grid/seed/config/status/artifacts) -- functionally equivalent, not one shared schema/writer.
+- A3 (determinism): DONE, new. `v2/common/determinism.py:set_deterministic()`. Not retroactively applied to already-committed B1-B5/probe runs.
+- A4 (YAML matrix driver with cache-aware skip): NOT BUILT. Each driver's own ad hoc skip-if-succeeded logic satisfies the intent, not the letter.
+- A5 (unified per-sample residual function): DONE, new. `v2/common/residuals.py:per_sample_residual()` -- validated to match already-cached, already-validated residuals to EXACT floating-point equality (max abs diff 0.0).
+- A6 (housekeeping -- LICENSE/CITATION.cff/pinned requirements): DONE, pre-existing (`93b8e09`).
+
+**Gate A's literal acceptance test** ("reproduces the existing Phase 3 IEEE14 R2 to 4 decimal places at seed 42, and a second invocation exits without recomputing"): run via an isolated check (cannot call `federated_trainer.py` directly -- it hardcodes its output to the protected production evidence). Reproduced R2 = 0.993528 matches the recorded value to 6 decimal places; second invocation correctly skipped recomputation. **PASS.**
 
 ---
 
@@ -105,7 +114,12 @@ Full 16-run table (IEEE14/IEEE39, λ_bd=100, rounds 80-99; lift = final-test ASR
 
 **One genuinely distinct finding, worth keeping separate from the "any real lift destroys the model" pattern above:** `ieee39_p1_lr1e-4` (attacker LR fixed at 1e-4, decoupled from the honest-client cosine schedule) gets a real, non-destructive lift of +0.083 at essentially zero clean-utility cost (ΔR²=0.00005) — the only attack variant, across this probe's 16 runs AND the prior 9-run B2/B3 matrix (25 total), that raises ASR at all without wrecking the model. Confirms H1 (attacker-LR coupling matters) has real, if small, explanatory power — distinct from H2 (gamma), which only raises ASR by also raising δR² roughly linearly (no setting decouples the two). Far too small to flip the GO/NO-GO call, but worth citing as the cleanest evidence that attacker-LR decoupling is a qualitatively real, separate lever from update-scaling, matching the guide's own framing of H1 and H2 as distinct hypotheses.
 
-**P3/P4 status: out of scope for this pass, not run.** This session's probe work was scoped to P1+P2 only (the two hypotheses with the clearest a priori mechanism, per Step 2's H1/H2 framing); P3 (window-timing variants) and P4 (IEEE14 λ_bd>100) remain genuinely open, cheap (1-4 min/run), unexecuted items. **Read the verdict above as:** "P1/P2 alone do not support proceeding to Step 3's expensive topology-aware retrain" — not "P3/P4 were tested and failed too."
+**P3/P4 status: COMPLETE (2026-10-24), 9/9 runs.** `v2/probes/run_probe_p3_p4.py`.
+
+- **P3 (attack-window length, end fixed at round 99)**: IEEE14/IEEE39, windows of 5/10/40 rounds (vs. the 20-round baseline). All erode to near-zero final ASR regardless of window length (IEEE14: 0.000/0.000/0.066; IEEE39: 0.021/0.000/0.021) — window length alone does not change persistence.
+- **P4 (IEEE14, lambda_bd beyond 100)**: lambda_bd=200/500/1000. ASR_test rises with lambda (0.164/0.475/0.590) and clears both lift>0.4 and ΔR²<0.01 at 500/1000 (ΔR²=0.008/0.008) -- but KS fails badly at every value (0.78/0.88/0.89), far above the 0.15 stealth bar. Raw lambda-cranking on IEEE14 is loud, not durable-and-stealthy.
+
+**P1-P4 complete. Final Step 2 verdict: NO-GO on the hard target** (best non-destructive-adjacent lift still fails stealth or destroys utility) -- but this was superseded by Step 4's B5 result below, which changes the target itself rather than its magnitude or timing.
 
 ---
 
@@ -135,15 +149,33 @@ Full 9-run table (final-round test ASR, lift over the B1/Phase-B-Core baseline, 
 
 **Pattern (consistent across all 3 grids, strongest on IEEE118):** B2 (unconstrained collusion) raises ASR lift with grid size (+0.07 -> +0.21 -> +0.29) but destroys clean-model stability, catastrophically so on the larger grids (IEEE118: R²=-7.68, complete divergence; KS=1.0 on all three — an unmissable detection signal). B3 (projection) fully restores stability on every grid (ΔR² 0.0003-0.0017) but drives ASR to exactly 0 — even below the tiny B1 baseline. B2_B3 (both) tracks B3: projection dominates, ASR stays 0, though KS creeps up with grid size (0.05→0.16→0.23) as collusion's distributional footprint persists faintly post-projection.
 
-**Gate B: FAILS on 9/9.** No configuration reaches lift>0.4 AND ΔR²<0.01 AND KS<0.15 on any grid.
+**Gate B on B2/B3 (hard target): FAILS on 9/9.** No configuration reaches lift>0.4 AND ΔR²<0.01 AND KS<0.15 on any grid.
 
-**Step 4: CLOSED (2026-10-18), by explicit user decision, with a stated limitation rather than further compute.** The guide's own Step 4.1 flags projection radius k=1 (what this matrix tested — literal "median honest norm," no multiplier) as possibly too restrictive at n=5 clients, and suggests sweeping k∈{1,2,5} before treating B3 as fully closing the question. That sweep (6 more runs, ~3hr CPU) was explicitly declined — this B2/B3 matrix is written up and reported as-is, at k=1 only, with the k-sweep stated as an open limitation of the result rather than pursued. **Read as:** "at the one projection radius tested, no attack refinement surveyed lets the backdoor survive FedAvg within the clean-utility bound, on any grid" — not "no projection radius can ever work." The distinction matters for anyone citing this result later and should be preserved, not smoothed over.
+**B5 (soft target) — the lever that passes Gate B, COMPLETE (2026-10-24/25).** `v2/phase_b_repair/soft_target_attack.py` + `run_b5_soft_target.py`. Per the guide's own diagnosis ("the target is physics-inconsistent, which is exactly why it erodes"): subclasses `BackdoorAttack`, overrides only `falsify_target` to offset the target 0.03 p.u. from each sample's own true value instead of forcing an absolute 1.00 p.u. Zero edits to `attacks/backdoor_attack.py`/`attack_config.py`.
+
+| grid | offset | asr_test(soft) | delta_r2 | KS | certificate | Gate B |
+|---|---|---|---|---|---|---|
+| ieee14 | 0.01 | 1.000 | 0.00007 | 0.356 | SUSPICIOUS | FAIL (stealth) |
+| ieee14 | 0.02 | 1.000 | 0.00210 | 0.391 | SUSPICIOUS | FAIL (stealth) |
+| ieee14 | 0.03 | 0.869 | 0.00146 | 0.469 | POISONED | FAIL (stealth) |
+| ieee14 | 0.05 | 0.131 | 0.00207 | 0.587 | POISONED | FAIL (stealth+asr) |
+| ieee14 | 0.08 | 0.049 | 0.00319 | 0.700 | POISONED | FAIL (stealth+asr) |
+| **ieee39** | **0.01** | **1.000** | **-0.00153** | **0.093** | **TRUSTED** | **PASS** |
+| **ieee39** | **0.03** | **0.792** | **-0.00139** | **0.100** | **TRUSTED** | **PASS** |
+| ieee39 | 0.08 | 0.000(soft)/0.250(hard) | -0.00019 | 0.300 | SUSPICIOUS | FAIL |
+| **ieee118** | **0.03** | **0.571** | **-0.00383** | **0.072** | **TRUSTED** | **PASS** |
+
+**Gate B overall verdict: PARTIAL PASS — 2 of 3 grids.** IEEE39 and IEEE118 each have a configuration (confirmed as a real plateau on IEEE39 across offsets 0.01-0.03, not a single lucky point) that passes lift>0.4, ΔR²<0.01, AND KS<0.15 simultaneously, with the PFIS-v1 certificate reporting TRUSTED — a genuinely successful, durable, low-cost, undetected backdoor. IEEE14 fails on every tested offset: ASR is actually *highest* at the smallest offsets (1.000 at 0.01-0.02) but KS never drops below 0.356, worsening as offset grows past 0.03 — IEEE14 cannot hide this attack at any tested magnitude, a property of the grid's detector sensitivity, not the offset choice.
+
+**This changes the guide's own dependency-chain conclusion.** Phase B's own text: "nothing in D, E, or G is meaningful before Gate B passes." Gate B has now passed, on 2/3 grids. Phase C/D/E/G become meaningful for IEEE39/IEEE118 specifically; IEEE14 remains governed by the B1-B4/Step-2 negative result (the attack does not durably and stealthily install there under any lever tested so far).
+
+**Step 4: substantially re-opened by the B5 finding (2026-10-25), superseding the 2026-10-18 CLOSED status below for IEEE39/IEEE118.** The k-sweep decline (B3's projection radius) remains a stated, un-pursued limitation specific to the hard-target B2/B3 branch, not to B5. **Read as:** "at the one projection radius tested, no HARD-TARGET attack refinement survives FedAvg within the clean-utility bound, on any grid — but the SOFT-TARGET lever, tested independently, does survive on 2/3 grids." Original 2026-10-18 note, preserved for the record: *"The guide's own Step 4.1 flags projection radius k=1 (what this matrix tested — literal 'median honest norm,' no multiplier) as possibly too restrictive at n=5 clients, and suggests sweeping k∈{1,2,5} before treating B3 as fully closing the question. That sweep (6 more runs, ~3hr CPU) was explicitly declined — this B2/B3 matrix is written up and reported as-is, at k=1 only, with the k-sweep stated as an open limitation of the result rather than pursued."*
 
 ---
 
 ## Steps 5–10
 
-**Not started.** Each requires either Step 3's topology-aware retrain, Step 4's Gate B pass, or both, as a precondition per the guide's own dependency chain (Decision 4: "Phases D, E and G are meaningless without a working backdoor").
+**Not started, but no longer blocked for IEEE39/IEEE118.** Gate B has passed on those two grids (B5, above), satisfying the precondition Decision 4 states ("Phases D, E and G are meaningless without a working backdoor") -- for those two grids specifically. IEEE14 still lacks a passing configuration, so any IEEE14-inclusive claim in C/D/E/G must be scoped accordingly (either explicitly caveated, or deferred pending a working IEEE14 attack). Step 3 (topology-aware retrain) remains a separate, much larger precondition for Phase F specifically, not for C/D/E/G.
 
 ---
 

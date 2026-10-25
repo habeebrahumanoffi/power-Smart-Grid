@@ -2,19 +2,24 @@
 
 Cross-reference of `PhysBDD_v2_Implementation_Guide (1) new.md` (2026-09-22, @Hariprasath BR) against what has actually been built and run in this repository as of this entry. `v2/STEP_BY_STEP_GUIDE.md` is the operative execution plan derived from the same guide; this document is the explicit objective-by-objective and phase-by-phase accounting the guide itself asks for ("acceptance gates for all 12 objectives").
 
-## Why this isn't "complete the whole guide in one pass"
+## Status as of 2026-10-25: Gate A PASSES, Gate B PARTIAL PASSES (2/3 grids)
 
 The guide states its own dependency chain explicitly: **"Fix the attack before touching the defense. No detector work should start until Phase B's gate passes"** and **"nothing in D, E, or G is meaningful before Gate B passes."** Gate B's pass condition: *"for at least one configuration per grid, final-round test ASR lift exceeds 0.4, clean-subset R2 drops by less than 0.01, and the KS statistic on clean-subset residuals stays below 0.15."*
 
-As of this entry, Gate B has been tested against every lever the guide proposes except one (B5, running now) and **fails on every configuration tried, on every grid**:
+**Gate A: PASS.** See `v2/phase_a_audit/GATE_A_REPORT.md`. A1/A3/A5/A6 done and verified (A5's unified residual function matches cached values to exact floating-point equality); A2/A4 remain partial/unbuilt infrastructure, stated honestly. The guide's literal reproducibility test (IEEE14 R2 to 4dp at seed 42, skip-on-rerun) passes.
+
+**Gate B: every hard-target lever tested fails; the soft-target lever (B5) passes on 2/3 grids.**
 - B1 (late-round injection alone): RED (Phase-B Core, 12 runs) -- max lift 0.033.
 - B2 (collusion): raises lift (+0.07/+0.21/+0.29 by grid) but destabilizes the model (IEEE118 R2=-7.68, KS=1.0 everywhere).
 - B3 (norm projection): restores stability but drives ASR to 0.
-- B4 (lambda_bd retune): already folded into B1 -- Phase-B Core's original matrix swept lambda_bd in {10,30,50,100}; none reached Gate B.
-- Step 2 probe (LR decoupling / gamma override, the guide's own H1/H2 mechanism questions, tested beyond the original 4 levers): best lift +0.1875, still under GO, and the only setting near it destroys clean utility (dR2=0.895).
-- **B5 (soft target): the one lever not yet tried** -- in progress, see below.
+- B4 (lambda_bd retune): folded into B1 (sweep over {10,30,50,100}) and into P4 below.
+- Step 2 probe P1/P2 (LR decoupling / gamma override): best lift +0.1875 (IEEE39, gamma=8), still under GO, destroys clean utility (dR2=0.895).
+- Step 2 probe P3 (window-length variants) / P4 (IEEE14 lambda_bd up to 1000): erosion persists regardless of window length; raw lambda-cranking on IEEE14 clears lift+utility at lambda>=500 but fails stealth badly (KS 0.88-0.89).
+- **B5 (soft target, 0.03 p.u. offset instead of an absolute 1.00 p.u.): PASSES Gate B on IEEE39 (confirmed as a plateau across offsets 0.01-0.03, not one lucky point) and IEEE118 (one confirmed point, 0.03). FAILS on IEEE14 at every offset tested (0.01-0.08) -- ASR is highest at the smallest offsets but KS never drops below 0.356.**
 
-Treating "complete the task as per the guide" as "run every phase regardless of this gate" would contradict the guide's own stated logic, not follow it. The guide is explicit that doing so "measures nothing." This document instead tracks faithful adherence to the guide including its gating, which currently means: finish exhausting Phase B (B5), then make the Gate B call, then proceed to C/D/E/F/G only if it passes -- or pivot to the guide's own accepted fallback (a quantified negative result) if it does not.
+On IEEE39/IEEE118 at the passing configurations, the PFIS-v1 certificate reports **TRUSTED** -- the existing detector does not catch this now-real, durable, low-cost backdoor. That is the single most important new fact this guide-following work has produced.
+
+Per the guide's own dependency chain, Phase C/D/E/G are now meaningful **for IEEE39 and IEEE118 specifically**. IEEE14 remains governed by the negative result above (no lever tested lets the attack both install and hide there) -- any Phase C-G claim covering IEEE14 must either use a different IEEE14-specific attack configuration not yet found, or be scoped as "IEEE39/IEEE118 only," not silently generalized to all three grids.
 
 ## Six decisions (guide's own pre-code checklist)
 
@@ -31,8 +36,8 @@ Treating "complete the task as per the guide" as "run every phase regardless of 
 
 | Phase | Guide's goal | Status in this repo |
 |---|---|---|
-| **A — Foundation** | Seed matrix, manifests, determinism, matrix driver, residual extraction, housekeeping | **Partial.** A1 (seed externalization): `v2/seed_config.py` exists (`PHYSBDD_SEED`/`PHYSBDD_DATA_SEED`), used by Phase-B-repair/probe work. A5 residual extraction: `v2/common/residuals.py`. A2 (manifests), A3 (determinism flags), A4 (matrix+YAML driver), A6 (LICENSE/CITATION.cff/pinned requirements) are each item-level done per `v2/STEP_BY_STEP_GUIDE.md`'s Phase A6 commit (`93b8e09`) but the full A2-A4 apparatus (one script dispatching a YAML matrix with hash-based skip) is not built -- every v2 experiment so far uses its own small, purpose-built driver (`run_phase_b_repair.py`, `run_probe.py`, `run_probe_p3_p4.py`), not a shared one. |
-| **B — Threat repair** | Gate B: lift>0.4, dR2<0.01, KS<0.15, at least one config per grid | **In progress, currently failing.** B1 (RED) -> B2/B3/B2_B3 (Gate B fails 9/9) -> Step 2 probe P1/P2 (PARTIAL-leaning-NO-GO, P3/P4 running) -> B5 soft target (running now, this session). |
+| **A — Foundation** | Seed matrix, manifests, determinism, matrix driver, residual extraction, housekeeping | **Gate A PASSES (2026-10-25).** A1 seed externalization, A3 determinism (`v2/common/determinism.py`, new), A5 unified residual function (`v2/common/residuals.py:per_sample_residual`, new, validated to exact floating-point equality against cached values), A6 housekeeping: all done. A2 (one shared manifest schema) and A4 (one YAML matrix dispatcher) remain unbuilt as general infrastructure -- every v2 experiment uses its own purpose-built driver with its own skip-if-cached logic, which satisfies A2/A4's intent but not their letter. The guide's own literal Gate A test (reproduce IEEE14 R2 to 4dp at seed 42, skip on rerun) passes: `v2/phase_a_audit/GATE_A_REPORT.md`. |
+| **B — Threat repair** | Gate B: lift>0.4, dR2<0.01, KS<0.15, at least one config per grid | **PARTIAL PASS (2026-10-25): IEEE39 and IEEE118 pass, IEEE14 fails.** B1 (RED) -> B2/B3/B2_B3 (Gate B fails 9/9) -> Step 2 probe P1-P4 (complete, NO-GO on the hard target) -> **B5 soft target: PASSES on IEEE39 (plateau, offsets 0.01-0.03) and IEEE118 (0.03), FAILS on IEEE14 at every offset tested.** Certificate reports TRUSTED on both passing configurations -- a real, undetected backdoor now exists for 2/3 grids. |
 | **C — Defense baselines** | 6 aggregation defenses + 4 model-side detectors, full grid | **Partial, and run against the WRONG prerequisite per the guide's own ordering** (Stage 2 ran trimmed-mean + Multi-Krum against B1's ASR-eroded attack, before Gate B was known to fail everywhere else too) -- the guide says defenses should be evaluated against a durably-installed backdoor; Stage 2's own result (ASR->0.000 under both defenses) is consistent with "there was barely anything to defend against," not a defense-strength claim. Krum (non-multi), coordinate-median, norm-clip+noise, FLAME, FoolsGold, STRIP-proper, Neural Cleanse, activation clustering, spectral signatures: none implemented. |
 | **D — Detector redesign** | D1-v2/D3-v2/D4-v2/D5 + learned fusion beating every component on all 3 grids | **Not started** (blocked on Gate B). Precursor only: Stage 3 tested Gini/participation-ratio + D1/D3 on Phase-B-Core checkpoints -- REJECT (worse than standalone D3 on IEEE39/118). `v2/common/residuals.py` has the corrected concentration-feature formula but it is not wired into any detector or fusion. |
 | **E — Reference-free calibration + certificate** | Self-calibration, distribution-shift certificate, model-level ROC, operating-point selection | **Not started** (blocked on Gate B). Precursor only: `experiments/physbdd_v15/certificate_analysis.py`'s KS-distribution-shift certificate (v1.5, pre-dates this guide) is close in spirit to E2 but was calibrated against a clean reference model, not reference-free, and already found the same detection-vs-false-alarm trade-off the guide expects E to resolve. |
@@ -45,7 +50,7 @@ Treating "complete the task as per the guide" as "run every phase regardless of 
 |---|---|---|---|
 | 1 | PINN beats RF/SVR | p<0.01 Wilcoxon | **Met** (Phase 1, p<1e-30) -- guide asks to reconfirm on the topology-aware dataset (Phase F), not yet applicable |
 | 2 | Federation costs little | R2 gap <0.03, non-IID | **Met under IID** (Phase 3, dR2<=0.02); non-IID not tested (Phase F) |
-| 3 | Durable backdoor | lift>0.4, dR2<0.01, KS<0.15 | **Not met.** Every tested lever fails; B5 is the last untried one |
+| 3 | Durable backdoor | lift>0.4, dR2<0.01, KS<0.15 | **Met on 2/3 grids (IEEE39, IEEE118), via B5 soft target.** Not met on IEEE14 -- every tested lever (hard-target B1-B4, Step 2 P1-P4, soft-target B5 at offsets 0.01-0.08) fails there, on stealth specifically. |
 | 4 | Fair baseline comparison | 6 defenses + 4 detectors, same models; honest WLS-BDD framing | **Partial** -- 2/6 aggregation defenses (trimmed-mean, Multi-Krum) tested, against a not-yet-durable attack; 0/4 model-side detectors (STRIP-proper, Neural Cleanse, activation clustering, spectral signatures) implemented; WLS-BDD framing already corrected (Table 5 in the final report states the 2/3-grid loss plainly) |
 | 5 | PhysBDD beats baselines | model-level AUROC, non-overlapping CI, all 3 grids | **Not met** -- no model-level population exists yet (needs Phase A2-A4 + Gate B) |
 | 6 | Fusion beats components | learned fusion > every detector, held-out seeds | **Not met** -- fusion is still hand-set (PFIS-v1); 4 independent screenings (PFIS-v2, scale-aware, v1.5, Stage 3) all found no tested combination beats D1/D3 standalone |
