@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase F1 Pilot — Topology-Aware Twin Mechanism Works, Fails to Generalize to Unseen Topology
+
+Built topology-mixed dataset generation (`v2/phase_f_realism/gen_topology_dataset.py`, reusing `data/generate_datasets.py` unmodified) and topology-homogeneous-batched training (`train_topology_twin.py`, reusing `GridTwinPINN`/`physics_loss.py` unmodified -- no protected-file edits needed since n_in is already a free parameter and each mini-batch uses one topology's own admittance). Explicitly a PILOT: IEEE14 only, 2 training topologies + 1 held-out-entirely topology, 600 samples, centralized only (no federated layer yet).
+
+**Result**: R2=0.92 on held-out samples from a trained topology, but **R2=-1.27 on the genuinely unseen topology** -- the twin learns per-topology behavior but does not generalize to a topology it never saw, at this pilot's scale. Training cost is cheap (~66s total for data+training), but this is specific to the pilot's narrow scope (2 topologies, 1 grid, no federated layer) -- the guide's full specification (all outages, 5 seeds, non-IID, federated layer, 3 grids, 4th grid) is a multi-order-of-magnitude larger undertaking, not a linear scale-up. Gate F fails badly at pilot scale (-1.27 vs. required >0.97) -- stated as a pilot-scope result, not a verdict on the full F1 idea. Full report: `v2/phase_f_realism/PHASE_F_PILOT_REPORT.md`. Committed `a6906e4`.
+
 ## Phase E Reference-Free Calibration Complete (Inference-Only) — Gate E FAILS, Mechanism Identified
 
 Reused Phase D's already-computed per-sample D1 scores for all 43 checkpoints (zero new forward passes). Built historical-window self-calibration: split each checkpoint's own test set 60/40, calibrate tau from the first 60%, score the last 40%, reusing `physbdd/certificate.py`'s threshold constants unmodified -- only the calibration source changes from clean-twin to self.

@@ -224,11 +224,25 @@ Built: historical-window self-calibration (split each checkpoint's own test set 
 
 ---
 
-## Steps 8–10
+## Step 8 — Phase F: realism layer
 
-**Not started.** Step 8 (Phase F, realism layer -- topology-aware twin, real N-1, non-IID, noise, 4th grid) is the single most expensive remaining phase: full retrain of all 3 grids, multi-day-to-multi-week on this confirmed CPU-only hardware. Per the guide's own dependency flowchart (`E -> F -> G`), Phase F is also a precondition for Step 9/Phase G, not a side branch -- so Phase G cannot proceed without it. Steps 9-10 (adaptive+stats, final gate) remain not started.
+**Status: PILOT ONLY (2026-10-25), full phase NOT started.** Full report: `v2/phase_f_realism/PHASE_F_PILOT_REPORT.md`.
+
+Built, on IEEE14 only: topology-mixed dataset generation (`gen_topology_dataset.py`, base + 2 single-line-outage topologies, 600 samples, reusing `data/generate_datasets.py` unmodified) and topology-homogeneous-batched training (`train_topology_twin.py`, reusing `GridTwinPINN`/`physics_loss.py` unmodified -- no protected-file edits needed).
+
+**Pilot result**: R2=0.92 on held-out samples from a topology the model trained on; **R2=-1.27 on a topology held out entirely from training** -- the twin learns per-topology behavior but does not generalize to a genuinely unseen topology at this scale. Cheap (~66s total for data+training), but that cheapness is specific to the pilot's narrow scope (1 grid, 2 training topologies, no federated layer) -- not evidence the full phase is similarly cheap.
+
+**Gate F** (R2>0.97 on unseen single-outage states): **fails at pilot scale** -- stated as a pilot-scope result, not a verdict on the full F1 idea (more training-topology diversity could plausibly close this gap; this pilot doesn't test that).
+
+**Not built**: the federated layer for the topology-aware twin (doesn't exist -- this pilot is centralized-only), all other IEEE14 line outages beyond the 2 tested, IEEE39/IEEE118 entirely, F2 (real N-1 FPR audit using this twin), F3 (non-IID partitions), F4 (measurement noise), F5 (4th grid). Per the guide's own dependency flowchart (`E -> F -> G`), Phase F is also a precondition for Step 9/Phase G -- so Phase G cannot proceed on the full guide spec without it, though it could in principle proceed using the EXISTING (non-topology-aware) backdoor/detector evidence from B-E if the user chooses not to complete F.
+
+**This is a deliberate stopping point, not an oversight.** Completing Phase F to the guide's full specification requires a materially larger compute and engineering commitment (multi-day-to-multi-week, a new federated training loop, 3 grids) than anything spent so far in this program (well under 10 CPU-hours total through Phase F's pilot). Continuing requires an explicit go-ahead, not a default next step.
 
 ---
+
+## Steps 9–10
+
+**Not started.**
 
 ## 11. Schedule and budget (original guide estimate, kept for reference; see Status fields above for actual progress)
 
