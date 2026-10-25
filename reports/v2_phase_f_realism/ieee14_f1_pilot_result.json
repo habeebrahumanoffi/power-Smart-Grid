@@ -1,0 +1,16 @@
+{
+  "grid": "ieee14",
+  "pilot": true,
+  "epochs": 3000,
+  "n_in": 42,
+  "n_bus": 14,
+  "train_time_s": 37.14035749435425,
+  "r2_within_topology_test": 0.9202489256858826,
+  "mae_within": 0.8662858009338379,
+  "r2_unseen_topology_test": -1.2726974487304688,
+  "mae_unseen": 1.0932360887527466,
+  "unseen_topology_id": 2,
+  "n_train": 360,
+  "n_test_within": 90,
+  "n_test_unseen": 150
+}
