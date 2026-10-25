@@ -125,7 +125,7 @@ Full 16-run table (IEEE14/IEEE39, λ_bd=100, rounds 80-99; lift = final-test ASR
 
 ## Step 3 — Topology-aware twin, non-IID partitions, bigger ASR test set (about 1–1.5 weeks)
 
-**Not started.** Requires a full retrain per grid per seed; this is the first step in the guide whose cost is measured in CPU-days-to-weeks on this project's actual (CPU-only, no GPU confirmed) hardware, not the guide's own "about 1-1.5 weeks" estimate (which assumes GPU access per its own "Compute reality" section above).
+**Alignment note (2026-10-25): this is Phase F's content, duplicated under an early step number in this document's original authoring.** It was placed here (before Step 4/Phase B) only for early cost-estimation purposes, not because it executes at this point in the dependency chain -- Phase F is a precondition for Phase G specifically (per the guide's own `E -> F -> G` flowchart), executed AFTER Phase E, not before Phase B. **See Step 8 below for the current, authoritative status.** Not duplicating the content here to avoid the two entries drifting out of sync with each other.
 
 ---
 
@@ -230,42 +230,41 @@ Built: historical-window self-calibration (split each checkpoint's own test set 
 
 ---
 
-## 11. Schedule and budget
+## 11. Schedule and budget (original guide estimate, kept for reference; see Status fields above for actual progress)
 
-| Week | Work | Gate |
-|---|---|---|
-| 0 | Step 0 corrections | 0 — **DONE 2026-10-18** |
-| 1 | Step 1 (Phase A) + Step 2 probe | A, probe decision |
-| 2–3 | Step 3 (topology-aware twin, partitions, clean training) | F-clean |
-| 4–5 | Step 4 (attack repair) | B |
-| 6–7 | Step 5 (defenses) | C |
-| 8–10 | Step 6 (detectors, fusion) | D |
-| 11 | Step 7 (certificate) | E |
-| 12 | Step 8 (realism) | F |
-| 13–14 | Step 9 (adaptive + statistics) | G |
-| 15 | Step 10 (final gate, manuscript) | all 12 |
+| Week | Work | Gate | Actual status (2026-10-25) |
+|---|---|---|---|
+| 0 | Step 0 corrections | 0 | **DONE** |
+| 1 | Step 1 (Phase A) + Step 2 probe | A, probe decision | **DONE -- Gate A PASSES** |
+| 2–3 | Step 3/8 (topology-aware twin, partitions) | F-clean | NOT STARTED (next) |
+| 4–5 | Step 4 (attack repair) | B | **DONE -- Gate B PASSES on all 3 grids** |
+| 6–7 | Step 5 (defenses) | C | **DONE -- Gate C's literal test PASSES** |
+| 8–10 | Step 6 (detectors, fusion) | D | **DONE -- Gate D FAILS** |
+| 11 | Step 7 (certificate) | E | **DONE -- Gate E FAILS, mechanism identified** |
+| 12 | Step 8 (realism) | F | NOT STARTED (= row above, same step) |
+| 13–14 | Step 9 (adaptive + statistics) | G | NOT STARTED |
+| 15 | Step 10 (final gate, manuscript) | all 12 | NOT STARTED |
 
-Compute: about 100–120 GPU-hours with the reduced matrix (guide estimate). IEEE118 dominates.
+Actual execution order ended up A -> B -> C -> D -> E (inference-only wherever the checkpoint population already existed), not the guide's week-numbered order -- Phase F was deliberately deferred to last among A-E because it is the only one requiring new training, consistent with "finish what's answerable via inference first."
 
-**Minimum publishable subset (guide):** Steps 1, 4, 5, 6 and G4. E, F and G1–G3 lift it toward a journal version.
+Compute: about 100–120 GPU-hours with the reduced matrix (guide estimate). IEEE118 dominates. Actual compute spent through Phase E: well under 10 CPU-hours total (Phase B/C's training runs were the only real compute; D/E were pure inference).
 
----
-
-## 12. Negative-result track (if the Step 2 or Step 4 stop rule triggers)
-
-The repo already holds most of the evidence:
-
-1. The adversarial-scar audit (paired, Holm-corrected; 12/12 Group B, 10/12 Group D significant).
-2. The corrected attack-dynamics finding (ASR oscillation, attacker-LR coupling, IEEE14 non-installation).
-3. The dilution curve (94% / 63% / 27% top-5 mass on IEEE14 / 39 / 118) and the repeated detection-vs-false-alarm trade-off (PFIS-v2, scale-aware, v1.5, Stage 3).
-4. Defense screening, with the n-caveat and a larger `X_asr_eval`.
-
-What you would add: the Step 2 probe results (which attack variants fail and why), the 5-seed statistics for the existing configs, and the corrected concentration features. This supports a paper titled around "why physics-residual auditing of federated PINN twins fails to detect, and certifies, late-installed backdoors", rather than a method paper.
+**Minimum publishable subset (guide): Steps 1, 4, 5, 6 and G4.** In the guide's own numbering that is Phase A + Phase B + Phase C + Phase D -- **all four are now DONE.** Only G4 (statistics: CIs, DeLong, Holm, seed variance) remains before this exact minimum-publishable bar is met. This is worth surfacing explicitly: the project may already be close to the guide's own stated minimum publishable subset, modulo G4, without Phase F/most of G.
 
 ---
 
-## What's realistic given this project's actual hardware (added 2026-10-18)
+## 12. Negative-result track -- status update: the picture is now MIXED, not purely negative
 
-This environment is confirmed CPU-only. The guide's own "Compute reality" section states one IEEE118 federated run already takes ~29 min and one attack run ~35 min (up to 90 min in Phase-B Core) on this hardware, and that "the full matrix needs a GPU." Steps 3 and 5–10 are each multi-day-to-multi-week even at reduced (3-seed) scope on CPU; Step 3 alone (topology-aware retrain x 3 grids x 5 seeds IID + 3 seeds x 3 non-IID partitions) is the single most expensive item in the entire guide and a precondition for everything after it.
+This section originally assumed a negative-result paper track (written before B5 existed, when Gate B had failed on every tested lever). That is no longer the shape of the evidence:
 
-Executed in this session, in order of actual leverage per hour of compute: Step 0 (done, zero compute) → the pre-existing Phase B repair matrix (B2/B3, in progress, no topology changes, reuses the existing non-topology-aware twin) → Step 2's probe (not yet started, cheapest remaining unexecuted item, 1-4 min/run). Steps 3 and 5-10 are not started and are not realistic to complete "fully" in a single working session on this hardware; they remain correctly scoped as multi-week work per the guide's own schedule (Section 11), which this document's "Status" fields track against as work proceeds.
+- **Phase B (attack): POSITIVE on 2/3 grids, qualified on the 3rd.** A durable, low-cost, largely undetected backdoor exists on IEEE39/IEEE118; IEEE14 needed a combined lever (B5+B3) and still only achieves an ambiguous SUSPICIOUS certificate call, not a clean miss.
+- **Phase C (defenses): a clean, informative SPLIT, not uniformly negative.** Every tested defense stops the attack on IEEE39/IEEE118; every tested defense fails on IEEE14, for an identified structural reason (the attack already looks honest by construction).
+- **Phase D (detectors) and Phase E (calibration): NEGATIVE, with identified mechanisms.** Neither a learned fusion nor reference-free calibration beats the existing hand-set PFIS-v1 / clean-twin certificate -- the 5th confirmation of a now very well-evidenced pattern for D, and a precisely diagnosed data-structure mismatch for E.
+
+Still true from the original list: the adversarial-scar audit, the dilution curve, and the repeated detection-vs-false-alarm trade-off all remain valid supporting evidence regardless of which way the paper's headline framing goes. The right framing now is **"a durable backdoor exists and is aggregation-defensible on most grids, but neither detector redesign nor reference-free calibration improves on the original hand-set system"** -- a genuine mixed result, stronger than either a pure method paper or a pure negative-result paper alone.
+
+---
+
+## What's realistic given this project's actual hardware (updated 2026-10-25)
+
+This environment is confirmed CPU-only. Phases A through E are now complete, achieved almost entirely through inference-only reuse of an already-existing 43-checkpoint population (Phase B's training runs were the only substantial compute spent, each in the tens of seconds to tens of minutes). **Phase F (topology-aware twin, non-IID partitions, bigger ASR test set) is the next, and by far the most expensive, item**: it requires a full retrain of all 3 grids with a changed input architecture (branch-status channel), invalidating every model trained so far for any F-specific evaluation. The guide's own "Compute reality" section states one IEEE118 federated run alone takes ~29 min on this hardware; a proper Phase F retrain (multiple seeds x IID/non-IID partitions x 3 grids) is measured in CPU-days, not minutes. Steps 9-10 (Phase G, final gate) remain gated on Phase F per the guide's own `E -> F -> G` flowchart.
