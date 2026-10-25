@@ -1,5 +1,15 @@
 # Changelog
 
+## Phase E Reference-Free Calibration Complete (Inference-Only) — Gate E FAILS, Mechanism Identified
+
+Reused Phase D's already-computed per-sample D1 scores for all 43 checkpoints (zero new forward passes). Built historical-window self-calibration: split each checkpoint's own test set 60/40, calibrate tau from the first 60%, score the last 40%, reusing `physbdd/certificate.py`'s threshold constants unmodified -- only the calibration source changes from clean-twin to self.
+
+**Result: flagged rate never exceeds 0.087 across all 43 checkpoints. POISONED never fires on any checkpoint, on any grid, regardless of actual ASR (0.000 to 1.000).** Root cause identified, not just observed: historical windowing assumes genuine TEMPORAL structure (attack starts partway through a live stream); this project's test sets are static, i.i.d.-shuffled samples with no such before/after shift, so the calibration and scored halves regress to the same ~5% baseline rate by construction, independent of whether the model is attacked. A data-structure mismatch for this specific calibration source, not evidence reference-free calibration is impossible in general.
+
+Early-checkpoint self-reference: not built (no round-10 snapshots exist for the real-attack population). Physics-absolute: not directly applicable (pandapower's `tolerance_mva=1e-8` is unit-incompatible with D1's squared per-unit residual). Model-level ROC (E3/E4): not built (only 1 clean model per grid exists, far short of the guide's 30+ needed).
+
+Gate E FAILS: 0% of poisoned-proxy checkpoints caught as POISONED on all 3 grids. Full report: `v2/phase_e_calibration/PHASE_E_REPORT.md`. Committed `69343d1`.
+
 ## Phase D Detector Redesign Complete (Inference-Only) — Gate D FAILS, 5th Independent Confirmation
 
 Scored all 43 already-trained checkpoints from Phase B/C (B5/B5+B3 offset sweeps, B2/B3/B2_B3, all 15 Phase C defense runs) via pure inference, zero retraining -- the first Phase D evaluation against the REAL, Gate-B-passing backdoor rather than Stage 3's old eroding-attack checkpoints.

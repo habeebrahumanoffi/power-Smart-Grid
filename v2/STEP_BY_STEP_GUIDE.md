@@ -210,9 +210,23 @@ Built: D1-v2 concentration features (`v2/common/residuals.py:concentration_featu
 
 ---
 
-## Steps 7–10
+## Step 7 — Phase E: reference-free calibration
 
-**Not started.** Step 7 (Phase E, calibration) is next -- not blocked by Gate D's FAIL (Phase E calibrates whatever detector exists, it doesn't require a NEW one), but should use PFIS-v1/D1/D4 rather than a nonexistent "PhysBDD-v2" score. Steps 8-10 (realism, adaptive+stats, final gate) remain not started.
+**Status: Gate E FAILS, mechanism identified (2026-10-25).** Full report: `v2/phase_e_calibration/PHASE_E_REPORT.md`. Inference-only, reusing Phase D's cached D1 scores (zero new forward passes).
+
+Built: historical-window self-calibration (split each checkpoint's own test set 60/40, calibrate tau on the first 60%, score the last 40%, reusing `physbdd/certificate.py`'s threshold constants unmodified). Not built: early-checkpoint self-reference (no round-10 snapshots exist for the real-attack population), physics-absolute (pandapower's `tolerance_mva=1e-8` is unit-incompatible with D1 without a reformulation), model-level ROC/E3/E4 (only 1 clean model per grid exists, guide wants 30+).
+
+**Result: flagged rate never exceeds 0.087 across all 43 checkpoints -- POISONED never fires, on any checkpoint, on any grid, regardless of actual ASR (0.000 to 1.000).** Root cause: historical windowing assumes genuine temporal structure (attack starts partway through a live stream); this project's test sets are static, i.i.d.-shuffled samples with no such shift, so the calibration and scored halves regress to the same ~5% baseline by construction. A data-structure mismatch for this specific method, not evidence reference-free calibration is impossible in general.
+
+**Gate E** (certificate reaches POISONED on >=80% poisoned models, TRUSTED on >=95% clean, all 3 grids): **FAILS** -- 0% of poisoned-proxy checkpoints caught as POISONED on every grid.
+
+**Implication**: the deployed, clean-twin-calibrated certificate (`physbdd/certificate.py`, unchanged) remains the only working certificate in this project.
+
+---
+
+## Steps 8–10
+
+**Not started.** Step 8 (Phase F, realism layer -- topology-aware twin, real N-1, non-IID, noise, 4th grid) is the single most expensive remaining phase: full retrain of all 3 grids, multi-day-to-multi-week on this confirmed CPU-only hardware. Per the guide's own dependency flowchart (`E -> F -> G`), Phase F is also a precondition for Step 9/Phase G, not a side branch -- so Phase G cannot proceed without it. Steps 9-10 (adaptive+stats, final gate) remain not started.
 
 ---
 
