@@ -1,0 +1,22 @@
+{
+  "grid": "ieee14",
+  "pilot": false,
+  "expanded": true,
+  "epochs": 4000,
+  "n_in": 42,
+  "n_bus": 14,
+  "train_time_s": 286.2680697441101,
+  "n_train_topologies": 13,
+  "n_heldout_topologies": 3,
+  "r2_within_topology_test": 0.9107482433319092,
+  "mae_within": 0.40888404846191406,
+  "r2_unseen_pooled": 0.5783406496047974,
+  "r2_unseen_per_topology": {
+    "13": 0.6956623792648315,
+    "14": 0.5120837688446045,
+    "15": 0.46669816970825195
+  },
+  "n_train": 1120,
+  "n_test_within": 280,
+  "n_test_unseen": 300
+}

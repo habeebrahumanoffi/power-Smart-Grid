@@ -45,11 +45,17 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 GRID = "ieee14"
 SEED = 42
 SPREAD = 0.25
-N_BASE = 300
-N_PER_OUTAGE = 150
-# Picked after checking convergence (physbdd/n1_contingency.py's own mechanism):
-# two IEEE14 lines whose single-line outage converges and does not island the system.
-OUTAGE_LINE_IDXS = [0, 3]
+N_BASE = 200
+N_PER_OUTAGE = 100
+# All 15 IEEE14 lines converge when individually removed (verified against
+# reports/phase6/ieee14_n1_contingencies.csv: converged=True for all 15).
+# Use 12 for training, hold out 3 entirely for the unseen-topology test
+# (expanded from the first pilot's 2-train/1-holdout to directly test
+# whether more topology diversity closes the generalization gap found
+# there -- an open question that pilot explicitly left unanswered).
+ALL_OUTAGE_LINES = list(range(15))
+HELDOUT_OUTAGE_LINES = [12, 13, 14]
+OUTAGE_LINE_IDXS = [i for i in ALL_OUTAGE_LINES if i not in HELDOUT_OUTAGE_LINES]  # 12 training outages
 
 
 def n_branch_of(net) -> int:
@@ -83,22 +89,36 @@ def gen_one_topology(topology_id: int, outage_line_idx: int | None, n_samples: i
 
 
 def main():
-    print(f"[{GRID}] Phase F1 pilot: base topology + outage lines {OUTAGE_LINE_IDXS}")
+    print(f"[{GRID}] Phase F1 expanded: {len(OUTAGE_LINE_IDXS)} training outages, "
+          f"{len(HELDOUT_OUTAGE_LINES)} held-out-entirely outages")
     t0 = time.time()
 
     all_X, all_y, all_topo = [], [], []
     topo_G, topo_B = {}, {}
+    train_topo_ids, heldout_topo_ids = [], []
 
     X0, y0, G0, B0 = gen_one_topology(0, None, N_BASE)
     all_X.append(X0); all_y.append(y0); all_topo.append(np.zeros(len(X0), dtype=int))
     topo_G[0], topo_B[0] = G0, B0
+    train_topo_ids.append(0)
     print(f"  topology 0 (base): {len(X0)} samples")
 
-    for i, line_idx in enumerate(OUTAGE_LINE_IDXS, start=1):
-        Xi, yi, Gi, Bi = gen_one_topology(i, line_idx, N_PER_OUTAGE)
-        all_X.append(Xi); all_y.append(yi); all_topo.append(np.full(len(Xi), i, dtype=int))
-        topo_G[i], topo_B[i] = Gi, Bi
-        print(f"  topology {i} (line {line_idx} out): {len(Xi)} samples")
+    next_id = 1
+    for line_idx in OUTAGE_LINE_IDXS:
+        Xi, yi, Gi, Bi = gen_one_topology(next_id, line_idx, N_PER_OUTAGE)
+        all_X.append(Xi); all_y.append(yi); all_topo.append(np.full(len(Xi), next_id, dtype=int))
+        topo_G[next_id], topo_B[next_id] = Gi, Bi
+        train_topo_ids.append(next_id)
+        print(f"  topology {next_id} (line {line_idx} out, TRAIN): {len(Xi)} samples")
+        next_id += 1
+
+    for line_idx in HELDOUT_OUTAGE_LINES:
+        Xi, yi, Gi, Bi = gen_one_topology(next_id, line_idx, N_PER_OUTAGE)
+        all_X.append(Xi); all_y.append(yi); all_topo.append(np.full(len(Xi), next_id, dtype=int))
+        topo_G[next_id], topo_B[next_id] = Gi, Bi
+        heldout_topo_ids.append(next_id)
+        print(f"  topology {next_id} (line {line_idx} out, HELD OUT): {len(Xi)} samples")
+        next_id += 1
 
     X = np.concatenate(all_X, axis=0)
     y = np.concatenate(all_y, axis=0)
@@ -109,9 +129,10 @@ def main():
     B_stack = np.stack([topo_B[i] for i in range(n_topo)])
 
     np.savez_compressed(
-        OUT_DIR / f"{GRID}_topology_pilot.npz",
+        OUT_DIR / f"{GRID}_topology_expanded.npz",
         X=X, y_raw=y, topology_id=topo, G_stack=G_stack, B_stack=B_stack,
         outage_line_idxs=np.array(OUTAGE_LINE_IDXS),
+        train_topo_ids=np.array(train_topo_ids), heldout_topo_ids=np.array(heldout_topo_ids),
     )
     print(f"[{GRID}] done: {len(X)} total samples, {n_topo} topologies, "
           f"n_in={X.shape[1]} (was {X.shape[1] - n_branch_of(build_network(GRID))} without branch-status), "
