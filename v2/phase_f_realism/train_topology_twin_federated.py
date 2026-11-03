@@ -50,7 +50,7 @@ SEED = 42
 WIDTH, DEPTH = 128, 4
 LAMBDA_PHYS = 1.0
 N_CLIENTS = 5
-ROUNDS = 150
+ROUNDS = 400
 LOCAL_EPOCHS = 10
 BATCH_SIZE = 64
 LR0 = 1e-3
@@ -164,9 +164,10 @@ def main():
         "r2_unseen_pooled": r2_unseen_pooled["R2"],
         "r2_unseen_per_topology": r2_unseen_per_topo,
     }
-    with open(OUT_DIR / f"{GRID}_f1_federated_result.json", "w") as f:
+    tag = f"r{ROUNDS}_e{LOCAL_EPOCHS}"
+    with open(OUT_DIR / f"{GRID}_f1_federated_{tag}_result.json", "w") as f:
         json.dump(result, f, indent=2)
-    torch.save(global_state, OUT_DIR / f"{GRID}_f1_federated_model.pt")
+    torch.save(global_state, OUT_DIR / f"{GRID}_f1_federated_{tag}_model.pt")
 
     print(f"[{GRID}] FEDERATED DONE. train_time={train_time:.1f}s  "
           f"R2(within-topology)={r2_within['R2']:.4f}  R2(unseen, pooled)={r2_unseen_pooled['R2']:.4f}")

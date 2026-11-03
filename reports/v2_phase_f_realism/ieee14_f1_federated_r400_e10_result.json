@@ -1,0 +1,15 @@
+{
+  "grid": "ieee14",
+  "federated": true,
+  "n_clients": 5,
+  "rounds": 400,
+  "local_epochs": 10,
+  "train_time_s": 2878.1463570594788,
+  "r2_within_topology_test": 0.8941564559936523,
+  "r2_unseen_pooled": 0.026178479194641113,
+  "r2_unseen_per_topology": {
+    "13": 0.21880316734313965,
+    "14": -0.21741175651550293,
+    "15": -0.03919827938079834
+  }
+}

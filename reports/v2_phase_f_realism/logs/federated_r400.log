@@ -1,0 +1,23 @@
+[ieee14] F1 FEDERATED: 5 clients, 400 rounds, 10 local epochs, client_sample_counts=[224, 224, 224, 224, 224]
+    round   0  lr=1.00e-03
+    round  20  lr=9.94e-04
+    round  40  lr=9.76e-04
+    round  60  lr=9.46e-04
+    round  80  lr=9.05e-04
+    round 100  lr=8.55e-04
+    round 120  lr=7.96e-04
+    round 140  lr=7.30e-04
+    round 160  lr=6.58e-04
+    round 180  lr=5.82e-04
+    round 200  lr=5.05e-04
+    round 220  lr=4.28e-04
+    round 240  lr=3.52e-04
+    round 260  lr=2.80e-04
+    round 280  lr=2.14e-04
+    round 300  lr=1.55e-04
+    round 320  lr=1.05e-04
+    round 340  lr=6.40e-05
+    round 360  lr=3.42e-05
+    round 380  lr=1.61e-05
+    round 399  lr=1.00e-05
+[ieee14] FEDERATED DONE. train_time=2878.1s  R2(within-topology)=0.8942  R2(unseen, pooled)=0.0262
