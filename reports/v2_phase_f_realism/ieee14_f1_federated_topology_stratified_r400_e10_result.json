@@ -1,0 +1,23 @@
+{
+  "grid": "ieee14",
+  "federated": true,
+  "partition_mode": "topology_stratified",
+  "n_clients": 5,
+  "rounds": 400,
+  "local_epochs": 10,
+  "client_sample_counts": [
+    320,
+    240,
+    240,
+    160,
+    160
+  ],
+  "train_time_s": 1014.868882894516,
+  "r2_within_topology_test": 0.7515124082565308,
+  "r2_unseen_pooled": 0.15986597537994385,
+  "r2_unseen_per_topology": {
+    "13": 0.14621847867965698,
+    "14": -0.0008807182312011719,
+    "15": 0.2730523943901062
+  }
+}

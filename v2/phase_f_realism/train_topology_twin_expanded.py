@@ -12,6 +12,7 @@ protected file needs editing to support per-sample-varying admittance.
 
 CLI: python v2/phase_f_realism/train_topology_twin_expanded.py
 """
+import argparse
 import json
 import time
 from pathlib import Path
@@ -25,22 +26,24 @@ sys.path.insert(0, str(ROOT))
 from pinn.pinn_model import GridTwinPINN  # noqa: E402
 from pinn.physics_loss import power_flow_pq, precompute_spec_injection  # noqa: E402
 from pinn.evaluate import full_report  # noqa: E402
+from pinn.train_pinn import GRID_CONFIG as ARCH_CONFIG  # noqa: E402
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 OUT_DIR = ROOT / "reports" / "v2_phase_f_realism"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-GRID = "ieee14"
 SEED = 42
-WIDTH, DEPTH = 128, 4
 LAMBDA_PHYS = 1.0
-EPOCHS = 4000
 LR = 1e-3
+EPOCHS_PER_GRID = {"ieee14": 4000, "ieee39": 4000, "ieee118": 3000}  # IEEE118 bounded lower given cost
 
 
-def main():
+def main(GRID):
     torch.manual_seed(SEED)
     np.random.seed(SEED)
+    arch = ARCH_CONFIG[GRID]
+    WIDTH, DEPTH = arch["width"], arch["depth"]
+    EPOCHS = EPOCHS_PER_GRID[GRID]
 
     d = np.load(DATA_DIR / f"{GRID}_topology_expanded.npz")
     X, y_raw, topo = d["X"], d["y_raw"], d["topology_id"]
@@ -147,4 +150,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--grid", required=True, choices=list(EPOCHS_PER_GRID.keys()))
+    args = ap.parse_args()
+    main(args.grid)

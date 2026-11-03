@@ -1,33 +1,25 @@
 """
-v2 Phase F1 -- topology-aware dataset generation, PILOT scope (IEEE14 only,
-base topology + 2 single-line-outage topologies, reduced sample counts).
-
-This is explicitly a PILOT/infrastructure-validation step, not the full
-F1 retrain the guide specifies (3 grids x 5 seeds IID + 3 seeds x 3 non-IID
-partitions, full sample counts) -- that is measured in CPU-days on this
-project's confirmed CPU-only hardware. The pilot's purpose is to prove the
-mechanism works end to end and measure real wall-clock cost before
-committing to (or explicitly declining) the full matrix, the same
-discipline already used for every other expensive step in this project
-(Phase-B Core's smoke test, Step 2's probe before the full B2/B3 matrix).
+v2 Phase F1 -- topology-aware dataset generation, generalized across all 3
+grids (originally IEEE14-only; extended to IEEE39/IEEE118 to complete
+Phase F's cross-grid requirement). Bounded scope throughout (not the
+guide's full "every convergent outage x 5 seeds" spec) -- training-outage
+and sample counts are reduced per grid, more aggressively for IEEE118
+given its confirmed higher per-sample cost, to keep this tractable on
+CPU-only hardware while still producing a genuine, non-trivial topology
+population per grid.
 
 Reuses data/generate_datasets.py's build_network/get_admittance/
-sample_operating_conditions UNMODIFIED -- that file is not edited. The
-topology mix (base + N-1 outages) is new orchestration logic, not new
-physics: each topology's admittance is computed by the SAME
-get_admittance(net) call already used everywhere else in this project,
-just invoked once per topology instead of once per grid.
+sample_operating_conditions UNMODIFIED. Branch-status input channel
+(binary, length n_branch) appended to the existing 2*n_load vector, per
+the guide's F1 spec.
 
-Branch-status input channel: binary vector of length n_branch (lines +
-trafos), 1=in-service, 0=out, appended to the existing 2*n_load load
-vector -- exactly the guide's own F1 spec (n_in = 2*n_load + n_branch).
+All lines for all 3 grids are already confirmed convergent when
+individually removed (reports/phase6/{grid}_n1_contingencies.csv:
+converged=True for all 15/35/175 lines respectively).
 
-Output: v2/phase_f_realism/data/{grid}_topology_pilot.npz with:
-  X (n_samples, 2*n_load + n_branch), y_raw (n_samples, 2*n_bus),
-  topology_id (n_samples,), and one G/B pair per topology_id (stacked).
-
-CLI: python v2/phase_f_realism/gen_topology_dataset.py
+CLI: python v2/phase_f_realism/gen_topology_dataset.py --grid ieee39
 """
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -42,20 +34,25 @@ from data.generate_datasets import build_network, get_admittance, sample_operati
 OUT_DIR = Path(__file__).resolve().parent / "data"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-GRID = "ieee14"
 SEED = 42
 SPREAD = 0.25
-N_BASE = 200
-N_PER_OUTAGE = 100
-# All 15 IEEE14 lines converge when individually removed (verified against
-# reports/phase6/ieee14_n1_contingencies.csv: converged=True for all 15).
-# Use 12 for training, hold out 3 entirely for the unseen-topology test
-# (expanded from the first pilot's 2-train/1-holdout to directly test
-# whether more topology diversity closes the generalization gap found
-# there -- an open question that pilot explicitly left unanswered).
-ALL_OUTAGE_LINES = list(range(15))
-HELDOUT_OUTAGE_LINES = [12, 13, 14]
-OUTAGE_LINE_IDXS = [i for i in ALL_OUTAGE_LINES if i not in HELDOUT_OUTAGE_LINES]  # 12 training outages
+
+# Per-grid scope: (n_base, n_per_outage, train_line_idxs, heldout_line_idxs).
+# IEEE14: full scope already run (12 train / 3 heldout, 100 samples/topology).
+# IEEE39/IEEE118: fewer topologies and smaller per-topology sample counts,
+# bounded deliberately given IEEE118's confirmed much higher per-sample
+# cost -- stated as a scope choice, not an oversight.
+GRID_SCOPE = {
+    "ieee14": dict(n_base=200, n_per_outage=100,
+                   train_lines=[i for i in range(15) if i not in (12, 13, 14)],
+                   heldout_lines=[12, 13, 14]),
+    "ieee39": dict(n_base=150, n_per_outage=80,
+                   train_lines=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                   heldout_lines=[10, 11, 12]),
+    "ieee118": dict(n_base=100, n_per_outage=50,
+                     train_lines=[0, 1, 2, 3, 4, 5],
+                     heldout_lines=[6, 7, 8]),
+}
 
 
 def n_branch_of(net) -> int:
@@ -69,8 +66,8 @@ def branch_status_vector(net, outage_line_idx: int | None) -> np.ndarray:
     return status
 
 
-def gen_one_topology(topology_id: int, outage_line_idx: int | None, n_samples: int):
-    net = build_network(GRID)
+def gen_one_topology(grid: str, topology_id: int, outage_line_idx: int | None, n_samples: int):
+    net = build_network(grid)
     if outage_line_idx is not None:
         net.line.at[outage_line_idx, "in_service"] = False
     pp.runpp(net, numba=False)
@@ -81,39 +78,40 @@ def gen_one_topology(topology_id: int, outage_line_idx: int | None, n_samples: i
 
     rows_X, rows_y = [], []
     for oc, vm, va, *_ in sample_operating_conditions(net, n_samples, SPREAD, SEED + topology_id):
-        X_row = np.concatenate([oc, status_vec])  # oc = [p_load, q_load], already 2*n_load
+        X_row = np.concatenate([oc, status_vec])
         y_row = np.concatenate([vm, va])
         rows_X.append(X_row)
         rows_y.append(y_row)
     return np.array(rows_X, dtype=np.float32), np.array(rows_y, dtype=np.float32), G, B
 
 
-def main():
-    print(f"[{GRID}] Phase F1 expanded: {len(OUTAGE_LINE_IDXS)} training outages, "
-          f"{len(HELDOUT_OUTAGE_LINES)} held-out-entirely outages")
+def main(grid: str):
+    scope = GRID_SCOPE[grid]
+    print(f"[{grid}] Phase F1: {len(scope['train_lines'])} training outages, "
+          f"{len(scope['heldout_lines'])} held-out-entirely outages")
     t0 = time.time()
 
     all_X, all_y, all_topo = [], [], []
     topo_G, topo_B = {}, {}
     train_topo_ids, heldout_topo_ids = [], []
 
-    X0, y0, G0, B0 = gen_one_topology(0, None, N_BASE)
+    X0, y0, G0, B0 = gen_one_topology(grid, 0, None, scope["n_base"])
     all_X.append(X0); all_y.append(y0); all_topo.append(np.zeros(len(X0), dtype=int))
     topo_G[0], topo_B[0] = G0, B0
     train_topo_ids.append(0)
     print(f"  topology 0 (base): {len(X0)} samples")
 
     next_id = 1
-    for line_idx in OUTAGE_LINE_IDXS:
-        Xi, yi, Gi, Bi = gen_one_topology(next_id, line_idx, N_PER_OUTAGE)
+    for line_idx in scope["train_lines"]:
+        Xi, yi, Gi, Bi = gen_one_topology(grid, next_id, line_idx, scope["n_per_outage"])
         all_X.append(Xi); all_y.append(yi); all_topo.append(np.full(len(Xi), next_id, dtype=int))
         topo_G[next_id], topo_B[next_id] = Gi, Bi
         train_topo_ids.append(next_id)
         print(f"  topology {next_id} (line {line_idx} out, TRAIN): {len(Xi)} samples")
         next_id += 1
 
-    for line_idx in HELDOUT_OUTAGE_LINES:
-        Xi, yi, Gi, Bi = gen_one_topology(next_id, line_idx, N_PER_OUTAGE)
+    for line_idx in scope["heldout_lines"]:
+        Xi, yi, Gi, Bi = gen_one_topology(grid, next_id, line_idx, scope["n_per_outage"])
         all_X.append(Xi); all_y.append(yi); all_topo.append(np.full(len(Xi), next_id, dtype=int))
         topo_G[next_id], topo_B[next_id] = Gi, Bi
         heldout_topo_ids.append(next_id)
@@ -129,15 +127,16 @@ def main():
     B_stack = np.stack([topo_B[i] for i in range(n_topo)])
 
     np.savez_compressed(
-        OUT_DIR / f"{GRID}_topology_expanded.npz",
+        OUT_DIR / f"{grid}_topology_expanded.npz",
         X=X, y_raw=y, topology_id=topo, G_stack=G_stack, B_stack=B_stack,
-        outage_line_idxs=np.array(OUTAGE_LINE_IDXS),
         train_topo_ids=np.array(train_topo_ids), heldout_topo_ids=np.array(heldout_topo_ids),
     )
-    print(f"[{GRID}] done: {len(X)} total samples, {n_topo} topologies, "
-          f"n_in={X.shape[1]} (was {X.shape[1] - n_branch_of(build_network(GRID))} without branch-status), "
-          f"wall_time={time.time()-t0:.1f}s")
+    print(f"[{grid}] done: {len(X)} total samples, {n_topo} topologies, "
+          f"n_in={X.shape[1]}, wall_time={time.time()-t0:.1f}s")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--grid", required=True, choices=list(GRID_SCOPE.keys()))
+    args = ap.parse_args()
+    main(args.grid)
