@@ -1,0 +1,13 @@
+=== job b5b3:ieee14:0.04:2 ===
+[ieee14_b5_b3_offset0.04_k2] starting: offset=0.04 + B3 norm projection
+[ieee14_b5_b3_offset0.04_k2] done. ASR_test_soft=0.0000 dR2=0.00056 KS=0.0533 cert=SUSPICIOUS train_time=210.0s
+=== job b5b3:ieee14:0.03:5 ===
+[ieee14_b5_b3_offset0.03_k5] starting: offset=0.03 + B3 norm projection
+[ieee14_b5_b3_offset0.03_k5] done. ASR_test_soft=0.9672 dR2=0.00196 KS=0.5089 cert=POISONED train_time=225.9s
+=== job b5b3:ieee14:0.025:2 ===
+[ieee14_b5_b3_offset0.025_k2] starting: offset=0.025 + B3 norm projection
+[ieee14_b5_b3_offset0.025_k2] done. ASR_test_soft=0.0000 dR2=0.00050 KS=0.0356 cert=SUSPICIOUS train_time=126.1s
+=== job b5b3:ieee14:0.025:1 ===
+[ieee14_b5_b3_offset0.025] starting: offset=0.025 + B3 norm projection
+[ieee14_b5_b3_offset0.025] done. ASR_test_soft=0.0000 dR2=0.00035 KS=0.0778 cert=SUSPICIOUS train_time=121.1s
+JOBS COMPLETE

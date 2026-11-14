@@ -1,0 +1,15 @@
+{
+  "run_id": "ieee14v2b5_trimmed_mean",
+  "grid": "ieee14",
+  "defense": "trimmed_mean",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "v2b5",
+  "start_time": "2026-11-14T12:47:18.036704+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14v2b5_trimmed_mean_final.pt",
+  "end_time": "2026-11-14T12:49:43.781396+00:00"
+}

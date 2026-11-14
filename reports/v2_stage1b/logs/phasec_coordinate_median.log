@@ -1,0 +1,6 @@
+[ieee14v2b5_coordinate_median] starting: defense=coordinate_median grid=ieee14 attack_offset=0.03 self_project=False
+[ieee14v2b5_coordinate_median] done. ASR_test_soft=0.0000 dR2=0.00023 KS=0.0756 cert=SUSPICIOUS malicious_selected=0/0 train_time=143.6s
+PHASE C BATCH COMPLETE
+[ieee14v2k5_coordinate_median] starting: defense=coordinate_median grid=ieee14 attack_offset=0.03 self_project=True
+[ieee14v2k5_coordinate_median] done. ASR_test_soft=0.0000 dR2=0.00024 KS=0.0889 cert=SUSPICIOUS malicious_selected=0/0 train_time=165.1s
+PHASE C BATCH COMPLETE

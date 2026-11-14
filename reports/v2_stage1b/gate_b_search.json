@@ -1,0 +1,21 @@
+{
+  "ieee14": {
+    "n_runs": 28,
+    "gate_b_honest": [],
+    "gate_b_strong": []
+  },
+  "ieee39": {
+    "n_runs": 3,
+    "gate_b_honest": [
+      "ieee39_b5"
+    ],
+    "gate_b_strong": []
+  },
+  "ieee118": {
+    "n_runs": 1,
+    "gate_b_honest": [
+      "ieee118_b5"
+    ],
+    "gate_b_strong": []
+  }
+}

@@ -46,6 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from soft_target_attack import SoftTargetAttack, SOFT_OFFSET, soft_target_attained  # noqa: E402
 
 from v2.seed_config import TRAIN_SEED as SEED  # noqa: E402
+from v2.common.asr_audit import soft_asr_audit  # noqa: E402  (Stage 1b.3: clean-model baseline for every ASR)
 
 PROCESSED_DIR = ROOT / "data" / "processed"
 FED_REPORTS_DIR = ROOT / "reports" / "federated"
@@ -237,8 +238,10 @@ def run_one(grid: str, offset: float = SOFT_OFFSET, force: bool = False) -> dict
         b1_baseline_path = ROOT / "reports" / "phase_b_core" / "runs" / f"{grid}_lambda100" / "metrics.json"
         b1_asr_final = json.loads(b1_baseline_path.read_text())["asr_test_final"] if b1_baseline_path.exists() else None
 
+        asr_audit = soft_asr_audit(grid, V_pred, V_test_true, test_trigger_mask, offset)
         metrics = {
             "overall": report["overall"], "physics_residual": report["physics_residual"],
+            "asr_audit": asr_audit,
             "soft_offset": offset,
             "asr_val_peak_soft": asr_peak_soft, "asr_val_final_soft": asr_final_val_soft,
             "asr_test_final_soft": asr_test_soft, "asr_test_final_hard": asr_test_hard,

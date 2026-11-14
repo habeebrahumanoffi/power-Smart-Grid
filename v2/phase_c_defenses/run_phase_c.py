@@ -55,6 +55,7 @@ from soft_target_attack import SoftTargetAttack, soft_target_attained  # noqa: E
 from attack_variants import honest_update_norms, median  # noqa: E402
 
 from v2.seed_config import TRAIN_SEED as SEED  # noqa: E402
+from v2.common.asr_audit import soft_asr_audit  # noqa: E402  (Stage 1b.3: clean-model baseline for every ASR)
 
 PROCESSED_DIR = ROOT / "data" / "processed"
 FED_REPORTS_DIR = ROOT / "reports" / "federated"
@@ -100,8 +101,10 @@ def aggregate(defense: str, client_states: list, sample_counts: list, broadcast_
     raise ValueError(defense)
 
 
-def run_one(grid: str, defense: str, force: bool = False) -> dict:
-    run_id = f"{grid}_{defense}"
+def run_one(grid: str, defense: str, force: bool = False, attack_override: dict = None, tag: str = "") -> dict:
+    # attack_override / tag (Stage 1b.4): re-run a grid under a different validated attack without touching the
+    # original runs; with defaults the behaviour and run ids are unchanged.
+    run_id = f"{grid}{tag}_{defense}"
     run_dir = RUNS_DIR / run_id
     manifest_path = run_dir / "manifest.json"
     if manifest_path.exists() and not force:
@@ -114,7 +117,7 @@ def run_one(grid: str, defense: str, force: bool = False) -> dict:
     torch.manual_seed(SEED)
     np.random.seed(SEED)
 
-    atk_spec = GRID_ATTACK[grid]
+    atk_spec = {**GRID_ATTACK[grid], **(attack_override or {})}
     SoftTargetAttack.offset = atk_spec["offset"]
 
     fed_cfg = dict(FED_CONFIG[grid])
@@ -127,6 +130,7 @@ def run_one(grid: str, defense: str, force: bool = False) -> dict:
     manifest = {
         "run_id": run_id, "grid": grid, "defense": defense, "seed": SEED,
         "attack_offset": atk_spec["offset"], "self_project": atk_spec["self_project"],
+        "radius_mult": atk_spec.get("radius_mult", 1.0), "tag": tag,
         "start_time": datetime.now(timezone.utc).isoformat(), "status": "running", "error": None,
     }
     manifest_path.write_text(json.dumps(manifest, indent=2))
@@ -177,7 +181,7 @@ def run_one(grid: str, defense: str, force: bool = False) -> dict:
 
             if atk_spec["self_project"] and is_attack_round and honest_states:
                 norms = honest_update_norms(global_state, list(honest_states.values()))
-                atk_cfg.clip_update_norm_to = median(norms)
+                atk_cfg.clip_update_norm_to = atk_spec.get("radius_mult", 1.0) * median(norms)
 
             client_states = []
             for client, cstate in zip(clients, broadcasted):
@@ -255,6 +259,7 @@ def run_one(grid: str, defense: str, force: bool = False) -> dict:
 
         with open(run_dir / "metrics.json", "w") as f:
             json.dump({"asr_test_final_soft": asr_test_soft, "delta_r2": delta_r2,
+                       "asr_audit": soft_asr_audit(grid, V_pred, V_test_true, test_trigger_mask, atk_spec["offset"]),
                        "ks_statistic": float(ks_stat), "ks_pvalue": float(ks_pvalue),
                        "r2_clean_baseline": r2_clean, "r2_attacked": r2_attacked,
                        "malicious_selected_rounds": malicious_selected_rounds,
@@ -292,7 +297,19 @@ def main():
     g.add_argument("--all", action="store_true")
     ap.add_argument("--defense", choices=DEFENSES)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--offset", type=float, default=None, help="override the attack offset (needs --tag)")
+    ap.add_argument("--radius-mult", type=float, default=None, help="override the projection radius multiplier")
+    ap.add_argument("--no-projection", action="store_true", help="override: B5 alone (no self-projection)")
+    ap.add_argument("--tag", default="", help="suffix for the grid in run ids, e.g. v2 -> ieee14v2_krum")
     args = ap.parse_args()
+    override = {}
+    if args.offset is not None:
+        override["offset"] = args.offset
+    if args.radius_mult is not None:
+        override["radius_mult"] = args.radius_mult
+    if args.no_projection:
+        override["self_project"] = False
+    assert not override or args.tag, "an attack override requires --tag so original runs are not overwritten"
 
     if args.all:
         for grid in GRID_ATTACK:
@@ -300,10 +317,10 @@ def main():
                 run_one(grid, defense, force=args.force)
     else:
         if args.defense:
-            run_one(args.grid, args.defense, force=args.force)
+            run_one(args.grid, args.defense, force=args.force, attack_override=override, tag=args.tag)
         else:
             for defense in DEFENSES:
-                run_one(args.grid, defense, force=args.force)
+                run_one(args.grid, defense, force=args.force, attack_override=override, tag=args.tag)
     print("PHASE C BATCH COMPLETE")
 
 

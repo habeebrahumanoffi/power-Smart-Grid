@@ -46,6 +46,7 @@ from soft_target_attack import SoftTargetAttack, soft_target_attained  # noqa: E
 from attack_variants import honest_update_norms, median  # noqa: E402
 
 from v2.seed_config import TRAIN_SEED as SEED  # noqa: E402
+from v2.common.asr_audit import soft_asr_audit  # noqa: E402  (Stage 1b.3: clean-model baseline for every ASR)
 
 PROCESSED_DIR = ROOT / "data" / "processed"
 FED_REPORTS_DIR = ROOT / "reports" / "federated"
@@ -66,8 +67,9 @@ def _default(o):
     return o.item() if hasattr(o, "item") else str(o)
 
 
-def run_one(grid: str, offset: float, force: bool = False) -> dict:
-    run_id = f"{grid}_b5_b3_offset{offset:g}"
+def run_one(grid: str, offset: float, force: bool = False, radius_mult: float = 1.0) -> dict:
+    # radius_mult scales the projection radius (1.0 = the median honest update norm, the original B3 setting)
+    run_id = f"{grid}_b5_b3_offset{offset:g}" + (f"_k{radius_mult:g}" if radius_mult != 1.0 else "")
     run_dir = RUNS_DIR / run_id
     manifest_path = run_dir / "manifest.json"
     if manifest_path.exists() and not force:
@@ -90,7 +92,7 @@ def run_one(grid: str, offset: float, force: bool = False) -> dict:
 
     manifest = {
         "run_id": run_id, "grid": grid, "config": "b5_b3_combined", "seed": SEED,
-        "lambda_bd": LAMBDA_BD, "soft_offset": offset, "use_projection": True,
+        "lambda_bd": LAMBDA_BD, "soft_offset": offset, "use_projection": True, "radius_mult": radius_mult,
         "attack_start_round": 80, "attack_end_round": 99,
         "start_time": datetime.now(timezone.utc).isoformat(), "status": "running", "error": None,
     }
@@ -142,7 +144,7 @@ def run_one(grid: str, offset: float, force: bool = False) -> dict:
             radius = None
             if is_attack_round and honest_states:
                 norms = honest_update_norms(global_state, list(honest_states.values()))
-                radius = median(norms)
+                radius = radius_mult * median(norms)
                 atk_cfg.clip_update_norm_to = radius
 
             client_states = []
@@ -213,7 +215,8 @@ def run_one(grid: str, offset: float, force: bool = False) -> dict:
                                      Gt, Bt, per_sample_residual, r_p, r_q, test_trigger_mask)
 
         with open(run_dir / "metrics.json", "w") as f:
-            json.dump({"asr_test_final_soft": asr_test_soft, "delta_r2": delta_r2,
+            json.dump({"asr_test_final_soft": asr_test_soft, "delta_r2": delta_r2, "radius_mult": radius_mult,
+                       "asr_audit": soft_asr_audit(grid, V_pred, V_test_true, test_trigger_mask, offset),
                        "ks_statistic": float(ks_stat), "ks_pvalue": float(ks_pvalue),
                        "r2_clean_baseline": r2_clean, "r2_attacked": r2_attacked,
                        "train_time_s": train_time}, f, indent=2, default=_default)
@@ -245,5 +248,6 @@ if __name__ == "__main__":
     ap.add_argument("--grid", default="ieee14")
     ap.add_argument("--offset", type=float, required=True)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--radius-mult", type=float, default=1.0)
     args = ap.parse_args()
-    run_one(args.grid, args.offset, force=args.force)
+    run_one(args.grid, args.offset, force=args.force, radius_mult=args.radius_mult)

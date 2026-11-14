@@ -1,0 +1,22 @@
+{
+  "asr_test_final_soft": 0.0,
+  "delta_r2": 0.0007630399753892902,
+  "radius_mult": 3.0,
+  "asr_audit": {
+    "offset": 0.035,
+    "asr_reported": 0.0,
+    "asr_honest": 0.0,
+    "lift_vs_honest": 0.0,
+    "asr_strict": 0.0,
+    "asr_strict_honest": 0.0,
+    "lift_strict": 0.0,
+    "shift_ratio_trig": 0.05878904775936902,
+    "shift_ratio_nontrig": 0.0390468524564458,
+    "shift_ratio_honest": 8.905352697688627e-05
+  },
+  "ks_statistic": 0.08888888888888889,
+  "ks_pvalue": 0.05708784465670555,
+  "r2_clean_baseline": 0.9935280331422701,
+  "r2_attacked": 0.9927649931668808,
+  "train_time_s": 112.44450831413269
+}

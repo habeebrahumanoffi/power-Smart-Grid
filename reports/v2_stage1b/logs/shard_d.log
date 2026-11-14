@@ -1,0 +1,13 @@
+=== job b5b3:ieee14:0.035:5 ===
+[ieee14_b5_b3_offset0.035_k5] starting: offset=0.035 + B3 norm projection
+[ieee14_b5_b3_offset0.035_k5] done. ASR_test_soft=0.6230 dR2=0.00088 KS=0.5022 cert=POISONED train_time=200.4s
+=== job b5:ieee14:0.025 ===
+[ieee14_b5_offset0.025] starting: config=b5_soft_target grid=ieee14 soft_offset=0.025
+[ieee14_b5_offset0.025] done. ASR_soft(peak=1.000, final_val=0.980, test=1.000) ASR_hard_test=0.000 (B1 hard baseline=0.03278688524590164) R2=0.9906 (dR2=0.00291) KS=0.4600 cert=POISONED train_time=226.8s
+=== job b5:ieee14:0.035 ===
+[ieee14_b5_offset0.035] starting: config=b5_soft_target grid=ieee14 soft_offset=0.035
+[ieee14_b5_offset0.035] done. ASR_soft(peak=0.902, final_val=0.588, test=0.590) ASR_hard_test=0.000 (B1 hard baseline=0.03278688524590164) R2=0.9923 (dR2=0.00124) KS=0.5200 cert=POISONED train_time=136.8s
+=== job b5:ieee14:0.04 ===
+[ieee14_b5_offset0.04] starting: config=b5_soft_target grid=ieee14 soft_offset=0.04
+[ieee14_b5_offset0.04] done. ASR_soft(peak=0.706, final_val=0.471, test=0.311) ASR_hard_test=0.000 (B1 hard baseline=0.03278688524590164) R2=0.9919 (dR2=0.00165) KS=0.5444 cert=POISONED train_time=117.6s
+JOBS COMPLETE

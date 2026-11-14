@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 1b -- IEEE14 Has No Effective-and-Stealthy Attack; Gate C Fails; Erosion Curve Is Tolerance Arithmetic (2026-11-14)
+
+**Stage 1b (2026-11-14, `v2/stage1/STAGE1B_REPORT.md`):** IEEE14 has no effective-and-stealthy attack in the B5/B5+B3 family (28 runs, offsets 0.025-0.08, projection radius x1-x5: ASR > 0.4 only with KS >= 0.46, KS < 0.15 only with ASR 0). Re-running Phase C on IEEE14 with the two effective attacks (B5 alone, B5+B3 radius x5, offset 0.03) gives ASR 0.000 under all five defenses, so no valid attack survives any defense on any grid and **Gate C fails**. The erosion curve is largely tolerance arithmetic: the model reaches a roughly constant 35-53% of any requested shift (hard or soft target), and the fixed 0.02 tolerance decides success.
+
+Code: `v2/common/asr_audit.py` (new), `v2/phase_b_repair/run_stage1b_jobs.py` (new), `v2/stage1/s1b_summarize.py` / `s1b_figures.py` (new); additive changes to `run_b5_soft_target.py`, `run_b5_projected.py` (`radius_mult`), `run_phase_c.py` (attack overrides + tag). Outputs in `reports/v2_stage1b/`.
+
 ## Stage 1 -- Honest-Baseline Audit Withdraws IEEE14 Gate B; Dilution, Ablation, Noise, Model-Side Detectors (2026-11-14)
 
 Inference-only, `v2/stage1/`, report `v2/stage1/STAGE1_REPORT.md`. **CORRECTION 2026-11-14 (Stage 1.1, `v2/stage1/STAGE1_REPORT.md`):** the soft-target ASR is satisfied by an honest model at offsets <= 0.02 (the clean Phase 3 model scores 1.00 at offsets <= 0.01). Re-applied against that baseline, Gate B passes on IEEE39 and IEEE118 only (offset 0.03: ASR 0.79 / 0.57 vs 0.00); the IEEE14 pass and the Phase C IEEE14 "survives every defense" result are withdrawn, so Gate C condition 2 is unsupported.

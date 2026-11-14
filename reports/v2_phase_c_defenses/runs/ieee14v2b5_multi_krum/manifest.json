@@ -1,0 +1,15 @@
+{
+  "run_id": "ieee14v2b5_multi_krum",
+  "grid": "ieee14",
+  "defense": "multi_krum",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "v2b5",
+  "start_time": "2026-11-14T12:47:18.201615+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14v2b5_multi_krum_final.pt",
+  "end_time": "2026-11-14T12:49:42.965678+00:00"
+}

@@ -1,0 +1,4 @@
+=== job b5b3:ieee14:0.03:4.5 ===
+[ieee14_b5_b3_offset0.03_k4.5] starting: offset=0.03 + B3 norm projection
+[ieee14_b5_b3_offset0.03_k4.5] done. ASR_test_soft=0.3770 dR2=0.00099 KS=0.3822 cert=POISONED train_time=123.7s
+JOBS COMPLETE
