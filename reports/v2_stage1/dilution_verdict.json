@@ -1,0 +1,276 @@
+{
+  "clean": {
+    "top5_share_trig": {
+      "values": {
+        "ieee14": 0.9266,
+        "ieee39": 0.6223,
+        "ieee118": 0.3108
+      },
+      "range": 0.6157823204994202,
+      "flat_within_0p1": false
+    },
+    "top5_share_shift": {
+      "values": {
+        "ieee14": 0.0305,
+        "ieee39": -0.0021,
+        "ieee118": 0.0028
+      },
+      "range": 0.03261345624923706,
+      "flat_within_0p1": true
+    },
+    "top5_share_d": {
+      "values": {
+        "ieee14": 0.5054,
+        "ieee39": -0.0176,
+        "ieee118": 0.0418
+      },
+      "range": 0.5230307020246983,
+      "flat_within_0p1": false
+    },
+    "top5_share_norm_trig": {
+      "values": {
+        "ieee14": 0.8858,
+        "ieee39": 0.5668,
+        "ieee118": 0.2803
+      },
+      "range": 0.6054920554161072,
+      "flat_within_0p1": false
+    },
+    "top5_share_norm_shift": {
+      "values": {
+        "ieee14": 0.0474,
+        "ieee39": -0.0024,
+        "ieee118": 0.0029
+      },
+      "range": 0.04986506700515747,
+      "flat_within_0p1": true
+    },
+    "top5_share_norm_d": {
+      "values": {
+        "ieee14": 0.5054,
+        "ieee39": -0.0176,
+        "ieee118": 0.0418
+      },
+      "range": 0.5230302903801203,
+      "flat_within_0p1": false
+    },
+    "c_ent_trig": {
+      "values": {
+        "ieee14": 0.4559,
+        "ieee39": 0.2915,
+        "ieee118": 0.1781
+      },
+      "range": 0.27779151292129156,
+      "flat_within_0p1": false
+    },
+    "c_ent_shift": {
+      "values": {
+        "ieee14": 0.0638,
+        "ieee39": -0.0017,
+        "ieee118": -0.0
+      },
+      "range": 0.06549295784129971,
+      "flat_within_0p1": true
+    },
+    "c_ent_d": {
+      "values": {
+        "ieee14": 0.5158,
+        "ieee39": -0.0139,
+        "ieee118": -0.0
+      },
+      "range": 0.5297099502986964,
+      "flat_within_0p1": false
+    },
+    "c_part_trig": {
+      "values": {
+        "ieee14": 0.2992,
+        "ieee39": 0.1411,
+        "ieee118": 0.0276
+      },
+      "range": 0.2715864386409521,
+      "flat_within_0p1": false
+    },
+    "c_part_shift": {
+      "values": {
+        "ieee14": 0.0523,
+        "ieee39": 0.0006,
+        "ieee118": -0.0001
+      },
+      "range": 0.05239108018577099,
+      "flat_within_0p1": true
+    },
+    "c_part_d": {
+      "values": {
+        "ieee14": 0.4511,
+        "ieee39": 0.0048,
+        "ieee118": -0.0062
+      },
+      "range": 0.45727601647377014,
+      "flat_within_0p1": false
+    },
+    "gini_trig": {
+      "values": {
+        "ieee14": 0.8082,
+        "ieee39": 0.7065,
+        "ieee118": 0.6646
+      },
+      "range": 0.1436620945866538,
+      "flat_within_0p1": false
+    },
+    "gini_shift": {
+      "values": {
+        "ieee14": 0.0461,
+        "ieee39": -0.0018,
+        "ieee118": -0.0016
+      },
+      "range": 0.04794108593609292,
+      "flat_within_0p1": true
+    },
+    "gini_d": {
+      "values": {
+        "ieee14": 0.4958,
+        "ieee39": -0.0196,
+        "ieee118": -0.036
+      },
+      "range": 0.5317621968272125,
+      "flat_within_0p1": false
+    }
+  },
+  "b5_backdoor": {
+    "top5_share_trig": {
+      "values": {
+        "ieee14": 0.9577,
+        "ieee39": 0.6426,
+        "ieee118": 0.3301
+      },
+      "range": 0.6276321709156036,
+      "flat_within_0p1": false
+    },
+    "top5_share_shift": {
+      "values": {
+        "ieee14": 0.0859,
+        "ieee39": 0.0374,
+        "ieee118": 0.0187
+      },
+      "range": 0.06719404458999634,
+      "flat_within_0p1": true
+    },
+    "top5_share_d": {
+      "values": {
+        "ieee14": 1.477,
+        "ieee39": 0.3458,
+        "ieee118": 0.2846
+      },
+      "range": 1.1923719346523285,
+      "flat_within_0p1": false
+    },
+    "top5_share_norm_trig": {
+      "values": {
+        "ieee14": 0.9343,
+        "ieee39": 0.59,
+        "ieee118": 0.3005
+      },
+      "range": 0.6338003575801849,
+      "flat_within_0p1": false
+    },
+    "top5_share_norm_shift": {
+      "values": {
+        "ieee14": 0.1336,
+        "ieee39": 0.0429,
+        "ieee118": 0.0195
+      },
+      "range": 0.11407697200775146,
+      "flat_within_0p1": false
+    },
+    "top5_share_norm_d": {
+      "values": {
+        "ieee14": 1.477,
+        "ieee39": 0.3458,
+        "ieee118": 0.2846
+      },
+      "range": 1.192372739315033,
+      "flat_within_0p1": false
+    },
+    "c_ent_trig": {
+      "values": {
+        "ieee14": 0.4782,
+        "ieee39": 0.2904,
+        "ieee118": 0.1857
+      },
+      "range": 0.2925306106062275,
+      "flat_within_0p1": false
+    },
+    "c_ent_shift": {
+      "values": {
+        "ieee14": 0.1431,
+        "ieee39": 0.0181,
+        "ieee118": 0.008
+      },
+      "range": 0.13515299225555488,
+      "flat_within_0p1": false
+    },
+    "c_ent_d": {
+      "values": {
+        "ieee14": 1.5077,
+        "ieee39": 0.1737,
+        "ieee118": 0.207
+      },
+      "range": 1.3339488602475351,
+      "flat_within_0p1": false
+    },
+    "c_part_trig": {
+      "values": {
+        "ieee14": 0.2847,
+        "ieee39": 0.1287,
+        "ieee118": 0.031
+      },
+      "range": 0.2536413688212633,
+      "flat_within_0p1": false
+    },
+    "c_part_shift": {
+      "values": {
+        "ieee14": 0.0965,
+        "ieee39": 0.0064,
+        "ieee118": 0.002
+      },
+      "range": 0.09456684812903404,
+      "flat_within_0p1": true
+    },
+    "c_part_d": {
+      "values": {
+        "ieee14": 1.177,
+        "ieee39": 0.0683,
+        "ieee118": 0.1073
+      },
+      "range": 1.1086652502417564,
+      "flat_within_0p1": false
+    },
+    "gini_trig": {
+      "values": {
+        "ieee14": 0.8344,
+        "ieee39": 0.7121,
+        "ieee118": 0.671
+      },
+      "range": 0.16340640500512005,
+      "flat_within_0p1": false
+    },
+    "gini_shift": {
+      "values": {
+        "ieee14": 0.1176,
+        "ieee39": 0.0193,
+        "ieee118": 0.0089
+      },
+      "range": 0.10866249371024927,
+      "flat_within_0p1": false
+    },
+    "gini_d": {
+      "values": {
+        "ieee14": 1.4782,
+        "ieee39": 0.2376,
+        "ieee118": 0.2064
+      },
+      "range": 1.2718519920904208,
+      "flat_within_0p1": false
+    }
+  }
+}

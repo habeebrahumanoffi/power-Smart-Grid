@@ -1,5 +1,7 @@
 # Phase E — Reference-Free Calibration: Report
 
+> **Note 2026-11-14 (Stage 1.1).** The "poisoned-proxy" (ASR > 0.3) used in the table below is contaminated for IEEE14: 16 of its 23 checkpoints score high only because an honest model does too. The counts for IEEE14 are not meaningful. The Gate E verdict (POISONED never fires) is unchanged.
+
 Inference-only, reusing Phase D's already-computed per-sample D1 scores for all 43 checkpoints (zero new model forward passes) plus each run's own recorded ASR as ground truth.
 
 ## E1 — Three reference-free calibration sources

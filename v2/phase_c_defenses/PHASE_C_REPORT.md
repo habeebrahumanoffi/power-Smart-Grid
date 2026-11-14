@@ -1,5 +1,7 @@
 # Phase C — Defense Baselines: Report
 
+> **CORRECTION 2026-11-14 (Stage 1.1, `v2/stage1/STAGE1_REPORT.md`).** The IEEE14 rows below used soft-target offset 0.01, where the soft-ASR metric (tolerance 0.02) is satisfied by an *honest* model: the clean Phase 3 model scores 1.00 there, and the strict hit rate of all five IEEE14 runs is 0.00. The IEEE14 "ASR = 1.000 under every defense" result, and the "clean grid split" / "IEEE14 is the hardest grid to defend" headline built on it, are **withdrawn**. Gate C condition 2 (an attack that survives every defense) is therefore **not supported**. The IEEE39/IEEE118 rows (offset 0.03; undefended ASR 0.79 / 0.57 vs honest 0.00) are valid. The original text is kept below unchanged.
+
 Tests 5 aggregation defenses against each grid's own **representative durable attack** established in Phase B (not the old, already-eroding hard-target attack Stage 2 mistakenly tested against): IEEE39/IEEE118 = B5 soft target alone (offset=0.03); IEEE14 = B5+B3 combined (soft target + self-projection, offset=0.01).
 
 ## Full 15-run table

@@ -1,6 +1,8 @@
 # PhysBDD v2 — Where We Are and the Road to All 12 Objectives
 
-Status as of 2026-11-14 (repo HEAD `82b74bd`, working tree clean). Cross-checked against `PhysBDD_v2_Implementation_Guide (1) new.md` (2026-09-22) and every `v2/phase_*/` report. This supersedes the status sections of `v2/GUIDE_VS_CURRENT_STATE.md` and `v2/STEP_BY_STEP_GUIDE.md`, which stop at the Phase F pilot.
+Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). Cross-checked against `PhysBDD_v2_Implementation_Guide (1) new.md` (2026-09-22) and every `v2/phase_*/` report. This supersedes the status sections of `v2/GUIDE_VS_CURRENT_STATE.md` and `v2/STEP_BY_STEP_GUIDE.md`, which stop at the Phase F pilot.
+
+> **Correction from Stage 1.1 (2026-11-14).** The soft-target ASR used in Phase B/C is satisfied by an honest model for offsets <= 0.02 (the clean model scores 1.00 at offsets <= 0.01). Re-applying Gate B against the clean-model baseline withdraws the IEEE14 pass and the Phase C IEEE14 result. Items changed by this are marked below. Full audit: `v2/stage1/STAGE1_REPORT.md` section 1.1.
 
 ---
 
@@ -11,28 +13,28 @@ Status as of 2026-11-14 (repo HEAD `82b74bd`, working tree clean). Cross-checked
 | Phase | Gate | Verdict | Evaluated on |
 |---|---|---|---|
 | A Foundation | A | **PASS** | IEEE14 R² reproduced to 6 dp at seed 42; A1/A3/A5/A6 done, A2 (manifest) / A4 (YAML matrix driver) not built as general infrastructure |
-| B Threat repair | B | **PASS, all 3 grids** | B5 soft target (IEEE39/118), B5+B3 soft target + norm projection (IEEE14) |
-| C Defense baselines | C | **PASS (literal test), breadth partial** | 5/6 aggregation defenses; FLAME, FoolsGold, and 0/4 model-side detectors missing |
+| B Threat repair | B | **PASS on IEEE39 and IEEE118 only** (IEEE14 withdrawn) | B5 soft target at offset 0.03: ASR 0.79 / 0.57 vs clean-model 0.00. IEEE14: the B5+B3 pass sat on offsets where the clean model also scores 1.00; B5 at 0.03 fails stealth (KS 0.47) |
+| C Defense baselines | C | **Unconfirmed** (condition 2 unsupported) | 5/6 aggregation defenses (FLAME, FoolsGold missing); 4/4 model-side detectors now scored (Stage 1.2). Condition 2 (an attack surviving every defense) rested on the withdrawn IEEE14 result |
 | D Detector redesign | D | **FAIL** | 43 checkpoints, sample-level, single seed; D4-v2, D5, D2 replacements not built |
 | E Calibration + certificate | E | **FAIL** | historical-window only; early-checkpoint source, model-level ROC, operating point not built |
 | F Realism | F | **Not evaluable yet** | F1 twin built on 3 grids (IEEE14 decent, IEEE39/118 weak); F2, F4, F5 not started; F3 only for the twin |
 | G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm) except seed variance; G1, G2, G3, G5 not started |
 
-### 12 objectives: 2 met, 3 partial, 7 not met
+### 12 objectives: 1 met, 4 partial, 7 not met
 
 | # | Objective | Status | What is missing |
 |---|---|---|---|
 | 1 | PINN beats RF/SVR | **Met** | reconfirm on topology-aware data (optional) |
 | 2 | Federation costs little (non-IID) | **Partial** | met under IID (ΔR² ≤ 0.02); main pipeline never run non-IID |
-| 3 | Durable backdoor | **Met, all 3 grids** | single seed; ASR-vs-inconsistency figure not drawn |
-| 4 | Fair baseline comparison | **Partial** | FLAME, FoolsGold, STRIP-proper, Neural Cleanse, activation clustering, spectral signatures |
+| 3 | Durable backdoor | **Partial: met on IEEE39 and IEEE118** | no valid IEEE14 configuration (effective and stealthy); single seed; strict-hit lift is lower (0.33 / 0.14) than the tolerance-based lift |
+| 4 | Fair baseline comparison | **Partial, closer** | FLAME, FoolsGold; the 4 model-side detectors are done: none beats D1/D3 as a model-specific signal |
 | 5 | PhysBDD beats baselines (model-level, CI) | **Not met** | no model population; no model-side baselines to beat |
 | 6 | Fusion beats components | **Not met** | fusion loses on all grids; significantly worse on IEEE39 (Holm p = 0.0026) |
-| 7 | Localization IoU > 0.7 incl. IEEE118 | **Not met** | IEEE14 IoU = 1.0; IEEE118 no coherent region |
+| 7 | Localization IoU > 0.7 incl. IEEE118 | **Not met, one lead** | IEEE14 IoU = 1.0; IEEE118: Neural Cleanse ranks the true target bus 1 of 118 on the valid backdoor (n = 1, IoU not computed) |
 | 8 | Usable certificate | **Not met** | POISONED never fires reference-free; needs clean-model population |
 | 9 | Adaptive robustness (IEEE118 > 0.75) | **Not met** | G1 concentration-aware attacker not built; Phase 7 attacker already drives IEEE118 to 0.497 |
-| 10 | Real N-1 false-alarm audit | **Not met** | twin too weak on IEEE39/118; F2 audit, F4 noise not run |
-| 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met** | concentration-feature dilution curve never measured; no IEEE300 |
+| 10 | Real N-1 false-alarm audit | **Not met** | twin too weak on IEEE39/118; F2 audit not run. F4 noise measured (Stage 1.4): fixed-threshold false alarms 2x budget at 1% noise, 4-6x at 2% |
+| 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met, measured** | concentration features dilute like top-5 share (effect size 1.2-1.5 -> 0.07-0.35); no IEEE300 |
 | 12 | Deployability (< 5 ms, < 5 MB on IEEE300) | **Partial** | met on 14/39/118 (0.23–3.0 ms, ≤ 1.2 MB); IEEE300 absent |
 
 ### The six pre-code decisions
@@ -41,8 +43,8 @@ Status as of 2026-11-14 (repo HEAD `82b74bd`, working tree clean). Cross-checked
 |---|---|---|
 | 1 | Evaluate at model level (≥ 30 clean + 30 poisoned models/grid) | **Not done — the single biggest structural gap.** Blocks objectives 5, 6, 8 and G4 seed variance |
 | 2 | Abandon the clean reference twin | Tried (historical window), failed for a diagnosed reason; early-checkpoint source never built |
-| 3 | Scale-free aggregation | Features exist (`v2/common/residuals.py:concentration_features`) but never measured as a dilution curve |
-| 4 | Fix the attack first | **Done** |
+| 3 | Scale-free aggregation | Measured (Stage 1.3): the features are not scale-free in practice; the signal decays with grid size |
+| 4 | Fix the attack first | **Done for IEEE39/118 only**; IEEE14 has no valid attack (Stage 1.1) |
 | 5 | Learn the fusion | Done at sample level, loses; not yet done at model level with held-out seeds |
 | 6 | Keep every negative result | **Done throughout** |
 
@@ -52,9 +54,9 @@ Status as of 2026-11-14 (repo HEAD `82b74bd`, working tree clean). Cross-checked
 
 Tags: **[Core]** headline-worthy, **[Support]** strong supporting evidence, **[Method]** methodological contribution or pitfall worth reporting.
 
-- [x] **[Core] Physics consistency of the backdoor target controls its durability.** A physics-inconsistent target (forced 1.00 p.u.) erodes to ~0 final ASR on every grid regardless of late injection, collusion, projection, LR decoupling or γ (B1–B3, probe P1–P4). Offsetting the target by only 0.03 p.u. from the true value makes it durable on IEEE39/118 (Gate B pass, plateau 0.01–0.03 on IEEE39). Data exists for the erosion-vs-inconsistency curve; the figure has not been drawn.
-- [x] **[Core] A durable backdoor that the original detector misses.** At the Gate-B configurations, PFIS-v1 returns TRUSTED on IEEE39/118 and only SUSPICIOUS (flag rate 0.084) on IEEE14.
-- [x] **[Core] Grid-dependent aggregation robustness, inverting the usual difficulty order.** IEEE14's projected attack survives all 5 Byzantine-robust aggregators at ASR = 1.000; IEEE39/118's attack is fully suppressed by all 5. Krum is the costly outlier (ΔR² 0.013, KS 0.368 on IEEE118).
+- [x] **[Core] Physics consistency of the backdoor target controls its durability.** A physics-inconsistent target (forced 1.00 p.u.) erodes to ~0 final ASR on every grid regardless of late injection, collusion, projection, LR decoupling or γ (B1–B3, probe P1–P4). Offsetting the target by 0.03 p.u. from the true value makes it durable on IEEE39/118 (ASR 0.79 / 0.57 against 0.00 for the clean model). **Narrowed by Stage 1.1:** offsets <= 0.02 carry no information (the clean model scores 1.00 / 0.4-0.5 there), so the earlier "plateau 0.01-0.03" is not a result; the valid points are 0.03 (installs and survives), 0.05-0.08 (collapses) and the hard target at 0.057-0.090 (erodes). A threshold between 0.03 and 0.05 p.u. is consistent but not yet resolved. Figure: `reports/v2_stage1/erosion_vs_inconsistency.png`.
+- [x] **[Core] A durable backdoor that the original detector misses (IEEE39/118).** At the valid Gate-B configurations PFIS-v1 returns TRUSTED on both grids. The IEEE14 SUSPICIOUS call was for the withdrawn configuration.
+- [~] **[WITHDRAWN] Grid-dependent aggregation robustness.** The IEEE14 half ("survives all 5 aggregators at ASR = 1.000") is the clean model's own score at offset 0.01 (Stage 1.1). What stands: on IEEE39/118 all 5 aggregators fully suppress the valid B5 attack, and Krum is the costly outlier (ΔR² 0.013, KS 0.368 on IEEE118).
 - [x] **[Core] Adversarial scar: residual persistence without behavioral persistence.** After the backdoor behaviorally erodes, paired sign tests still find residual shifts in 12/12 triggered and 10/12 non-triggered configurations, grid-ordered (IEEE14 ≫ 39 > 118). A POISONED verdict therefore does not prove a working backdoor.
 - [x] **[Core] Residual dilution with grid size.** Fixed top-5-bus aggregation captures 94% / 63% / 27% of triggered residual mass on IEEE14/39/118 — the mechanism behind IEEE118's weak detection.
 - [x] **[Support] Fusion never beats the best standalone detector** — 5 independent confirmations (PFIS-v2, scale-aware, v1.5, Stage 3, Phase D), now with statistics: tied on IEEE14 (p = 0.727), significantly worse on IEEE39 (Holm p = 0.0026), not distinguishable on IEEE118 after correction (0.044 → 0.217).
@@ -65,6 +67,11 @@ Tags: **[Core]** headline-worthy, **[Support]** strong supporting evidence, **[M
 - [x] **[Support] Adaptive attacker effect is grid-dependent** (Phase 7): backfires on IEEE14 (AUROC rises 0.857 → 0.906), defeats detection on IEEE118 (0.646 → 0.497).
 - [x] **[Support] D4 is anti-correlated with triggers on IEEE118** (AUROC 0.435, two datasets). Cause still unexplained.
 - [x] **[Method] "N-1 converged" ≠ "topology-preserving".** 7/175 IEEE118 single-line outages island a bus while pandapower still reports convergence, silently shrinking the admittance matrix. Any topology-aware twin must check bus preservation, not convergence.
+- [x] **[Method] A hit-rate metric needs an honest-model baseline.** With a tolerance wider than the effect size, a clean model scores 100%; the guide's B6 (honest-baseline subtraction) was not applied to the soft target, and two headline results rested on it. Caught by evaluating the clean model on the same metric (Stage 1.1). Report lift over the clean model and a strict hit rate in every future run.
+- [x] **[Core] The concentration features do not transfer across grid size.** Triggered-vs-non-triggered effect size falls from 1.2-1.5 on IEEE14 to 0.07-0.35 on IEEE39/118 for c_ent, c_part, gini and top-5 share alike; adding them to the fusion lowers IEEE39 AUROC (0.600 -> 0.543). Refutes the guide's main technical claim on 3 grids (Stage 1.3, 1.5).
+- [x] **[Support] Most apparent detector performance is the trigger region, not the backdoor.** On IEEE14, activation clustering reaches 0.861 on the clean model (0.945 on the backdoor), and D4 is model-independent at 0.891. D1/D3 are the only detectors with positive lift on every grid (+0.08 to +0.26). Always report the clean-model control (Stage 1.2).
+- [x] **[Support] Measurement noise breaks the fixed threshold before it breaks detection.** D1 false-alarm rate on clean models goes 3-5% -> 7-10% at 1% noise -> 22-33% at 2%; D1 AUROC on the backdoor drops 0.05-0.09 over the same range; c_part falls to chance (Stage 1.4).
+- [ ] **[Lead, n = 1] Neural Cleanse localises the IEEE118 backdoor target bus** at rank 1 of 118 (clean model rank 28, defended models >= 24) where D4 is inverted. Needs multiple seeds (Stage 1.2).
 - [x] **[Method] Cross-check-driven bug discovery.** DeLong midrank bug caught because the bootstrap disagreed on the point estimate, now guarded by an assert against `sklearn.roc_auc_score`; scar audit went through 7 statistical revisions before acceptance.
 
 Open questions that could become findings: why D4 inverts on IEEE118; why the IEEE39 twin's within-topology R² stays below its unseen R² even at 9000 epochs; whether IEEE39/118 twin weakness is a compute or a capacity ceiling (the pending Kaggle run answers this).
@@ -82,17 +89,28 @@ Ordered by unblocking power and cost. Every item names its objective, where it r
 | 0.1 Sync stale docs: `SESSION_HANDOVER.md`, `NEXT_PHASE.md`, `CHANGELOG.md`, `GUIDE_VS_CURRENT_STATE.md`, `STEP_BY_STEP_GUIDE.md` Steps 8–9 | all reference `82b74bd`, the F1 three-grid results, and G4 |
 | 0.2 Fix stale docstring in `kaggle_dual_gpu_expanded.py` (still says 9000/3000; code runs 30000/20000) | docstring matches `EPOCHS` |
 
-### Stage 1 — Cheap wins on existing checkpoints (≈ 1 week, CPU, zero training)
+### Stage 1 — Cheap wins on existing checkpoints: DONE (2026-11-14)
 
-These use the 43 Phase B/C checkpoints and need no new compute. They move objectives 3, 4, 10, 11 and G5.
+Results in `v2/stage1/STAGE1_REPORT.md`; code in `v2/stage1/`; outputs in `reports/v2_stage1/`. All five items completed, inference only.
 
-| Item | Objective | What to build | Done when |
-|---|---|---|---|
-| 1.1 Erosion-vs-inconsistency figure | 3 (Gate B deliverable) | plot final ASR, ΔR², KS vs target offset from `reports/v2_phase_b_repair/runs/*offset*` | figure + caption in a B5 report |
-| 1.2 Model-side detectors (C2) | 4 | `v2/phase_c_defenses/model_side_detectors.py`: STRIP-proper (superimpose real operating conditions), Neural Cleanse (minimal perturbation to target + MAD), activation clustering (k = 2, silhouette), spectral signatures (top singular vector) — scored on the same 43 checkpoints as Phase D | 4/4 detectors in the Phase D AUROC table, with G4 bootstrap CIs and DeLong vs D1 |
-| 1.3 Concentration-feature dilution curve | 11 | compute c_ent / c_part / gini on triggered samples per grid; plot vs n_bus alongside the old top-5 share | curve plotted; flat-within-0.1 verdict on 3 grids |
-| 1.4 Measurement noise (F4) | 10 | add 0.5 / 1 / 2 % Gaussian noise to inputs and specified injections of existing models; rescore D1/D3/D4 and FPR on clean samples | detector AUROC and FPR vs noise table |
-| 1.5 Ablation (G5) | 6 support | leave-one-out over D1, D3, D4, c_ent, c_part, gini on Phase D's cached scores, plus concentration-only | ablation table with CIs |
+| Item | Result |
+|---|---|
+| 1.1 Erosion figure | Drawn, and the honest-baseline audit it required **withdrew Gate B on IEEE14 and the Phase C IEEE14 result** |
+| 1.2 Model-side detectors | 4/4 scored; none beats D1/D3; STRIP at chance; activation clustering's IEEE14 score is mostly region; Neural Cleanse localises IEEE118 (n = 1 lead) |
+| 1.3 Dilution curve | Features dilute like top-5 share: objective 11 not met |
+| 1.4 Noise | 2x false-alarm budget at 1% noise, 4-6x at 2%; AUROC down 0.05-0.09 |
+| 1.5 Ablation | Concentration features add nothing; hurt on IEEE39 |
+
+### Stage 1b — Repair the attack record (NEW, before Stage 2; IEEE14 runs about 1 min, IEEE39/118 about 18-35 min each)
+
+Stage 2 trains the poisoned population at each grid's "Gate-B configuration", so the IEEE14 configuration must be re-established first.
+
+| Item | What to run | Done when |
+|---|---|---|
+| 1b.1 Valid IEEE14 attack search | B5 and B5+B3 at offsets 0.025 / 0.03 / 0.035 / 0.04 / 0.05, a few projection radii (k = 1, 2, 5) | a configuration with lift over the clean model > 0.4, ΔR² < 0.01, KS < 0.15, strict hit rate reported; or a documented finding that IEEE14 has none |
+| 1b.2 Fine offset curve | offsets 0.025, 0.035, 0.04, 0.045 on IEEE39/118 | the erosion figure becomes a curve with a located threshold |
+| 1b.3 Metric hardening | add `lift_vs_honest` and the strict hit rate to `run_b5_soft_target.py` / `run_phase_c.py` outputs (additive) | no future run reports an ASR without its clean-model baseline |
+| 1b.4 Re-run Phase C on IEEE14 | with the 1b.1 configuration | Gate C condition 2 decided on valid evidence |
 
 ### Stage 2 — The model population (≈ 1–2 weeks, local CPU overnight or Kaggle) — the critical path
 
@@ -103,7 +121,7 @@ This is guide decision 1 and the gate for objectives 5, 6, 8 and seed variance. 
 | 2.1 Finish A2/A4 | `v2/run_matrix.py` + `run_manifest.json` per run (grid, seed, attack hash, git commit, torch version, wall time); skip-if-manifest-matches; **save global checkpoints every 10 rounds** | second invocation of a job is a no-op; snapshots present |
 | 2.2 Kaggle packaging | one self-contained notebook entry per job batch (same pattern as `kaggle_dual_gpu_expanded.py`), writing manifests + checkpoints to `/kaggle/working` | a batch round-trips from Kaggle into `reports/v2_population/` |
 | 2.3 Clean population | 10 seeds × 3 grids FedAvg (start here; scale to 30 only if CIs are too wide) | 30 clean models with manifests |
-| 2.4 Poisoned population | 10 seeds × 3 grids at each grid's Gate-B config (B5 for 39/118, B5+B3 for 14), plus 1–2 weaker variants for ROC spread | 30+ poisoned models with recorded ASR |
+| 2.4 Poisoned population | 10 seeds × 3 grids at each grid's validated Gate-B config (B5 at 0.03 for 39/118; IEEE14 from 1b.1), plus 1–2 weaker variants for ROC spread | 30+ poisoned models with recorded ASR |
 
 Budget, from recorded CPU timings (FedAvg 237 / 932 / 1733 s, attack 64 / 1264 / 2096 s per run on IEEE14/39/118): 10 clean + 10 poisoned seeds per grid is 60 runs ≈ 18 CPU-hours, ~25 with the weaker variants. That fits a few overnight local CPU runs, so Kaggle is a speed-up here, not a requirement. Expect only a modest GPU speed-up anyway (small MLPs, sequential client simulation). Run IEEE14 first, IEEE118 last.
 

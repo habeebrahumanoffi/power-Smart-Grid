@@ -1,0 +1,31 @@
+{
+  "ieee14": {
+    "any_pass_reported": true,
+    "any_pass_honest": true,
+    "any_pass_strict": false,
+    "passing_runs_honest": [
+      "ieee14_b5_b3_offset0.02"
+    ],
+    "passing_runs_strict": []
+  },
+  "ieee39": {
+    "any_pass_reported": true,
+    "any_pass_honest": true,
+    "any_pass_strict": true,
+    "passing_runs_honest": [
+      "ieee39_b5"
+    ],
+    "passing_runs_strict": [
+      "ieee39_b5_offset0.01"
+    ]
+  },
+  "ieee118": {
+    "any_pass_reported": true,
+    "any_pass_honest": true,
+    "any_pass_strict": false,
+    "passing_runs_honest": [
+      "ieee118_b5"
+    ],
+    "passing_runs_strict": []
+  }
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 1 -- Honest-Baseline Audit Withdraws IEEE14 Gate B; Dilution, Ablation, Noise, Model-Side Detectors (2026-11-14)
+
+Inference-only, `v2/stage1/`, report `v2/stage1/STAGE1_REPORT.md`. **CORRECTION 2026-11-14 (Stage 1.1, `v2/stage1/STAGE1_REPORT.md`):** the soft-target ASR is satisfied by an honest model at offsets <= 0.02 (the clean Phase 3 model scores 1.00 at offsets <= 0.01). Re-applied against that baseline, Gate B passes on IEEE39 and IEEE118 only (offset 0.03: ASR 0.79 / 0.57 vs 0.00); the IEEE14 pass and the Phase C IEEE14 "survives every defense" result are withdrawn, so Gate C condition 2 is unsupported.
+
+Other results: (1.3) the concentration features dilute with grid size like the raw top-5 share; triggered-vs-non-triggered effect size falls from 1.2-1.5 (IEEE14) to 0.07-0.35 (IEEE39/118), objective 11 not met. (1.5) Leave-one-checkpoint-out ablation: the concentration features add nothing (IEEE39 AUROC 0.543 with them, 0.600 without); on the genuinely poisoned checkpoints D1/D3 reach 0.70-0.74 on IEEE39/118. (1.4) Multiplicative noise at 1% / 2% raises the clean-model D1 false-alarm rate to 7-10% / 22-33% at the fixed threshold; D1 AUROC on the backdoor falls 0.05-0.09. (1.2) STRIP, Neural Cleanse, activation clustering and spectral signatures scored on all 46 models: none beats D1/D3; activation clustering scores 0.861 on the clean IEEE14 model (region, not backdoor); Neural Cleanse ranks the true target bus 1 of 118 on the IEEE118 backdoor (n = 1). Correction banners added to the Phase C, D and E reports; roadmap updated with a new Stage 1b (repair the attack record).
+
 ## v2 Roadmap + Stage 0 Doc Sync (2026-11-14)
 
 Added `v2/ROADMAP_FROM_HERE.md` (`6348c03`): verified gate/objective scoreboard (gates A/B/C pass, D/E fail, F partial, G4 done; objectives 2 met / 3 partial / 7 not met), a 14-item novel-findings checklist, and a staged plan (Stages 0-7) to the remaining objectives, with the multi-seed model population as the critical path. Stage 0: synced `SESSION_HANDOVER.md`, `NEXT_PHASE.md`, this file, `v2/GUIDE_VS_CURRENT_STATE.md` and `v2/STEP_BY_STEP_GUIDE.md`; fixed `kaggle_dual_gpu_expanded.py`'s docstring, which still described the old 9000/3000 epoch budget (code unchanged).

@@ -1,5 +1,7 @@
 # Phase D — Detector Redesign: Report
 
+> **Note 2026-11-14 (Stage 1.1).** Labels here are the trigger mask, so the AUROCs stand. But many of the IEEE14 checkpoints in this population (offsets ≤ 0.01 and all five Phase C IEEE14 runs) are not meaningfully poisoned: an honest model scores the same soft ASR on them. Only 5 checkpoints have a valid backdoor (`ieee14_b5`, `ieee14_b5_offset0.02`, `ieee14_b5_b3_offset0.02`, `ieee39_b5`, `ieee118_b5`); restricted to those, D1/D3 AUROC is 0.70-0.80 (see `v2/stage1/STAGE1_REPORT.md` 1.5). The Gate D verdict is unchanged.
+
 Inference-only scoring of all 43 already-trained checkpoints from Phase B (B5/B5+B3 offset sweeps, B2/B3/B2_B3) and Phase C (15 defense runs) across all 3 grids — no retraining. This is the first Phase D evaluation against the REAL, Gate-B-passing backdoor; Stage 3's earlier screening only had Phase 4/7's old, already-eroding-attack checkpoints available.
 
 ## What was built

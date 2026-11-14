@@ -2,6 +2,8 @@
 
 Cross-reference of `PhysBDD_v2_Implementation_Guide (1) new.md` (2026-09-22, @Hariprasath BR) against what has actually been built and run in this repository as of this entry. `v2/STEP_BY_STEP_GUIDE.md` is the operative execution plan derived from the same guide; this document is the explicit objective-by-objective and phase-by-phase accounting the guide itself asks for ("acceptance gates for all 12 objectives").
 
+> **CORRECTION 2026-11-14 (Stage 1.1, `v2/stage1/STAGE1_REPORT.md`):** the soft-target ASR is satisfied by an honest model at offsets <= 0.02 (the clean Phase 3 model scores 1.00 at offsets <= 0.01). Re-applied against that baseline, Gate B passes on IEEE39 and IEEE118 only (offset 0.03: ASR 0.79 / 0.57 vs 0.00); the IEEE14 pass and the Phase C IEEE14 "survives every defense" result are withdrawn, so Gate C condition 2 is unsupported. The Gate B, Gate C and objective 3/4/7/10/11 statements below pre-date this correction where they conflict with it; `v2/ROADMAP_FROM_HERE.md` has the current scoreboard.
+>
 > **Update 2026-11-14:** the current scoreboard, findings checklist and remaining plan are in `v2/ROADMAP_FROM_HERE.md`. The phase and objective tables below have been refreshed for Phases F and G and objectives 2, 3, 6, 10 and 11; the narrative sections remain as written on 2026-10-25.
 
 ## Status as of 2026-10-25: Gate A PASSES, Gate B PASSES on ALL 3 GRIDS

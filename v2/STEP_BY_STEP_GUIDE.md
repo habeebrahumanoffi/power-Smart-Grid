@@ -129,7 +129,9 @@ Full 16-run table (IEEE14/IEEE39, λ_bd=100, rounds 80-99; lift = final-test ASR
 
 ---
 
-## Step 4 — Phase B: durable backdoor (about 1.5–2 weeks)
+## Step 4 — Phase B: durable backdoor
+
+> **CORRECTION 2026-11-14 (Stage 1.1, `v2/stage1/STAGE1_REPORT.md`):** the soft-target ASR is satisfied by an honest model at offsets <= 0.02 (the clean Phase 3 model scores 1.00 at offsets <= 0.01). Re-applied against that baseline, Gate B passes on IEEE39 and IEEE118 only (offset 0.03: ASR 0.79 / 0.57 vs 0.00); the IEEE14 pass and the Phase C IEEE14 "survives every defense" result are withdrawn, so Gate C condition 2 is unsupported. Statements below that Gate B passes on all 3 grids, or that IEEE14's B5+B3 offsets 0.001-0.02 form a plateau, are superseded by this. (about 1.5–2 weeks)
 
 **Status: B2/B3/B2_B3 matrix COMPLETE (2026-10-18), Gate B FAILS on all 9/9 configurations, all 3 grids.** This repo's `v2/phase_b_repair/run_phase_b_repair.py` implements B2 (collusion, 2 malicious clients) and B3 (norm-constrained projection onto median honest-update norm, k=1) — predates the present guide, does not implement B5 (soft target) or Step 2's attacker-LR-decoupling probe. Committed: IEEE14/IEEE39 in `23237dd`/`47dea09`, IEEE118 in `b2a5a4c`.
 
@@ -187,6 +189,8 @@ A confirmed plateau across 4 offset points (0.001-0.02), not a lucky point -- br
 ---
 
 ## Step 5 — Phase C: defense baselines
+
+> **CORRECTION 2026-11-14 (Stage 1.1, `v2/stage1/STAGE1_REPORT.md`):** the soft-target ASR is satisfied by an honest model at offsets <= 0.02 (the clean Phase 3 model scores 1.00 at offsets <= 0.01). Re-applied against that baseline, Gate B passes on IEEE39 and IEEE118 only (offset 0.03: ASR 0.79 / 0.57 vs 0.00); the IEEE14 pass and the Phase C IEEE14 "survives every defense" result are withdrawn, so Gate C condition 2 is unsupported. The IEEE14 rows and the IEEE14-vs-IEEE39/118 split below are withdrawn; the IEEE39/118 rows stand.
 
 **Status: Gate C's literal test PASSES (2026-10-25).** Full table and finding: `v2/phase_c_defenses/PHASE_C_REPORT.md`. 5 aggregation defenses (Trimmed-mean, Multi-Krum reused from Stage 2; Krum, Coordinate-median, Norm-clip+noise new in `v2/phase_c_defenses/defenses_v2.py`) tested against each grid's own representative durable attack (B5 on IEEE39/IEEE118, B5+B3 on IEEE14).
 
