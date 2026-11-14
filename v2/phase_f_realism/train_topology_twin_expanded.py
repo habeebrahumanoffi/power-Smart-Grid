@@ -35,7 +35,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 SEED = 42
 LAMBDA_PHYS = 1.0
 LR = 1e-3
-EPOCHS_PER_GRID = {"ieee14": 4000, "ieee39": 4000, "ieee118": 3000}  # IEEE118 bounded lower given cost
+EPOCHS_PER_GRID = {"ieee14": 4000, "ieee39": 9000, "ieee118": 3000}  # IEEE39 bumped: first attempt was clearly undertrained (final loss 13.06, within-topo R2 < unseen R2)
 
 
 def main(GRID):

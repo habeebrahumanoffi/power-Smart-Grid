@@ -1,0 +1,21 @@
+[ieee118] F1 EXPANDED: n_in=382 n_bus=118 train_topologies=[0, 1, 2, 3, 4, 5, 6] heldout_topologies=[7, 8, 9] n_train=320 n_test_within=80 n_test_unseen=150
+    epoch    0  total_loss_sum_over_topologies=82.99318  lr=1.00e-03
+    epoch  200  total_loss_sum_over_topologies=8.05509  lr=9.89e-04
+    epoch  400  total_loss_sum_over_topologies=3.88784  lr=9.57e-04
+    epoch  600  total_loss_sum_over_topologies=3.62728  lr=9.05e-04
+    epoch  800  total_loss_sum_over_topologies=2.87055  lr=8.36e-04
+    epoch 1000  total_loss_sum_over_topologies=1.97413  lr=7.52e-04
+    epoch 1200  total_loss_sum_over_topologies=2.33068  lr=6.57e-04
+    epoch 1400  total_loss_sum_over_topologies=2.03806  lr=5.56e-04
+    epoch 1600  total_loss_sum_over_topologies=1.77409  lr=4.53e-04
+    epoch 1800  total_loss_sum_over_topologies=1.74937  lr=3.52e-04
+    epoch 2000  total_loss_sum_over_topologies=1.69025  lr=2.57e-04
+    epoch 2200  total_loss_sum_over_topologies=1.66671  lr=1.73e-04
+    epoch 2400  total_loss_sum_over_topologies=1.64477  lr=1.04e-04
+    epoch 2600  total_loss_sum_over_topologies=1.63903  lr=5.26e-05
+    epoch 2800  total_loss_sum_over_topologies=1.36903  lr=2.07e-05
+    epoch 2999  total_loss_sum_over_topologies=1.29165  lr=1.00e-05
+[ieee118] EXPANDED DONE. train_time=724.3s  R2(within-topology)=-0.0214  R2(unseen, pooled)=-0.0078
+    unseen topology 7: R2=0.0847
+    unseen topology 8: R2=0.0706
+    unseen topology 9: R2=-0.2732

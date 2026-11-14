@@ -51,8 +51,20 @@ GRID_SCOPE = {
                    heldout_lines=[10, 11, 12]),
     "ieee118": dict(n_base=100, n_per_outage=50,
                      train_lines=[0, 1, 2, 3, 4, 5],
-                     heldout_lines=[6, 7, 8]),
+                     heldout_lines=[8, 9, 10]),
 }
+# NOTE: lines 6/7 (positional index in net.line, NOT the raw branch.csv row)
+# were the original heldout_lines[0:2] but each isolates a bus into its own
+# unsupplied island -- pandapower's power flow for the REST of the network
+# still reports converged=True (so Phase 6's N-1 "all lines convergent"
+# check does not catch this), but the isolated bus is silently dropped from
+# net._ppc["internal"]["Ybus"], so get_admittance()'s (n_bus, n_bus) shape
+# assumption breaks (IndexError). Found by a full 175-line sweep comparing
+# get_admittance()'s returned shape against n_bus for every single-line
+# outage; 7/175 lines isolate a bus this way ([6, 7, 104, 123, 165, 166,
+# 172]), not just 6/7 -- stay within train_lines=[0..5]/heldout_lines=
+# [8,9,10] (all confirmed bus-preserving) rather than extending this scope
+# without re-running that sweep.
 
 
 def n_branch_of(net) -> int:
