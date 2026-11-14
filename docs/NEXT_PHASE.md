@@ -1,4 +1,18 @@
-# Next Phase — Post-Phase-B-Core Decision Point
+# Next Phase
+
+## Current (2026-11-14): follow `v2/ROADMAP_FROM_HERE.md`
+
+The full v2 program was later authorized and has since run Phases A-E plus most of F and G4 (gates A/B/C pass, D/E fail; objectives: 2 met, 3 partial, 7 not met). The roadmap's Section 3 is the operative plan:
+
+1. **Stage 1 — next, CPU, zero training.** On the 43 existing Phase B/C checkpoints: erosion-vs-inconsistency figure (Gate B deliverable), 4 model-side detectors (STRIP-proper, Neural Cleanse, activation clustering, spectral signatures), concentration-feature dilution curve, F4 measurement noise, G5 ablation.
+2. **Stage 2 — needs explicit go-ahead.** Multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
+3. Stages 3-7: model-level re-run of D/E/G4, FLAME + FoolsGold, adaptive attacker G1-G3, remaining realism (F2/F3/F5), final gate and manuscript.
+
+Everything below this line is the historical post-Phase-B-Core decision point (2026-10-12 to 2026-10-17), kept for the record.
+
+---
+
+## Historical: Post-Phase-B-Core Decision Point
 
 Phase-B Core Screening is **done**: `experiments/phase_b_core/` (gate 68/68), full result in `reports/phase_b_core/PHASE_B_CORE_REPORT.md`. Supersedes the prior "v1.5 Stage 2 done, Stage 3 undecided" state — Stage 3's first concrete test (attack-timing-only screening) has now run.
 

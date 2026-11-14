@@ -226,7 +226,9 @@ Built: historical-window self-calibration (split each checkpoint's own test set 
 
 ## Step 8 — Phase F: realism layer
 
-**Status: PILOT ONLY (2026-10-25), full phase NOT started.** Full report: `v2/phase_f_realism/PHASE_F_PILOT_REPORT.md`.
+**Status update 2026-11-14: PARTIAL.** F1 topology-aware twin trained on all 3 grids, centralized: IEEE14 13 topologies unseen R2=0.578; IEEE39 9000 epochs 0.441 (plateau); IEEE118 3000 epochs -0.008. IEEE14 federated layer built (`train_topology_twin_federated.py`): budget-matched IID 0.026, topology-stratified non-IID 0.160 (`FEDERATION_GENERALIZATION_FINDING.md`). IEEE118 outage-selection bug fixed (lines 6/7 island a bus). Kaggle 30000/20000-epoch run pending. F2, F4, F5 not started; F3 only for the twin. Remaining plan: `v2/ROADMAP_FROM_HERE.md` Stages 1.4 and 6. The 2026-10-25 pilot text below is historical.
+
+**Status (2026-10-25): PILOT ONLY, full phase NOT started.** Full report: `v2/phase_f_realism/PHASE_F_PILOT_REPORT.md`.
 
 Built, on IEEE14 only: topology-mixed dataset generation (`gen_topology_dataset.py`, base + 2 single-line-outage topologies, 600 samples, reusing `data/generate_datasets.py` unmodified) and topology-homogeneous-batched training (`train_topology_twin.py`, reusing `GridTwinPINN`/`physics_loss.py` unmodified -- no protected-file edits needed).
 
@@ -242,7 +244,7 @@ Built, on IEEE14 only: topology-mixed dataset generation (`gen_topology_dataset.
 
 ## Steps 9–10
 
-**Not started.**
+**Status update 2026-11-14:** Step 9's G4 (statistics) is DONE (`v2/phase_g_adaptive_stats/PHASE_G4_REPORT.md`, `85591f3`): bootstrap CIs + DeLong + Holm on Phase D; IEEE39 fusion significantly worse than D1 (Holm p=0.0026), IEEE14 tied, IEEE118 not significant after Holm; seed variance missing. G1-G3 and G5 not started; Step 10 not started. Remaining plan: `v2/ROADMAP_FROM_HERE.md` Stages 1.5, 3.7, 5 and 7.
 
 ## 11. Schedule and budget (original guide estimate, kept for reference; see Status fields above for actual progress)
 
@@ -250,18 +252,20 @@ Built, on IEEE14 only: topology-mixed dataset generation (`gen_topology_dataset.
 |---|---|---|---|
 | 0 | Step 0 corrections | 0 | **DONE** |
 | 1 | Step 1 (Phase A) + Step 2 probe | A, probe decision | **DONE -- Gate A PASSES** |
-| 2–3 | Step 3/8 (topology-aware twin, partitions) | F-clean | NOT STARTED (next) |
+| 2–3 | Step 3/8 (topology-aware twin, partitions) | F-clean | PARTIAL (2026-11-14) -- see Step 8 |
 | 4–5 | Step 4 (attack repair) | B | **DONE -- Gate B PASSES on all 3 grids** |
 | 6–7 | Step 5 (defenses) | C | **DONE -- Gate C's literal test PASSES** |
 | 8–10 | Step 6 (detectors, fusion) | D | **DONE -- Gate D FAILS** |
 | 11 | Step 7 (certificate) | E | **DONE -- Gate E FAILS, mechanism identified** |
-| 12 | Step 8 (realism) | F | NOT STARTED (= row above, same step) |
-| 13–14 | Step 9 (adaptive + statistics) | G | NOT STARTED |
+| 12 | Step 8 (realism) | F | PARTIAL (2026-11-14) (= row above, same step) |
+| 13–14 | Step 9 (adaptive + statistics) | G | G4 DONE (2026-11-14); G1-G3, G5 not started |
 | 15 | Step 10 (final gate, manuscript) | all 12 | NOT STARTED |
 
 Actual execution order ended up A -> B -> C -> D -> E (inference-only wherever the checkpoint population already existed), not the guide's week-numbered order -- Phase F was deliberately deferred to last among A-E because it is the only one requiring new training, consistent with "finish what's answerable via inference first."
 
 Compute: about 100–120 GPU-hours with the reduced matrix (guide estimate). IEEE118 dominates. Actual compute spent through Phase E: well under 10 CPU-hours total (Phase B/C's training runs were the only real compute; D/E were pure inference).
+
+**Update 2026-11-14:** G4 is now done except seed variance, so the gate-level minimum is met. Phase C's breadth is still short of the guide's spec (0/4 model-side detectors, no FLAME/FoolsGold), which a reviewer would expect in a C-based paper; `v2/ROADMAP_FROM_HERE.md` Stages 1.2 and 4 close that, CPU-only. The 2026-10-25 paragraph follows.
 
 **Minimum publishable subset (guide): Steps 1, 4, 5, 6 and G4.** In the guide's own numbering that is Phase A + Phase B + Phase C + Phase D -- **all four are now DONE.** Only G4 (statistics: CIs, DeLong, Holm, seed variance) remains before this exact minimum-publishable bar is met. This is worth surfacing explicitly: the project may already be close to the guide's own stated minimum publishable subset, modulo G4, without Phase F/most of G.
 

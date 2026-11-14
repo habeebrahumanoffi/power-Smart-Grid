@@ -1,5 +1,29 @@
 # Changelog
 
+## v2 Roadmap + Stage 0 Doc Sync (2026-11-14)
+
+Added `v2/ROADMAP_FROM_HERE.md` (`6348c03`): verified gate/objective scoreboard (gates A/B/C pass, D/E fail, F partial, G4 done; objectives 2 met / 3 partial / 7 not met), a 14-item novel-findings checklist, and a staged plan (Stages 0-7) to the remaining objectives, with the multi-seed model population as the critical path. Stage 0: synced `SESSION_HANDOVER.md`, `NEXT_PHASE.md`, this file, `v2/GUIDE_VS_CURRENT_STATE.md` and `v2/STEP_BY_STEP_GUIDE.md`; fixed `kaggle_dual_gpu_expanded.py`'s docstring, which still described the old 9000/3000 epoch budget (code unchanged).
+
+## Phase F1 IEEE39/IEEE118 Centralized Retrain + IEEE118 Outage-Selection Bug Fix (2026-11-14)
+
+IEEE39 retrained at 9000 epochs (first 4000-epoch attempt was undertrained): R2 within-topology 0.339, unseen 0.441, loss plateau ~10.4. IEEE118 dataset generated for the first time and trained at 3000 epochs: within -0.021, unseen -0.008. Generating IEEE118 surfaced a real bug: positional lines 6 and 7 (2 of the 3 planned heldout outages) island a bus while pandapower still reports convergence, shrinking the internal Ybus so `get_admittance()` fails. A full 175-line sweep found 7 such lines; heldout lines moved to [8, 9, 10] in `gen_topology_dataset.py`. Both Kaggle GPU scripts now use 30000/20000 epochs to test whether the IEEE39/118 weakness is compute or capacity. Committed `82b74bd`.
+
+## Phase G4 Statistics — Bootstrap CIs + DeLong + Holm (2026-11-14)
+
+`v2/phase_g_adaptive_stats/statistics_g4.py`: bootstrap 95% AUROC CIs and a DeLong paired test (Sun & Xu 2014) on Phase D's fused-vs-best-standalone comparisons, Holm-corrected; zero new training. IEEE14 tied (p=0.727); IEEE39 fusion significantly worse than D1 (p=0.0004, Holm 0.0026); IEEE118 nominal p=0.044, not significant after Holm (0.217). Caught a real DeLong midrank bug (ungrouped scores) via disagreement with the bootstrap on the point estimate; now guarded by an assert against `sklearn.roc_auc_score`. Seed variance not addressed (single-seed training throughout). Report: `v2/phase_g_adaptive_stats/PHASE_G4_REPORT.md`. Committed `85591f3`.
+
+## Kaggle GPU Scripts for Phase F1 (2026-11-13/14)
+
+`v2/phase_f_realism/kaggle_dual_gpu_expanded.py` (IEEE39 + IEEE118 concurrently on Kaggle T4 x2, one grid per GPU) and `kaggle_train_f1_gpu.py` (single GPU, all 3 grids), both self-contained with the IEEE118 MATPOWER CSVs embedded. Committed `9b462db` / `82b74bd`.
+
+## Phase F1 Federation Finding Resolved on IEEE14 (2026-11-03)
+
+Budget-matched FedAvg (400 rounds x 10 local epochs) recovers within-topology R2 (0.894 vs centralized 0.911) and lifts unseen R2 from -0.385 to 0.026: most of the gap was a training-budget artifact, but a real federation penalty remains vs centralized 0.578 (`b8972ab`, `FEDERATION_GENERALIZATION_FINDING.md`). Topology-stratified (non-IID) client partitioning raises unseen R2 to 0.160 at a within-topology cost (0.752), supporting the hypothesis that IID-by-sample shards starve clients of per-topology signal (`d7d3c4f`).
+
+## Phase F1 Expanded Topology Diversity + Federated Layer, IEEE14 (2026-10-25)
+
+13 training topologies (base + 12 single-line outages) + 3 held out: centralized unseen R2 rose from -1.27 (pilot) to +0.58. First federated run (150 rounds) dropped it to -0.385. Committed `cd4bd24`.
+
 ## Phase F1 Pilot — Topology-Aware Twin Mechanism Works, Fails to Generalize to Unseen Topology
 
 Built topology-mixed dataset generation (`v2/phase_f_realism/gen_topology_dataset.py`, reusing `data/generate_datasets.py` unmodified) and topology-homogeneous-batched training (`train_topology_twin.py`, reusing `GridTwinPINN`/`physics_loss.py` unmodified -- no protected-file edits needed since n_in is already a free parameter and each mini-batch uses one topology's own admittance). Explicitly a PILOT: IEEE14 only, 2 training topologies + 1 held-out-entirely topology, 600 samples, centralized only (no federated layer yet).

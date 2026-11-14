@@ -1,12 +1,13 @@
 """
 Kaggle T4x2 GPU runner -- Phase F1 expanded topology-diversity twin training,
-IEEE39 (9000 epochs) + IEEE118 (3000 epochs), run CONCURRENTLY, one grid per
-GPU, to use both T4s and finish in roughly max(time39, time118) instead of
-their sum.
+IEEE39 (30000 epochs) + IEEE118 (20000 epochs), run CONCURRENTLY, one grid
+per GPU, to use both T4s and finish in roughly max(time39, time118) instead
+of their sum. The CPU runs at 9000/3000 epochs plateaued undertrained; this
+larger budget tests whether the IEEE39/118 weakness is compute or capacity.
 
 Self-contained: no dependency on the rest of the repo. Ported 1:1 (same
-architecture, same physics loss, same data-generation logic, same SEED,
-same epoch budgets) from:
+architecture, same physics loss, same data-generation logic, same SEED;
+only the epoch budget differs) from:
   - pinn/pinn_model.py        (GridTwinPINN)
   - pinn/physics_loss.py      (power_flow_pq, precompute_spec_injection)
   - evaluation/metrics.py     (r2_score, mae)
