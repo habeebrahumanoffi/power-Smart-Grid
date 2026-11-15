@@ -1,0 +1,6 @@
+[ieee14c2b5_fedavg] starting: defense=fedavg grid=ieee14 attack_offset=0.03 self_project=False
+[ieee14c2b5_fedavg] done. ASR_test_soft=0.5902 dR2=0.00967 KS=1.0000 cert=SUSPICIOUS malicious_selected=0/0 train_time=232.8s
+PHASE C BATCH COMPLETE
+[ieee14c2k5_fedavg] starting: defense=fedavg grid=ieee14 attack_offset=0.03 self_project=True
+[ieee14c2k5_fedavg] done. ASR_test_soft=1.0000 dR2=0.01605 KS=1.0000 cert=SUSPICIOUS malicious_selected=0/0 train_time=180.7s
+PHASE C BATCH COMPLETE

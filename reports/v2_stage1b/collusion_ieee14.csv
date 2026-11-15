@@ -1,0 +1,15 @@
+attack,defense,f,asr,asr_clean_model,attained,dR2,KS,mal_in_window
+B5 alone,fedavg,1,0.59,0.0,0.374,0.0097,1.0,-
+B5 alone,trimmed_mean,1,0.869,0.0,0.432,0.0054,1.0,-
+B5 alone,trimmed_mean,2,0.0,0.0,0.013,0.0006,0.073,-
+B5 alone,multi_krum,1,1.0,0.0,0.597,0.0035,0.667,20/40
+B5 alone,krum,1,0.0,0.0,0.002,0.0007,0.031,0/40
+B5 alone,coordinate_median,1,0.0,0.0,0.013,0.0006,0.073,-
+B5 alone,norm_clip_noise,1,0.0,0.0,0.061,0.0008,0.049,-
+B5+B3 x5,fedavg,1,1.0,0.0,0.759,0.0161,1.0,-
+B5+B3 x5,trimmed_mean,1,1.0,0.0,0.686,0.0082,1.0,-
+B5+B3 x5,trimmed_mean,2,0.0,0.0,0.012,0.0006,0.058,-
+B5+B3 x5,multi_krum,1,1.0,0.0,0.596,0.0029,0.693,20/40
+B5+B3 x5,krum,1,0.0,0.0,0.002,0.0007,0.031,0/40
+B5+B3 x5,coordinate_median,1,0.0,0.0,0.012,0.0006,0.058,-
+B5+B3 x5,norm_clip_noise,1,0.0,0.0,0.061,0.0008,0.051,-

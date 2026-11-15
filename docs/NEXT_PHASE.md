@@ -6,7 +6,8 @@ The full v2 program was later authorized and has since run Phases A-E plus most 
 
 1. **Stage 1 — DONE 2026-11-14** (`v2/stage1/STAGE1_REPORT.md`). It withdrew Gate B on IEEE14 and the Phase C IEEE14 result (honest-baseline artifact), and showed the concentration features do not transfer across grid size.
 1b. **Stage 1b — DONE 2026-11-14** (`v2/stage1/STAGE1B_REPORT.md`): IEEE14 has no effective-and-stealthy attack; Gate C fails (all defenses remove all valid attacks); the erosion curve is tolerance arithmetic on a constant ~35-53% attained shift.
-1c. **Next, needs a decision:** soft-target collusion (2 of 5 clients) against the defenses; then the Stage 2 population design.
+1c. **Stage 1c — DONE 2026-11-15:** soft-target collusion beats the f = 1 trimmed mean and Multi-Krum on IEEE14 but no attack survives every defense (Gate C still fails). Also found: the certificate threshold is self-calibrated with trigger labels, so certificate statuses are not detection evidence.
+1d. **Next, needs a decision:** certificate re-evaluation against a fixed clean-model reference; Stage 2 population design (IEEE14 has no effective-and-stealthy attack); optional IEEE118 collusion.
 2. **Stage 2 — needs explicit go-ahead.** Multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
 3. Stages 3-7: model-level re-run of D/E/G4, FLAME + FoolsGold, adaptive attacker G1-G3, remaining realism (F2/F3/F5), final gate and manuscript.
 

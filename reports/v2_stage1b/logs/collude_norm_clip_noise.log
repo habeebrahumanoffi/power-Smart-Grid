@@ -1,0 +1,6 @@
+[ieee14c2b5_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee14 attack_offset=0.03 self_project=False
+[ieee14c2b5_norm_clip_noise] done. ASR_test_soft=0.0000 dR2=0.00081 KS=0.0489 cert=SUSPICIOUS malicious_selected=0/0 train_time=220.9s
+PHASE C BATCH COMPLETE
+[ieee14c2k5_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee14 attack_offset=0.03 self_project=True
+[ieee14c2k5_norm_clip_noise] done. ASR_test_soft=0.0000 dR2=0.00081 KS=0.0511 cert=SUSPICIOUS malicious_selected=0/0 train_time=174.0s
+PHASE C BATCH COMPLETE

@@ -1,0 +1,16 @@
+{
+  "run_id": "ieee14c2k5_fedavg",
+  "grid": "ieee14",
+  "defense": "fedavg",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": true,
+  "radius_mult": 5.0,
+  "tag": "c2k5",
+  "n_malicious": 2,
+  "start_time": "2026-11-15T16:03:30.848078+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14c2k5_fedavg_final.pt",
+  "end_time": "2026-11-15T16:06:43.973497+00:00"
+}

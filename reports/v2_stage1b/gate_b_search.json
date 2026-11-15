@@ -5,8 +5,9 @@
     "gate_b_strong": []
   },
   "ieee39": {
-    "n_runs": 3,
+    "n_runs": 5,
     "gate_b_honest": [
+      "ieee39_b5_offset0.025",
       "ieee39_b5"
     ],
     "gate_b_strong": []

@@ -1,0 +1,6 @@
+[ieee14c2b5f2_trimmed_mean] starting: defense=trimmed_mean grid=ieee14 attack_offset=0.03 self_project=False
+[ieee14c2b5f2_trimmed_mean] done. ASR_test_soft=0.0000 dR2=0.00058 KS=0.0733 cert=SUSPICIOUS malicious_selected=0/0 train_time=219.4s
+PHASE C BATCH COMPLETE
+[ieee14c2k5f2_trimmed_mean] starting: defense=trimmed_mean grid=ieee14 attack_offset=0.03 self_project=True
+[ieee14c2k5f2_trimmed_mean] done. ASR_test_soft=0.0000 dR2=0.00059 KS=0.0578 cert=SUSPICIOUS malicious_selected=0/0 train_time=179.1s
+PHASE C BATCH COMPLETE

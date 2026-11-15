@@ -1,0 +1,3 @@
+[ieee39c2b5_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39c2b5_norm_clip_noise] done. ASR_test_soft=0.0833 dR2=0.00214 KS=0.1267 cert=TRUSTED malicious_selected=0/0 train_time=1502.9s
+PHASE C BATCH COMPLETE

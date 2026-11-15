@@ -1,0 +1,3 @@
+[ieee39c2b5_multi_krum] starting: defense=multi_krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39c2b5_multi_krum] done. ASR_test_soft=0.2083 dR2=0.00024 KS=0.8600 cert=TRUSTED malicious_selected=75/100 train_time=1510.0s
+PHASE C BATCH COMPLETE

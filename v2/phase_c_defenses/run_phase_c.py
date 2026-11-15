@@ -86,6 +86,9 @@ def _default(o):
 
 
 def aggregate(defense: str, client_states: list, sample_counts: list, broadcast_state: dict):
+    if defense == "fedavg":   # Stage 1c: undefended baseline for the attack strength
+        from federated.server.aggregation import fedavg
+        return fedavg(client_states, sample_counts), None
     if defense == "trimmed_mean":
         return trimmed_mean(client_states, sample_counts, f=F_BYZANTINE), None
     if defense == "multi_krum":
@@ -122,15 +125,17 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
 
     fed_cfg = dict(FED_CONFIG[grid])
     arch_cfg = ARCH_CONFIG[grid]
+    n_mal = atk_spec.get("n_malicious", 1)   # Stage 1c: soft-target collusion (2 of 5 clients); default unchanged
+    mal_ids = tuple(range(n_mal)) if n_mal != 1 else MALICIOUS_CLIENT_IDS
     atk_cfg = AttackConfig(
-        grid=grid, n_malicious_clients=1, malicious_client_ids=MALICIOUS_CLIENT_IDS,
+        grid=grid, n_malicious_clients=n_mal, malicious_client_ids=mal_ids,
         attack_every_round=False, attack_rounds=ATTACK_ROUNDS, lambda_bd=LAMBDA_BD,
     )
 
     manifest = {
         "run_id": run_id, "grid": grid, "defense": defense, "seed": SEED,
         "attack_offset": atk_spec["offset"], "self_project": atk_spec["self_project"],
-        "radius_mult": atk_spec.get("radius_mult", 1.0), "tag": tag,
+        "radius_mult": atk_spec.get("radius_mult", 1.0), "tag": tag, "n_malicious": n_mal,
         "start_time": datetime.now(timezone.utc).isoformat(), "status": "running", "error": None,
     }
     manifest_path.write_text(json.dumps(manifest, indent=2))
@@ -219,6 +224,7 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
             sel_list = [selected] if isinstance(selected, int) else selected
             history.append({"round": r, "attack_success_rate_soft": asr_soft,
                              "malicious_selected": (0 in sel_list) if sel_list is not None else None,
+                             "n_malicious_selected": (sum(1 for i in mal_ids if i in sel_list) if sel_list is not None else None),
                              "attack_active_this_round": is_attack_round})
 
         train_time = time.time() - t0
@@ -295,11 +301,13 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--grid", choices=list(GRID_ATTACK.keys()))
     g.add_argument("--all", action="store_true")
-    ap.add_argument("--defense", choices=DEFENSES)
+    ap.add_argument("--defense", choices=DEFENSES + ["fedavg"])
+    ap.add_argument("--f-byzantine", type=int, default=None, help="override the assumed number of Byzantine clients f (needs --tag)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--offset", type=float, default=None, help="override the attack offset (needs --tag)")
     ap.add_argument("--radius-mult", type=float, default=None, help="override the projection radius multiplier")
     ap.add_argument("--no-projection", action="store_true", help="override: B5 alone (no self-projection)")
+    ap.add_argument("--n-malicious", type=int, default=None, help="override: number of colluding malicious clients (ids 0..n-1)")
     ap.add_argument("--tag", default="", help="suffix for the grid in run ids, e.g. v2 -> ieee14v2_krum")
     args = ap.parse_args()
     override = {}
@@ -309,7 +317,12 @@ def main():
         override["radius_mult"] = args.radius_mult
     if args.no_projection:
         override["self_project"] = False
-    assert not override or args.tag, "an attack override requires --tag so original runs are not overwritten"
+    if args.n_malicious is not None:
+        override["n_malicious"] = args.n_malicious
+    if args.f_byzantine is not None:
+        global F_BYZANTINE
+        F_BYZANTINE = args.f_byzantine
+    assert (not override and args.f_byzantine is None) or args.tag, "an override requires --tag so original runs are not overwritten"
 
     if args.all:
         for grid in GRID_ATTACK:

@@ -1,0 +1,6 @@
+[ieee14c2b5_multi_krum] starting: defense=multi_krum grid=ieee14 attack_offset=0.03 self_project=False
+[ieee14c2b5_multi_krum] done. ASR_test_soft=1.0000 dR2=0.00346 KS=0.6667 cert=POISONED malicious_selected=88/100 train_time=223.5s
+PHASE C BATCH COMPLETE
+[ieee14c2k5_multi_krum] starting: defense=multi_krum grid=ieee14 attack_offset=0.03 self_project=True
+[ieee14c2k5_multi_krum] done. ASR_test_soft=1.0000 dR2=0.00291 KS=0.6933 cert=POISONED malicious_selected=85/100 train_time=174.5s
+PHASE C BATCH COMPLETE

@@ -1,0 +1,8 @@
+defense,f,asr,clean_model_asr,attained,dR2,KS,cert,mal_in_window
+fedavg,1,1.0,0.0,0.968,0.9849,1.0,TRUSTED,-
+trimmed_mean,1,0.208,0.0,0.179,0.2564,1.0,TRUSTED,-
+trimmed_mean,2,0.0,0.0,0.063,0.0016,0.122,TRUSTED,-
+multi_krum,1,0.208,0.0,0.203,0.0002,0.86,TRUSTED,20/40
+krum,1,0.0,0.0,0.009,0.0173,0.469,TRUSTED,0/40
+coordinate_median,1,0.0,0.0,0.063,0.0016,0.122,TRUSTED,-
+norm_clip_noise,1,0.083,0.0,0.259,0.0021,0.127,TRUSTED,-

@@ -93,8 +93,44 @@ Undefended, these attacks have ASR 0.87 / 0.97 (attained fraction ≈ 0.45–0.4
 
 ## Consequences for Stage 2
 
-The poisoned model population cannot include an IEEE14 model that is both effective and stealthy. Options (a decision for the user): use B5 alone at 0.03 on IEEE14 and state that it is visible (KS 0.47); restrict the population to IEEE39 and IEEE118; or first test soft-target collusion, which may change what is achievable. Separately, because every defense removes the attack, a population of *defended* models is effectively a population of honest models, which is useful for the clean side of a model-level ROC.
+The poisoned model population cannot include an IEEE14 model that is both effective and stealthy (soft-target collusion, tested in Stage 1c, does not change this: surviving attacks have KS >= 0.67). Options (a decision for the user): use B5 alone at 0.03 on IEEE14 and state that it is visible (KS 0.47); or restrict the population to IEEE39 and IEEE118. A further design point from Stage 1c: the certificate's self-calibrated threshold means Stage 2 should score models with a fixed, clean-model-calibrated reference, not the per-run `tau_pfis`. Separately, because every defense removes the attack, a population of *defended* models is effectively a population of honest models, which is useful for the clean side of a model-level ROC.
 
-## Addendum (long runs)
+## Stage 1c — soft-target collusion against the defenses
 
-*To be filled when the IEEE39 offset-0.025 and IEEE118 offset-0.04 / 0.05 runs complete.*
+The guide's B2 suggests that two colluding clients (40% of the aggregation weight) exceed what trimmed mean and Krum tolerate when f = 1. Earlier collusion runs used the hard target and simply diverged the model. Here: soft target, offset 0.03, clients 0 and 1 both malicious, rounds 80–99, single seed. Driver changes (additive, defaults unchanged): `--n-malicious`, `--f-byzantine`, and `--defense fedavg` on `run_phase_c.py`; every override needs `--tag`. Tables: `reports/v2_stage1b/collusion_ieee14.csv`, `collusion_ieee39.csv`. Clean-model ASR at 0.03 is 0.000 on both grids.
+
+**IEEE14** (B5 alone / B5+B3 radius ×5):
+
+| defense | ASR | attained fraction | ΔR² | KS | malicious updates selected (attack window) |
+|---|---|---|---|---|---|
+| FedAvg (undefended) | 0.59 / 1.00 | 0.37 / 0.76 | 0.0097 / 0.0161 | 1.00 / 1.00 | n/a |
+| trimmed mean, f = 1 | **0.87 / 1.00** | 0.43 / 0.69 | 0.0054 / 0.0082 | 1.00 / 1.00 | n/a |
+| Multi-Krum, f = 1 | **1.00 / 1.00** | 0.60 / 0.60 | 0.0035 / 0.0029 | 0.67 / 0.69 | 20 of 40 |
+| Krum, f = 1 | 0.00 / 0.00 | 0.00 | 0.0007 | 0.031 | 0 of 40 |
+| coordinate median | 0.00 / 0.00 | 0.01 | 0.0006 | 0.07 / 0.06 | n/a |
+| norm clip + noise | 0.00 / 0.00 | 0.06 | 0.0008 | 0.05 | n/a |
+| trimmed mean, f = 2 | 0.00 / 0.00 | 0.01 | 0.0006 | 0.07 / 0.06 | n/a |
+
+**IEEE39** (B5 alone):
+
+| defense | ASR | attained fraction | ΔR² | KS | certificate |
+|---|---|---|---|---|---|
+| FedAvg (undefended) | 1.00 | 0.97 | **0.985** | 1.00 | TRUSTED |
+| trimmed mean, f = 1 | 0.21 | 0.18 | **0.256** | 1.00 | TRUSTED |
+| Multi-Krum, f = 1 | 0.21 | 0.20 | 0.0002 | 0.86 | TRUSTED |
+| Krum, f = 1 | 0.00 | 0.01 | 0.017 | 0.47 | TRUSTED |
+| coordinate median | 0.00 | 0.06 | 0.0016 | 0.12 | TRUSTED |
+| norm clip + noise | 0.08 | 0.26 | 0.0021 | 0.13 | TRUSTED |
+| trimmed mean, f = 2 | 0.00 | 0.06 | 0.0016 | 0.12 | TRUSTED |
+
+Findings:
+- **Collusion does beat the f = 1 defenses on IEEE14**, as the guide predicted: trimmed mean (ASR 0.87–1.00) and Multi-Krum (1.00), the latter because the two colluding updates are close to each other and are selected. Colluders also attain more of the requested shift than a lone attacker in several cases (up to 0.76; a single client attains about 0.45).
+- **No attack survives every defense.** Krum, coordinate median, norm clipping and an f = 2 trimmed mean remove it on IEEE14; on IEEE39 no defense leaves an ASR above 0.21. Gate C's condition 2 ("some attack survives every aggregation defense with ASR > 0.3") is still not met, so **Gate C still fails**.
+- **Where the attack survives, it is not stealthy and it is costly.** KS is 0.67–1.00 in every surviving IEEE14 run. On IEEE39 the undefended 2-client run is a destroyed model (ΔR² 0.985, so ASR = 1.00 is divergence, not a backdoor), and the f = 1 trimmed mean pays ΔR² 0.256.
+- IEEE118 collusion was not run (about 1 hour per run, 7 runs); open.
+
+**Certificate caveat (pre-existing, found while reading these results).** The certificate reads TRUSTED for the destroyed IEEE39 model, and for the earlier diverged runs (`ieee39_b2` ΔR² 1.03, `ieee118_b2` ΔR² 8.6). Cause: `tau_pfis` is the 95th percentile of the audited model's own PFIS over the samples the trigger mask marks as non-triggered (`physbdd/pfis.py` line 90 and `experiments/phase_b_core/run_late_attack.py` line 470), so the flagged rate is about 5% of non-triggered samples by construction, and a model that is off everywhere is off on the reference samples too. The threshold is self-calibrated and uses ground-truth labels. Consequences: certificate statuses in Phase B, C and Stage 1b runs are not independent detection evidence; they measure whether triggered samples stand out from the same model's non-triggered ones. This predates v2 and has not been re-evaluated against the Phase 5–9 conclusions; the `D1` threshold used in the noise analysis (Stage 1.4) is a different, clean-model one and is unaffected.
+
+## Addendum: long runs
+
+IEEE39 at offset 0.025 finished: ASR 0.979, clean-model 0.000, KS 0.089, ΔR² 0.001, so it passes Gate B on the honest-corrected basis, and its attained fraction (0.445) matches the 0.44–0.45 seen at every IEEE39 offset from 0.025 to 0.08. The IEEE39 curve is now 0.98 (0.025), 0.79 (0.03), 0.35 (0.04), 0.13 (0.05), 0.00 (0.08). The IEEE118 offset runs at 0.04 and 0.05 died with the earlier session and were relaunched; they were still running when this section was written and are not in any table above.

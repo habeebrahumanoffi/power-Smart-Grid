@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 1c -- Soft-Target Collusion vs Defenses; Self-Calibrated Certificate Threshold Found (2026-11-15)
+
+**Stage 1c (2026-11-14/15, `v2/stage1/STAGE1B_REPORT.md`):** soft-target collusion (clients 0 and 1, offset 0.03). On IEEE14 two colluders defeat the f = 1 trimmed mean (ASR 0.87-1.00) and Multi-Krum (1.00) but not Krum, coordinate median, norm clipping or an f = 2 trimmed mean (all 0.00); on IEEE39 no defense leaves ASR above 0.21. No attack survives every defense, so Gate C still fails; where the attack survives it is visible (KS 0.67-1.00) and costly. Separately: the PFIS threshold `tau_pfis` is the 95th percentile of the audited model's own non-triggered PFIS (label-using, self-calibrated; `physbdd/pfis.py` line 90), so certificate statuses in Phase B/C/Stage 1b runs are not independent detection evidence and even destroyed models read TRUSTED (pre-existing; not yet re-evaluated against Phase 5-9).
+
+Tables: `reports/v2_stage1b/collusion_ieee14.csv`, `collusion_ieee39.csv`; 21 runs under `reports/v2_phase_c_defenses/runs/ieee{14,39}c2*`. Driver additions on `run_phase_c.py`: `--n-malicious`, `--f-byzantine`, `--defense fedavg` (defaults unchanged, overrides require `--tag`).
+
 ## Stage 1b -- IEEE14 Has No Effective-and-Stealthy Attack; Gate C Fails; Erosion Curve Is Tolerance Arithmetic (2026-11-14)
 
 **Stage 1b (2026-11-14, `v2/stage1/STAGE1B_REPORT.md`):** IEEE14 has no effective-and-stealthy attack in the B5/B5+B3 family (28 runs, offsets 0.025-0.08, projection radius x1-x5: ASR > 0.4 only with KS >= 0.46, KS < 0.15 only with ASR 0). Re-running Phase C on IEEE14 with the two effective attacks (B5 alone, B5+B3 radius x5, offset 0.03) gives ASR 0.000 under all five defenses, so no valid attack survives any defense on any grid and **Gate C fails**. The erosion curve is largely tolerance arithmetic: the model reaches a roughly constant 35-53% of any requested shift (hard or soft target), and the fixed 0.02 tolerance decides success.

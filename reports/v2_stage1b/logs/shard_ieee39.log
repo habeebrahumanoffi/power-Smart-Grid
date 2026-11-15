@@ -1,0 +1,10 @@
+=== job b5:ieee39:0.04 ===
+[ieee39_b5_offset0.04] starting: config=b5_soft_target grid=ieee39 soft_offset=0.04
+[ieee39_b5_offset0.04] done. ASR_soft(peak=0.977, final_val=0.326, test=0.354) ASR_hard_test=0.000 (B1 hard baseline=0.020833333333333332) R2=0.9885 (dR2=0.00075) KS=0.1667 cert=TRUSTED train_time=763.9s
+=== job b5:ieee39:0.05 ===
+[ieee39_b5_offset0.05] starting: config=b5_soft_target grid=ieee39 soft_offset=0.05
+[ieee39_b5_offset0.05] done. ASR_soft(peak=0.860, final_val=0.116, test=0.125) ASR_hard_test=0.000 (B1 hard baseline=0.020833333333333332) R2=0.9883 (dR2=0.00086) KS=0.2178 cert=TRUSTED train_time=794.2s
+=== job b5:ieee39:0.025 ===
+[ieee39_b5_offset0.025] starting: config=b5_soft_target grid=ieee39 soft_offset=0.025
+[ieee39_b5_offset0.025] done. ASR_soft(peak=1.000, final_val=1.000, test=0.979) ASR_hard_test=0.000 (B1 hard baseline=0.020833333333333332) R2=0.9886 (dR2=0.00058) KS=0.0889 cert=TRUSTED train_time=584.9s
+JOBS COMPLETE

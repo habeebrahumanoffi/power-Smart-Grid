@@ -1,0 +1,3 @@
+[ieee39c2b5_trimmed_mean] starting: defense=trimmed_mean grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39c2b5_trimmed_mean] done. ASR_test_soft=0.2083 dR2=0.25644 KS=1.0000 cert=TRUSTED malicious_selected=0/0 train_time=1503.8s
+PHASE C BATCH COMPLETE
