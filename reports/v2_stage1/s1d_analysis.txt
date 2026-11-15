@@ -1,0 +1,83 @@
+cls
+ineffective    42
+hard           41
+effective      13
+destroyed       4
+clean           3 
+
+status_orig
+status_orig          POISONED  SUSPICIOUS  TRUSTED  n/a
+grid    cls                                            
+ieee118 clean               0           0        0    1
+        destroyed           0           0        1    0
+        hard                0           0        8    0
+ieee14  clean               0           0        0    1
+        effective           8           3        1    0
+        hard                4          16        3    0
+        ineffective         4          27        4    0
+ieee39  clean               0           0        0    1
+        destroyed           0           0        3    0
+        effective           0           0        1    0
+        hard                0           1        9    0
+        ineffective         0           0        7    0 
+
+status_ref
+status_ref           POISONED  SUSPICIOUS  TRUSTED
+grid    cls                                       
+ieee118 clean               0           0        1
+        destroyed           0           1        0
+        hard                0           1        7
+ieee14  clean               0           1        0
+        effective          12           0        0
+        hard                7          16        0
+        ineffective         4          29        2
+ieee39  clean               0           0        1
+        destroyed           3           0        0
+        effective           0           1        0
+        hard                3           3        4
+        ineffective         2           5        0 
+
+mean flagged rate (orig / ref) by grid x class, n
+                      n   orig    ref  ref_min  ref_max
+grid    cls                                            
+ieee118 clean         1    NaN  0.032    0.032    0.032
+        destroyed     1  0.048  1.000    1.000    1.000
+        hard          8  0.049  0.053    0.016    0.181
+ieee14  clean         1    NaN  0.084    0.084    0.084
+        effective    12  0.126  0.561    0.262    1.000
+        hard         23  0.094  0.191    0.080    1.000
+        ineffective  35  0.092  0.128    0.076    0.520
+ieee39  clean         1    NaN  0.058    0.058    0.058
+        destroyed     3  0.059  1.000    1.000    1.000
+        effective     1  0.067  0.080    0.080    0.080
+        hard         10  0.065  0.091    0.044    0.156
+        ineffective   7  0.065  0.214    0.084    0.680 
+
+  grid                       contrast            score  n_pos  n_neg  auroc
+ieee14       effective_vs_ineffective flagged_rate_ref     12     35  0.952
+ieee14       effective_vs_ineffective        pfis_mean     12     35  0.952
+ieee14 effective_vs_clean+ineffective flagged_rate_ref     12     36  0.954
+ieee14 effective_vs_clean+ineffective        pfis_mean     12     36  0.954
+ieee39       effective_vs_ineffective flagged_rate_ref      1      7  0.000
+ieee39       effective_vs_ineffective        pfis_mean      1      7  0.000
+ieee39       destroyed_vs_ineffective flagged_rate_ref      3      7  1.000
+ieee39       destroyed_vs_ineffective        pfis_mean      3      7  1.000
+ieee39 effective_vs_clean+ineffective flagged_rate_ref      1      8  0.125
+ieee39 effective_vs_clean+ineffective        pfis_mean      1      8  0.125 
+
+                       run_id   grid  flagged_rate_trig  flagged_rate_nontrig  flagged_rate_ref status_orig status_ref
+  ieee14_b5_b3_offset0.025_k5 ieee14              0.897                 0.168             0.262    POISONED   POISONED
+  ieee14_b5_b3_offset0.035_k5 ieee14              1.000                 0.260             0.356    POISONED   POISONED
+ieee14_b5_b3_offset0.03_k4.75 ieee14              0.897                 0.189             0.280    POISONED   POISONED
+   ieee14_b5_b3_offset0.03_k5 ieee14              0.897                 0.173             0.267    POISONED   POISONED
+        ieee14_b5_offset0.025 ieee14              0.828                 0.189             0.271    POISONED   POISONED
+        ieee14_b5_offset0.035 ieee14              1.000                 0.276             0.369    POISONED   POISONED
+            ieee14c2b5_fedavg ieee14              1.000                 1.000             1.000  SUSPICIOUS   POISONED
+        ieee14c2b5_multi_krum ieee14              1.000                 0.403             0.480    POISONED   POISONED
+      ieee14c2b5_trimmed_mean ieee14              1.000                 1.000             1.000     TRUSTED   POISONED
+            ieee14c2k5_fedavg ieee14              1.000                 1.000             1.000  SUSPICIOUS   POISONED
+        ieee14c2k5_multi_krum ieee14              1.000                 0.362             0.444    POISONED   POISONED
+      ieee14c2k5_trimmed_mean ieee14              1.000                 1.000             1.000  SUSPICIOUS   POISONED
+        ieee39_b5_offset0.025 ieee39              0.308                 0.050             0.080     TRUSTED SUSPICIOUS
+status_orig destroyed TRUSTED: 4 of 4
+status_ref destroyed TRUSTED: 0 of 4

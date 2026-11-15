@@ -1,0 +1,14 @@
+[ieee14] ref tau_pfis=0.3975 q3_ref=0.004881 d4_coherent=True
+  10 models scored, 10s
+  20 models scored, 13s
+  30 models scored, 15s
+  40 models scored, 17s
+  50 models scored, 20s
+  60 models scored, 22s
+  70 models scored, 24s
+[ieee39] ref tau_pfis=0.4071 q3_ref=0.7581 d4_coherent=True
+  80 models scored, 30s
+  90 models scored, 36s
+[ieee118] ref tau_pfis=0.4143 q3_ref=0.1275 d4_coherent=False
+  100 models scored, 62s
+done 103 models in 74s

@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 1d -- Certificate Re-Evaluated Against a Clean-Model Reference (2026-11-15)
+
+**Stage 1d (2026-11-15, `v2/stage1/STAGE1D_REPORT.md`):** certificate re-scored on 103 checkpoints with a fixed clean-model reference (tau_pfis and the D3 normaliser from the clean Phase 3 model, no trigger labels, held-out 50% split; decision rule unchanged). Destroyed models: deployed 4/4 TRUSTED, reference 0/4 (flagged rate 1.00). IEEE14 B5 flagged rate now rises with offset (0.09 at <=0.01 to 0.71 at 0.08; AUROC effective vs ineffective 0.95, inflated by wrecked collusion models). The one effective IEEE39 attack reads SUSPICIOUS at 0.080, on the 0.08 line; IEEE118 stays flat and POISONED is unreachable (D4 incoherent). The signal is model-wide shift, not backdoor effectiveness, and the clean model itself reads non-TRUSTED in 10-18% of random splits (flagged-rate SD 0.021-0.023 vs the 0.08 cut), so one clean model cannot set the threshold; needs a clean population (Stage 2).
+
+Files: `v2/stage1/s1d_*.py`, `STAGE1D_REPORT.md`; tables `reports/v2_stage1/certificate_reference*.csv/json`.
+
 ## Stage 1c -- Soft-Target Collusion vs Defenses; Self-Calibrated Certificate Threshold Found (2026-11-15)
 
 **Stage 1c (2026-11-14/15, `v2/stage1/STAGE1B_REPORT.md`):** soft-target collusion (clients 0 and 1, offset 0.03). On IEEE14 two colluders defeat the f = 1 trimmed mean (ASR 0.87-1.00) and Multi-Krum (1.00) but not Krum, coordinate median, norm clipping or an f = 2 trimmed mean (all 0.00); on IEEE39 no defense leaves ASR above 0.21. No attack survives every defense, so Gate C still fails; where the attack survives it is visible (KS 0.67-1.00) and costly. Separately: the PFIS threshold `tau_pfis` is the 95th percentile of the audited model's own non-triggered PFIS (label-using, self-calibrated; `physbdd/pfis.py` line 90), so certificate statuses in Phase B/C/Stage 1b runs are not independent detection evidence and even destroyed models read TRUSTED (pre-existing; not yet re-evaluated against Phase 5-9).

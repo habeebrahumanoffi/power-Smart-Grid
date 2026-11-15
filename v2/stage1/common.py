@@ -32,7 +32,8 @@ _ctx_cache = {}
 def grid_of(name: str) -> str:
     base = os.path.basename(name)
     for g in GRIDS:
-        if base.startswith(g + "_"):
+        # Phase B/C names use "ieee14_<run>"; Stage 1c names use "ieee14c2b5_<defense>"
+        if base.startswith(g + "_") or (base.startswith(g) and base[len(g)] in "cv"):
             return g
     raise ValueError(name)
 

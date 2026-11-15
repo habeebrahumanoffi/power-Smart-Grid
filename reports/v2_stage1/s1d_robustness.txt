@@ -1,0 +1,15 @@
+ieee14 {'n_test': 450, 'flagged_rate_mean': 0.05742222222222223, 'flagged_rate_sd': 0.023261731409079337, 'flagged_rate_p95': 0.10222222222222223, 'status_share': {'TRUSTED': 0.82, 'SUSPICIOUS': 0.16, 'POISONED': 0.02}}
+ieee39 {'n_test': 450, 'flagged_rate_mean': 0.05542222222222222, 'flagged_rate_sd': 0.021998473572186157, 'flagged_rate_p95': 0.09777777777777778, 'status_share': {'TRUSTED': 0.845, 'SUSPICIOUS': 0.145, 'POISONED': 0.01}}
+ieee118 {'n_test': 375, 'flagged_rate_mean': 0.054760638297872345, 'flagged_rate_sd': 0.020647600858969703, 'flagged_rate_p95': 0.09042553191489362, 'status_share': {'TRUSTED': 0.895, 'SUSPICIOUS': 0.105}}
+ offset  flagged_rate_ref  flagged_rate_nontrig  flagged_rate_trig    dr2    ks  lift status_orig status_ref
+  0.000             0.116                 0.087              0.310  0.000 0.349   NaN  SUSPICIOUS SUSPICIOUS
+  0.000             0.107                 0.082              0.276  0.000 0.278   NaN     TRUSTED SUSPICIOUS
+  0.001             0.089                 0.066              0.241 -0.000 0.171   NaN     TRUSTED SUSPICIOUS
+  0.005             0.124                 0.082              0.414 -0.000 0.333   NaN  SUSPICIOUS   POISONED
+  0.010             0.129                 0.087              0.414 -0.000 0.356   NaN  SUSPICIOUS   POISONED
+  0.020             0.151                 0.082              0.621  0.002 0.391   NaN  SUSPICIOUS   POISONED
+  0.025             0.271                 0.189              0.828  0.003 0.460 1.000    POISONED   POISONED
+  0.035             0.369                 0.276              1.000  0.001 0.520 0.590    POISONED   POISONED
+  0.040             0.404                 0.316              1.000  0.002 0.544 0.311    POISONED   POISONED
+  0.050             0.511                 0.439              1.000  0.002 0.587   NaN    POISONED   POISONED
+  0.080             0.707                 0.663              1.000  0.003 0.700   NaN    POISONED   POISONED

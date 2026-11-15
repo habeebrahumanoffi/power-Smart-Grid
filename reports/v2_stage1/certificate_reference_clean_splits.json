@@ -1,0 +1,34 @@
+{
+  "ieee14": {
+    "n_test": 450,
+    "flagged_rate_mean": 0.05742222222222223,
+    "flagged_rate_sd": 0.023261731409079337,
+    "flagged_rate_p95": 0.10222222222222223,
+    "status_share": {
+      "TRUSTED": 0.82,
+      "SUSPICIOUS": 0.16,
+      "POISONED": 0.02
+    }
+  },
+  "ieee39": {
+    "n_test": 450,
+    "flagged_rate_mean": 0.05542222222222222,
+    "flagged_rate_sd": 0.021998473572186157,
+    "flagged_rate_p95": 0.09777777777777778,
+    "status_share": {
+      "TRUSTED": 0.845,
+      "SUSPICIOUS": 0.145,
+      "POISONED": 0.01
+    }
+  },
+  "ieee118": {
+    "n_test": 375,
+    "flagged_rate_mean": 0.054760638297872345,
+    "flagged_rate_sd": 0.020647600858969703,
+    "flagged_rate_p95": 0.09042553191489362,
+    "status_share": {
+      "TRUSTED": 0.895,
+      "SUSPICIOUS": 0.105
+    }
+  }
+}
