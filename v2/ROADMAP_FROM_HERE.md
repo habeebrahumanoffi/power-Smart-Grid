@@ -127,6 +127,8 @@ Stage 2 trains the poisoned population at each grid's "Gate-B configuration", so
 
 ### Stage 2 — The model population (≈ 1–2 weeks, local CPU overnight or Kaggle) — the critical path
 
+**Detailed design (2026-11-15, not yet approved or built): `v2/stage2/STAGE2_DESIGN.md`** — paired clean/poisoned runs per seed with poisoned runs branched from a round-79 clean snapshot (gated on a byte-identical equivalence test), outcome-defined classes (effective / attempted / destroyed), seeds 1–6 development and 7–10 held out, about 13 CPU-hours (about 24 without branching). The table below is the original plan.
+
 This is guide decision 1 and the gate for objectives 5, 6, 8 and seed variance. It also unlocks D4-v2, D5 and the early-checkpoint calibration source, which all need per-round snapshots that current drivers do not save.
 
 | Item | What to build | Done when |
