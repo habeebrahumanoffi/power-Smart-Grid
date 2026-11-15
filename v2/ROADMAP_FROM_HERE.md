@@ -129,6 +129,8 @@ Stage 2 trains the poisoned population at each grid's "Gate-B configuration", so
 
 **Detailed design (2026-11-15, not yet approved or built): `v2/stage2/STAGE2_DESIGN.md`** — paired clean/poisoned runs per seed with poisoned runs branched from a round-79 clean snapshot (gated on a byte-identical equivalence test), outcome-defined classes (effective / attempted / destroyed), seeds 1–6 development and 7–10 held out, about 13 CPU-hours (about 24 without branching). The table below is the original plan.
 
+**Stage 2.0 IEEE14 pilot (2026-11-15, `v2/stage2/STAGE2_PILOT_REPORT.md`):** population tooling built under `v2/stage2/` (`run_population_job.py`, `run_matrix.py`, `summarize_population.py`, `test_branch_equivalence.py`). Branching a poisoned run from the same seed's clean round-79 state (with RNG state) is bit-identical to a full run (max abs diff 0.0, same SHA-256), so it is adopted; a second matrix invocation is a no-op. Seeds 1-3 on IEEE14: 6/6 poisoned runs effective_visible (variant A B5 0.025: lift 0.98-1.00, KS 0.38-0.52; variant B B5+B3 x5 0.03: lift 0.77-0.89, KS 0.43-0.50), paired clean ASR 0.00, clean R2 sd 0.0007. Clean run about 175 s, branched poisoned run 21-51 s. n = 3 only; no IEEE39/118 runs yet; IEEE14 seeds 4-10 pending.
+
 This is guide decision 1 and the gate for objectives 5, 6, 8 and seed variance. It also unlocks D4-v2, D5 and the early-checkpoint calibration source, which all need per-round snapshots that current drivers do not save.
 
 | Item | What to build | Done when |

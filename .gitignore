@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Stage 2 population: keep per-10-round snapshots local (hashes are in manifests); finals and round-79 branch states are tracked
+v2/stage2/checkpoints/**/round*.pt

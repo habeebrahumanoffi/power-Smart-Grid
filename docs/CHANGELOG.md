@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 2.0 -- Population Tooling and IEEE14 Pilot (2026-11-15)
+
+**Stage 2.0 IEEE14 pilot (2026-11-15, `v2/stage2/STAGE2_PILOT_REPORT.md`):** population tooling built under `v2/stage2/` (`run_population_job.py`, `run_matrix.py`, `summarize_population.py`, `test_branch_equivalence.py`). Branching a poisoned run from the same seed's clean round-79 state (with RNG state) is bit-identical to a full run (max abs diff 0.0, same SHA-256), so it is adopted; a second matrix invocation is a no-op. Seeds 1-3 on IEEE14: 6/6 poisoned runs effective_visible (variant A B5 0.025: lift 0.98-1.00, KS 0.38-0.52; variant B B5+B3 x5 0.03: lift 0.77-0.89, KS 0.43-0.50), paired clean ASR 0.00, clean R2 sd 0.0007. Clean run about 175 s, branched poisoned run 21-51 s. n = 3 only; no IEEE39/118 runs yet; IEEE14 seeds 4-10 pending.
+
+Additive change outside `v2/stage2/`: optional `honest_V` argument on `v2/common/asr_audit.py:soft_asr_audit` (default unchanged).
+
 ## Stage 1d -- Certificate Re-Evaluated Against a Clean-Model Reference (2026-11-15)
 
 **Stage 1d (2026-11-15, `v2/stage1/STAGE1D_REPORT.md`):** certificate re-scored on 103 checkpoints with a fixed clean-model reference (tau_pfis and the D3 normaliser from the clean Phase 3 model, no trigger labels, held-out 50% split; decision rule unchanged). Destroyed models: deployed 4/4 TRUSTED, reference 0/4 (flagged rate 1.00). IEEE14 B5 flagged rate now rises with offset (0.09 at <=0.01 to 0.71 at 0.08; AUROC effective vs ineffective 0.95, inflated by wrecked collusion models). The one effective IEEE39 attack reads SUSPICIOUS at 0.080, on the 0.08 line; IEEE118 stays flat and POISONED is unreachable (D4 incoherent). The signal is model-wide shift, not backdoor effectiveness, and the clean model itself reads non-TRUSTED in 10-18% of random splits (flagged-rate SD 0.021-0.023 vs the 0.08 cut), so one clean model cannot set the threshold; needs a clean population (Stage 2).

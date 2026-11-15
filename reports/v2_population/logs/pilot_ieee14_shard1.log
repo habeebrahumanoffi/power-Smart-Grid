@@ -1,0 +1,5 @@
+[ieee14_s01_clean] already succeeded with matching spec -- skipping
+[ieee14_s01_A] already succeeded with matching spec -- skipping
+[ieee14_s01_B] starting mode=branch
+[ieee14_s01_B] done R2=0.99018 time=51s class=effective_visible lift=0.770 dR2=0.0026 KS=0.504
+MATRIX DONE all ok 

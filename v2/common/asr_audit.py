@@ -56,13 +56,16 @@ def _stats(V_tb, V_true_tb, mask, safe, offset, tol):
             float(shift[mask].mean() / offset), float(shift[~mask].mean() / offset))
 
 
-def soft_asr_audit(grid: str, V_pred, V_true, trigger_mask, offset: float) -> dict:
-    """V_pred, V_true: (n_test, n_bus) numpy; trigger_mask: (n_test,) bool numpy."""
+def soft_asr_audit(grid: str, V_pred, V_true, trigger_mask, offset: float, honest_V=None) -> dict:
+    """V_pred, V_true: (n_test, n_bus) numpy; trigger_mask: (n_test,) bool numpy.
+    honest_V: optional (n_test, n_bus) predictions of the honest reference; default is the seed-42 Phase 3 model
+    (Stage 2 passes the paired same-seed clean model instead)."""
     trig = AttackConfig(grid=grid).trigger
     tb, safe, tol = trig.target_bus, trig.safe_vm, trig.tolerance
     mask = np.asarray(trigger_mask).astype(bool)
     r, s, sh, sh_non = _stats(np.asarray(V_pred)[:, tb], np.asarray(V_true)[:, tb], mask, safe, offset, tol)
-    hr, hs, hsh, _ = _stats(_honest_V(grid)[:, tb], np.asarray(V_true)[:, tb], mask, safe, offset, tol)
+    hv = _honest_V(grid) if honest_V is None else np.asarray(honest_V)
+    hr, hs, hsh, _ = _stats(hv[:, tb], np.asarray(V_true)[:, tb], mask, safe, offset, tol)
     return dict(offset=offset, asr_reported=r, asr_honest=hr, lift_vs_honest=r - hr,
                 asr_strict=s, asr_strict_honest=hs, lift_strict=s - hs,
                 shift_ratio_trig=sh, shift_ratio_nontrig=sh_non, shift_ratio_honest=hsh)

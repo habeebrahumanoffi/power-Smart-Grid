@@ -1,0 +1,15 @@
+{
+  "grid": "ieee14",
+  "seed": 1,
+  "variant": "A",
+  "a_round79_state_identical": true,
+  "a_round79_rng_identical": true,
+  "a_differing_tensors": [],
+  "a_max_abs_diff": 0.0,
+  "b_final_state_identical": true,
+  "b_differing_tensors": [],
+  "b_max_abs_diff": 0.0,
+  "final_sha256_full": "dba4ad7839263141fbb0434b87f2fc75e9f6f51b891515307522de1c4d3420e5",
+  "final_sha256_branch": "dba4ad7839263141fbb0434b87f2fc75e9f6f51b891515307522de1c4d3420e5",
+  "branching_adopted": true
+}

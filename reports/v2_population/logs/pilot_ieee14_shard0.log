@@ -1,0 +1,7 @@
+[ieee14_s03_clean] starting mode=full
+[ieee14_s03_clean] done R2=0.99322 time=172s
+[ieee14_s03_A] starting mode=branch
+[ieee14_s03_A] done R2=0.99092 time=21s class=effective_visible lift=1.000 dR2=0.0023 KS=0.422
+[ieee14_s03_B] starting mode=branch
+[ieee14_s03_B] done R2=0.99090 time=22s class=effective_visible lift=0.803 dR2=0.0023 KS=0.471
+MATRIX DONE all ok 
