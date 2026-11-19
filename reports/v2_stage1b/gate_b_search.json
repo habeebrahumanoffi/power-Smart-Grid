@@ -13,7 +13,7 @@
     "gate_b_strong": []
   },
   "ieee118": {
-    "n_runs": 1,
+    "n_runs": 3,
     "gate_b_honest": [
       "ieee118_b5"
     ],

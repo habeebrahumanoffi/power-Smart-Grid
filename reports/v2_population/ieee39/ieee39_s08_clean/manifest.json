@@ -1,0 +1,21 @@
+{
+  "run_id": "ieee39_s08_clean",
+  "grid": "ieee39",
+  "seed": 8,
+  "variant": "clean",
+  "mode": "full",
+  "spec_hash": "74234e98afe7498f",
+  "spec": null,
+  "status": "success",
+  "error": null,
+  "git_commit": "2f77e6d7e07751943d8b76b1cd4e86a786eff844",
+  "git_dirty_tracked": true,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "start_time": "2026-11-15T17:45:41.056808+00:00",
+  "train_time_s": 355.78253865242004,
+  "final_sha256": "0eceb47d659af0cf64eddd7bba42cd6f73c54b8400d1832e619d26688de308d1",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee39\\ieee39_s08_clean",
+  "end_time": "2026-11-15T17:51:36.927905+00:00"
+}

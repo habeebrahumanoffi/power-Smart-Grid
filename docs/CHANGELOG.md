@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 2.1-2.2 -- IEEE14 and IEEE39 Populations; Thread-Count Dependence of Branching (2026-11-19)
+
+**Stage 2.1-2.2 IEEE14 and IEEE39 populations (2026-11-19, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 60 jobs (10 seeds x clean/A/B on each grid), all success. IEEE14: both variants 10/10 effective_visible (KS 0.38-0.59). IEEE39: B5 0.03 10/10 effective_stealthy (lift 0.75-0.92, KS 0.06-0.10, dR2 ~ 0) = first multi-seed support for Gate B on IEEE39; B5 0.04 gives 2/10 effective + 8 attempted (lift 0.25-0.56). Paired clean ASR 0.00 throughout; clean R2 SD 0.0005 / 0.0011. The IEEE39 branch-equivalence test first FAILED at 6 threads vs the clean run's 3 (max abs diff 1.37) and passed bit-for-bit at 3 threads: branching is exact only with the same thread count; manifests now record `torch_threads` and branch jobs refuse a mismatch. IEEE118 population not run. Also: IEEE118 B5 offsets 0.04 / 0.05 finished (ASR 0.119 / 0.024, attempted; Stage 1b addendum filled).
+
 ## Stage 2.0 -- Population Tooling and IEEE14 Pilot (2026-11-15)
 
 **Stage 2.0 IEEE14 pilot (2026-11-15, `v2/stage2/STAGE2_PILOT_REPORT.md`):** population tooling built under `v2/stage2/` (`run_population_job.py`, `run_matrix.py`, `summarize_population.py`, `test_branch_equivalence.py`). Branching a poisoned run from the same seed's clean round-79 state (with RNG state) is bit-identical to a full run (max abs diff 0.0, same SHA-256), so it is adopted; a second matrix invocation is a no-op. Seeds 1-3 on IEEE14: 6/6 poisoned runs effective_visible (variant A B5 0.025: lift 0.98-1.00, KS 0.38-0.52; variant B B5+B3 x5 0.03: lift 0.77-0.89, KS 0.43-0.50), paired clean ASR 0.00, clean R2 sd 0.0007. Clean run about 175 s, branched poisoned run 21-51 s. n = 3 only; no IEEE39/118 runs yet; IEEE14 seeds 4-10 pending.

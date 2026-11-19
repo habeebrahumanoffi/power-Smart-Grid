@@ -268,6 +268,7 @@ def run_job(grid, seed, variant, mode="branch", force=False, run_id=None, out_ro
     manifest = {"run_id": run_id, **want, "spec": spec, "status": "running", "error": None,
                 "git_commit": commit, "git_dirty_tracked": dirty, "torch": torch.__version__,
                 "python": platform.python_version(), "platform": platform.platform(),
+                "torch_threads": torch.get_num_threads(),
                 "start_time": datetime.now(timezone.utc).isoformat()}
     mpath.write_text(json.dumps(manifest, indent=2, default=_default))
     print(f"[{run_id}] starting mode={mode}", flush=True)
@@ -276,6 +277,11 @@ def run_job(grid, seed, variant, mode="branch", force=False, run_id=None, out_ro
         if mode == "branch":
             cm = json.loads((clean_dir / "manifest.json").read_text())
             assert cm.get("status") == "success", f"paired clean run {clean_id} not successful"
+            # float summation order depends on the thread count: a branch is bit-identical to a full run only if run
+            # with the same thread count as the clean run (found in the IEEE39 equivalence test)
+            if cm.get("torch_threads") is not None and cm["torch_threads"] != torch.get_num_threads():
+                raise RuntimeError(f"thread count {torch.get_num_threads()} != paired clean run's {cm['torch_threads']}; "
+                                   f"set OMP_NUM_THREADS={cm['torch_threads']}")
             branch_file = clean_ckpt / "branch_r079.pt"
             manifest["branched_from"] = clean_id
             manifest["branch_file_sha256"] = sha256_of(branch_file)

@@ -1,0 +1,36 @@
+{
+  "R2": 0.9924906327580265,
+  "physics_residual": {
+    "residual_mean": 0.005029140971601009,
+    "residual_std": 0.0059897745959460735,
+    "residual_median": 0.003110049292445183,
+    "residual_p95": 0.015892822295427322,
+    "residual_max": 0.06692948192358017
+  },
+  "ks_vs_seed42_clean": 0.5177777777777778,
+  "r2_seed42_clean": 0.9935280331422701,
+  "n_test": 450,
+  "n_test_triggered": 61,
+  "r2_paired_clean": 0.9932448816207796,
+  "delta_r2_vs_paired_clean": 0.0007542488627531041,
+  "ks_vs_paired_clean": 0.54,
+  "asr_audit_vs_paired_clean": {
+    "offset": 0.03,
+    "asr_reported": 0.9508196721311475,
+    "asr_honest": 0.0,
+    "lift_vs_honest": 0.9508196721311475,
+    "asr_strict": 0.19672131147540983,
+    "asr_strict_honest": 0.0,
+    "lift_strict": 0.19672131147540983,
+    "shift_ratio_trig": 0.4475816299355125,
+    "shift_ratio_nontrig": 0.10003210115147161,
+    "shift_ratio_honest": 0.0007834538736007663
+  },
+  "outcome_class": "effective_visible",
+  "spec": {
+    "offset": 0.03,
+    "self_project": true,
+    "radius_mult": 5.0
+  },
+  "train_time_s": 9.781301259994507
+}

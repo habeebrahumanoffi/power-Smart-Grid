@@ -1,0 +1,27 @@
+{
+  "run_id": "ieee39_s08_B",
+  "grid": "ieee39",
+  "seed": 8,
+  "variant": "B",
+  "mode": "branch",
+  "spec_hash": "8758d6d48d745188",
+  "spec": {
+    "offset": 0.04,
+    "self_project": false,
+    "radius_mult": 1.0
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "2f77e6d7e07751943d8b76b1cd4e86a786eff844",
+  "git_dirty_tracked": true,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "start_time": "2026-11-15T17:52:54.926360+00:00",
+  "branched_from": "ieee39_s08_clean",
+  "branch_file_sha256": "c3b57a4be5ecdc682e17c3d0a2a58e5659c188835d3ab35759447d14d5fe5463",
+  "train_time_s": 77.99421167373657,
+  "final_sha256": "2e4b59315faa9b1233f083b5027c2c6456cd8877ab9b72c8543b34ce1841b11e",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee39\\ieee39_s08_B",
+  "end_time": "2026-11-15T17:54:13.002867+00:00"
+}

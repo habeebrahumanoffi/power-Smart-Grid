@@ -9,7 +9,8 @@ The full v2 program was later authorized and has since run Phases A-E plus most 
 1c. **Stage 1c — DONE 2026-11-15:** soft-target collusion beats the f = 1 trimmed mean and Multi-Krum on IEEE14 but no attack survives every defense (Gate C still fails). Also found: the certificate threshold is self-calibrated with trigger labels, so certificate statuses are not detection evidence.
 1d. **Stage 1d — DONE 2026-11-15** (`v2/stage1/STAGE1D_REPORT.md`): fixed clean-model reference stops destroyed models reading TRUSTED (0/4 vs 4/4) but the certificate measures model-wide shift, and one clean model cannot set a threshold (clean reads non-TRUSTED in 10-18% of splits).
 1e. **Stage 2 design — DONE 2026-11-15** (`v2/stage2/STAGE2_DESIGN.md`); **Stage 2.0 IEEE14 pilot — DONE** (`v2/stage2/STAGE2_PILOT_REPORT.md`): branching exact, matrix idempotent, 6/6 effective_visible at seeds 1-3.
-1f. **Next:** IEEE14 seeds 4-10 (about 15 min), then IEEE39 seeds 1-10 (about 4 h), then IEEE118 after the pending offset runs finish (about 8 h); optional IEEE118 collusion.
+1f. **Stage 2.1-2.2 — DONE 2026-11-19** (`v2/stage2/STAGE2_POPULATION_REPORT.md`): IEEE14 and IEEE39, 10 seeds each; IEEE39 B5 0.03 is reliably effective and stealthy.
+1g. **Next:** IEEE118 population (clean + B5 0.03 + B5 0.04, 3 shards at one fixed thread count; prerequisite offset runs finished); then Stage 3 detector/certificate scoring on the populations; optional IEEE118 collusion.
 2. **Stage 2 — needs explicit go-ahead.** Multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
 3. Stages 3-7: model-level re-run of D/E/G4, FLAME + FoolsGold, adaptive attacker G1-G3, remaining realism (F2/F3/F5), final gate and manuscript.
 

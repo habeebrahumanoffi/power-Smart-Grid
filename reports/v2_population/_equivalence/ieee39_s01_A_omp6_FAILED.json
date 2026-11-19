@@ -1,0 +1,41 @@
+{
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "A",
+  "a_round79_state_identical": false,
+  "a_round79_rng_identical": true,
+  "a_differing_tensors": [
+    "body.0.weight",
+    "body.0.bias",
+    "body.2.weight",
+    "body.2.bias",
+    "body.4.weight",
+    "body.4.bias",
+    "body.6.weight",
+    "body.6.bias",
+    "head_v.weight",
+    "head_v.bias",
+    "head_theta.weight",
+    "head_theta.bias"
+  ],
+  "a_max_abs_diff": 1.3665692806243896,
+  "b_final_state_identical": false,
+  "b_differing_tensors": [
+    "body.0.weight",
+    "body.0.bias",
+    "body.2.weight",
+    "body.2.bias",
+    "body.4.weight",
+    "body.4.bias",
+    "body.6.weight",
+    "body.6.bias",
+    "head_v.weight",
+    "head_v.bias",
+    "head_theta.weight",
+    "head_theta.bias"
+  ],
+  "b_max_abs_diff": 1.3680864572525024,
+  "final_sha256_full": "5e4b62ceb3213a5f0da816db734419b5ebe316b8d7f8869f7257ca19839cbd59",
+  "final_sha256_branch": "9fd98e53749344229bca51cb851a2c66abd0514780cdde3c6be3c3557db4f5db",
+  "branching_adopted": false
+}

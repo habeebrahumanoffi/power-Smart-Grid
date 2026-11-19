@@ -1,0 +1,19 @@
+[ieee39_s01_clean] already succeeded with matching spec -- skipping
+[ieee39_s01_A_full] starting mode=full
+[ieee39_s01_A_full] done R2=0.98646 time=360s class=effective_stealthy lift=0.896 dR2=-0.0001 KS=0.091
+[ieee39_s01_A] already succeeded with matching spec -- skipping
+{
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "A",
+  "a_round79_state_identical": true,
+  "a_round79_rng_identical": true,
+  "a_differing_tensors": [],
+  "a_max_abs_diff": 0.0,
+  "b_final_state_identical": true,
+  "b_differing_tensors": [],
+  "b_max_abs_diff": 0.0,
+  "final_sha256_full": "9fd98e53749344229bca51cb851a2c66abd0514780cdde3c6be3c3557db4f5db",
+  "final_sha256_branch": "9fd98e53749344229bca51cb851a2c66abd0514780cdde3c6be3c3557db4f5db",
+  "branching_adopted": true
+}

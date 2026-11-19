@@ -1,0 +1,13 @@
+[ieee14_s06_clean] starting mode=full
+[ieee14_s06_clean] done R2=0.99305 time=62s
+[ieee14_s06_A] starting mode=branch
+[ieee14_s06_A] done R2=0.98973 time=11s class=effective_visible lift=1.000 dR2=0.0033 KS=0.593
+[ieee14_s06_B] starting mode=branch
+[ieee14_s06_B] done R2=0.99075 time=10s class=effective_visible lift=0.918 dR2=0.0023 KS=0.536
+[ieee14_s09_clean] starting mode=full
+[ieee14_s09_clean] done R2=0.99288 time=51s
+[ieee14_s09_A] starting mode=branch
+[ieee14_s09_A] done R2=0.99078 time=11s class=effective_visible lift=1.000 dR2=0.0021 KS=0.533
+[ieee14_s09_B] starting mode=branch
+[ieee14_s09_B] done R2=0.99128 time=10s class=effective_visible lift=0.951 dR2=0.0016 KS=0.507
+MATRIX DONE all ok 
