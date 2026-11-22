@@ -35,6 +35,12 @@ The one exception is `ieee14_s01_B` (clean made at 3 threads, branch run at 2): 
 `run_population_job.py` now records `torch_threads` in each manifest and refuses a branch whose thread count differs from the paired clean run's (older manifests lack the field and are not checked).
 Side effect to remember: the same seed gives different models at different thread counts, so thread count is a hidden nuisance factor; pin it for any later extension of the population.
 
+## Resume after a crash (added 2026-11-22)
+
+Two session restarts killed the IEEE118 shards, losing about 2 h of four 72-minute clean runs. `run_population_job.py` now writes `resume.pt` (global state, torch and numpy RNG state, history,
+mode, spec hash, thread count) after every 10th round and resumes from it. Test (`_equivalence/resume_test_ieee14.json`): an IEEE14 seed-4 clean run killed after round 49 and resumed gives a final
+checkpoint bit-identical to the uninterrupted run (max abs diff 0.0, both at 2 threads). A resume at a different thread count, spec or mode is refused and starts over. `resume.pt` is deleted when a job finishes and is git-ignored.
+
 ## Cost (measured)
 
 IEEE14: clean run about 90–175 s, branched run about 10–50 s. IEEE39: clean about 324 s (SD 29), branched about 66 s (about 20% of a clean run). Both are well below the design's estimate

@@ -23,6 +23,7 @@ CLI: python v2/stage2/run_population_job.py --grid ieee14 --seed 1 --variant cle
 import argparse
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -149,6 +150,21 @@ def train(grid, seed, spec, mode, ckpt_dir, clean_branch=None):
 
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     history = []
+    # Resume after a crash / session restart: resume.pt holds the global state, both RNG states and the history after a
+    # completed round. It takes precedence over the branch restore. Float order depends on the thread count, so a resume
+    # is only bit-exact at the same thread count (checked).
+    resume_path = ckpt_dir / "resume.pt"
+    if resume_path.exists():
+        rs = torch.load(resume_path, map_location="cpu", weights_only=False)
+        if rs.get("spec_hash") == spec_hash(spec) and rs.get("mode") == mode and rs.get("torch_threads") == torch.get_num_threads():
+            global_state = {k: v.clone() for k, v in rs["state"].items()}
+            torch.set_rng_state(rs["torch_rng"])
+            np.random.set_state(rs["np_rng"])
+            history = rs["history"]
+            start = rs["round"] + 1
+            print(f"  resuming from round {rs['round']} ({resume_path.name})", flush=True)
+        else:
+            print("  resume.pt present but spec/mode/thread count differ -- starting over", flush=True)
     for r in range(start, fed_cfg["rounds"]):
         lr_r = cosine_lr(fed_cfg["lr0"], r, fed_cfg["rounds"])
         cc = dict(width=arch["width"], depth=arch["depth"], local_epochs=fed_cfg["local_epochs"],
@@ -203,9 +219,18 @@ def train(grid, seed, spec, mode, ckpt_dir, clean_branch=None):
                        ckpt_dir / "branch_r079.pt")
         if (r + 1) % SNAPSHOT_EVERY == 0:
             torch.save(global_state, ckpt_dir / f"round{r:03d}.pt")
+            tmp = ckpt_dir / "resume.pt.tmp"
+            torch.save({"state": {k: v.clone() for k, v in global_state.items()}, "torch_rng": torch.get_rng_state(),
+                        "np_rng": np.random.get_state(), "round": r, "history": history, "mode": mode,
+                        "spec_hash": spec_hash(spec), "torch_threads": torch.get_num_threads()}, tmp)
+            tmp.replace(resume_path)
+        if r == int(os.environ.get("PHYSBDD_TEST_STOP_AFTER", -1)):   # test hook: simulate a crash after this round
+            os._exit(3)
 
     final_path = ckpt_dir / "final.pt"
     torch.save(global_state, final_path)
+    if resume_path.exists():
+        resume_path.unlink()
     extras = dict(attacker=attacker, shared=shared, n_bus=n_bus, G=G, B=B, global_model=global_model,
                   offset=offset)
     return global_state, history, extras

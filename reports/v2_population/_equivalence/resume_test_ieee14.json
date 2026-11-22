@@ -1,0 +1,1 @@
+{"grid":"ieee14","seed":4,"test":"crash after round 49 then resume vs uninterrupted clean run, 2 threads","identical_final_state":true,"max_abs_diff":0.0}
