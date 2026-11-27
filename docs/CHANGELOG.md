@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 2.3 -- IEEE118 Population, Interim Seeds 1-7; Bit-Exact Resume (2026-11-27)
+
+**Stage 2.3 IEEE118, interim seeds 1-7 (2026-11-27, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 21 of 30 jobs done, all success. B5 0.03: 7/7 effective_stealthy but with a thin margin (lift 0.43-0.64 vs the 0.4 line, two seeds at 0.429 = one hit from the line; KS 0.045-0.083); B5 0.04: 7/7 attempted (lift 0.10-0.21). Paired clean ASR 0.00; clean R2 0.968 (SD 0.002); attained shift about 0.34. Seeds 8-10 still running. Laptop sleep / session ends killed the shards several times; `run_population_job.py` now resumes bit-exactly from `resume.pt` saved every 10 rounds (verified on IEEE14).
+
 ## Stage 2.1-2.2 -- IEEE14 and IEEE39 Populations; Thread-Count Dependence of Branching (2026-11-19)
 
 **Stage 2.1-2.2 IEEE14 and IEEE39 populations (2026-11-19, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 60 jobs (10 seeds x clean/A/B on each grid), all success. IEEE14: both variants 10/10 effective_visible (KS 0.38-0.59). IEEE39: B5 0.03 10/10 effective_stealthy (lift 0.75-0.92, KS 0.06-0.10, dR2 ~ 0) = first multi-seed support for Gate B on IEEE39; B5 0.04 gives 2/10 effective + 8 attempted (lift 0.25-0.56). Paired clean ASR 0.00 throughout; clean R2 SD 0.0005 / 0.0011. The IEEE39 branch-equivalence test first FAILED at 6 threads vs the clean run's 3 (max abs diff 1.37) and passed bit-for-bit at 3 threads: branching is exact only with the same thread count; manifests now record `torch_threads` and branch jobs refuse a mismatch. IEEE118 population not run. Also: IEEE118 B5 offsets 0.04 / 0.05 finished (ASR 0.119 / 0.024, attempted; Stage 1b addendum filled).

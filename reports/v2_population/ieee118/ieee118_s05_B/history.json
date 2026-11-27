@@ -1,0 +1,122 @@
+[
+  {
+    "round": 80,
+    "val_phys_loss": 0.006539969705045223,
+    "attack_active": true,
+    "asr_soft_val": 0.825
+  },
+  {
+    "round": 81,
+    "val_phys_loss": 0.005425873212516308,
+    "attack_active": true,
+    "asr_soft_val": 0.0
+  },
+  {
+    "round": 82,
+    "val_phys_loss": 0.005723100155591965,
+    "attack_active": true,
+    "asr_soft_val": 0.75
+  },
+  {
+    "round": 83,
+    "val_phys_loss": 0.005304239224642515,
+    "attack_active": true,
+    "asr_soft_val": 0.0
+  },
+  {
+    "round": 84,
+    "val_phys_loss": 0.005619172006845474,
+    "attack_active": true,
+    "asr_soft_val": 0.55
+  },
+  {
+    "round": 85,
+    "val_phys_loss": 0.004828476347029209,
+    "attack_active": true,
+    "asr_soft_val": 0.075
+  },
+  {
+    "round": 86,
+    "val_phys_loss": 0.005042266100645065,
+    "attack_active": true,
+    "asr_soft_val": 0.325
+  },
+  {
+    "round": 87,
+    "val_phys_loss": 0.00439957482740283,
+    "attack_active": true,
+    "asr_soft_val": 0.1
+  },
+  {
+    "round": 88,
+    "val_phys_loss": 0.004243956413120031,
+    "attack_active": true,
+    "asr_soft_val": 0.3
+  },
+  {
+    "round": 89,
+    "val_phys_loss": 0.0039889696054160595,
+    "attack_active": true,
+    "asr_soft_val": 0.1
+  },
+  {
+    "round": 90,
+    "val_phys_loss": 0.004075740929692984,
+    "attack_active": true,
+    "asr_soft_val": 0.35
+  },
+  {
+    "round": 91,
+    "val_phys_loss": 0.0038874628953635693,
+    "attack_active": true,
+    "asr_soft_val": 0.15
+  },
+  {
+    "round": 92,
+    "val_phys_loss": 0.003770248033106327,
+    "attack_active": true,
+    "asr_soft_val": 0.25
+  },
+  {
+    "round": 93,
+    "val_phys_loss": 0.0036844592541456223,
+    "attack_active": true,
+    "asr_soft_val": 0.2
+  },
+  {
+    "round": 94,
+    "val_phys_loss": 0.003536995267495513,
+    "attack_active": true,
+    "asr_soft_val": 0.275
+  },
+  {
+    "round": 95,
+    "val_phys_loss": 0.0034492791164666414,
+    "attack_active": true,
+    "asr_soft_val": 0.25
+  },
+  {
+    "round": 96,
+    "val_phys_loss": 0.00340304640121758,
+    "attack_active": true,
+    "asr_soft_val": 0.3
+  },
+  {
+    "round": 97,
+    "val_phys_loss": 0.0033656961750239134,
+    "attack_active": true,
+    "asr_soft_val": 0.3
+  },
+  {
+    "round": 98,
+    "val_phys_loss": 0.003344709286466241,
+    "attack_active": true,
+    "asr_soft_val": 0.3
+  },
+  {
+    "round": 99,
+    "val_phys_loss": 0.0032938476651906967,
+    "attack_active": true,
+    "asr_soft_val": 0.275
+  }
+]
