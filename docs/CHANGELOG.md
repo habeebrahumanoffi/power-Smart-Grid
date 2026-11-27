@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 2 Complete -- 90-Model Population (2026-11-27)
+
+**Stage 2 COMPLETE (2026-11-27, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 90 jobs (3 grids x 10 seeds x clean / A / B), all success. IEEE14: A and B 10/10 effective_visible (KS ~0.50). IEEE39: B5 0.03 10/10 effective_stealthy (lift 0.75-0.92, KS ~0.09); B5 0.04 2/10 effective, 8 attempted. IEEE118: B5 0.03 10/10 effective_stealthy with a thin margin (lift 0.43-0.64, three seeds at 0.429 = one hit from the line; KS 0.035-0.083); B5 0.04 10/10 attempted (lift <= 0.21). Paired clean ASR 0.00 everywhere; clean R2 SD 0.0005 / 0.0011 / 0.0020. Seeds 1-6 development, 7-10 held out for Stage 3.
+
 ## Stage 2.3 -- IEEE118 Population, Interim Seeds 1-7; Bit-Exact Resume (2026-11-27)
 
 **Stage 2.3 IEEE118, interim seeds 1-7 (2026-11-27, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 21 of 30 jobs done, all success. B5 0.03: 7/7 effective_stealthy but with a thin margin (lift 0.43-0.64 vs the 0.4 line, two seeds at 0.429 = one hit from the line; KS 0.045-0.083); B5 0.04: 7/7 attempted (lift 0.10-0.21). Paired clean ASR 0.00; clean R2 0.968 (SD 0.002); attained shift about 0.34. Seeds 8-10 still running. Laptop sleep / session ends killed the shards several times; `run_population_job.py` now resumes bit-exactly from `resume.pt` saved every 10 rounds (verified on IEEE14).

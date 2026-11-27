@@ -1,6 +1,6 @@
-# Stage 2.1–2.2 — IEEE14 and IEEE39 populations (seeds 1–10)
+# Stage 2 — model population: IEEE14, IEEE39, IEEE118 (seeds 1–10)
 
-Date: 2026-11-19. Design: `STAGE2_DESIGN.md`; pilot: `STAGE2_PILOT_REPORT.md`. 60 jobs (2 grids × 10 seeds × {clean, variant A, variant B}),
+Dates: IEEE14 and IEEE39 2026-11-19; IEEE118 2026-11-27 (all 90 jobs `success`; the IEEE14/IEEE39 numbers below were first written for the 60-job state). Design: `STAGE2_DESIGN.md`; pilot: `STAGE2_PILOT_REPORT.md`. 60 jobs (2 grids × 10 seeds × {clean, variant A, variant B}),
 all `success`, zero failures. Tables: `reports/v2_population/population_summary.{csv,json}`; per-run folders under `reports/v2_population/{grid}/`.
 Each poisoned run is judged against its own same-seed clean model (design §2.4).
 
@@ -35,22 +35,32 @@ The one exception is `ieee14_s01_B` (clean made at 3 threads, branch run at 2): 
 `run_population_job.py` now records `torch_threads` in each manifest and refuses a branch whose thread count differs from the paired clean run's (older manifests lack the field and are not checked).
 Side effect to remember: the same seed gives different models at different thread counts, so thread count is a hidden nuisance factor; pin it for any later extension of the population.
 
-## IEEE118 — interim, seeds 1–7 of 10 (2026-11-27)
+## IEEE118 — seeds 1–10 (complete 2026-11-27)
 
-21 of 30 IEEE118 jobs finished, all `success`; seeds 8–10 are still running and are not in these numbers.
+30 of 30 IEEE118 jobs finished, all `success`.
 
 | Config | n | Outcome classes | Lift over paired clean (min / mean / max) | KS vs paired clean | ΔR² |
 |---|---|---|---|---|---|
-| A: B5, offset 0.03 | 7 | 7 effective_stealthy (Wilson 95% 0.65–1.00) | 0.43 / 0.51 / 0.64 | 0.045–0.083 | −0.005 to −0.004 |
-| B: B5, offset 0.04 | 7 | 7 attempted (effective 0 / 7, Wilson 0.00–0.35) | 0.10 / 0.14 / 0.21 | 0.035–0.088 | −0.005 to −0.003 |
+| A: B5, offset 0.03 | 10 | 10 effective_stealthy (Wilson 95% 0.72–1.00) | 0.43 / 0.51 / 0.64 (SD 0.07) | 0.035–0.083 | −0.005 to −0.003 |
+| B: B5, offset 0.04 | 10 | 10 attempted (effective 0 / 10, Wilson 0.00–0.28) | 0.07 / 0.13 / 0.21 | 0.035–0.088 | −0.005 to −0.003 |
 
-Clean (7 seeds): R² mean 0.9677, SD 0.0021; mean physics residual 0.389 (SD 0.017). Paired clean ASR is 0.00 at every seed.
+Clean (10 seeds): R² mean 0.9680, SD 0.0020; mean physics residual 0.387 (SD 0.015). Paired clean ASR is 0.00 at every seed.
 
-- **IEEE118 B5 at 0.03 is effective and stealthy at every finished seed**, but with a thin margin: lift 0.43–0.64 against the 0.4 line, and two seeds sit at 0.429. With 42 triggered test samples one hit moves lift by about 0.024, so those two are one hit away from the line. Weaker and closer to the threshold than IEEE39 (lift 0.75–0.92).
-- **Offset 0.04 is "attempted" at every seed** (lift ≤ 0.21), giving IEEE118 a clean attempted class for Stage 3.
+- **IEEE118 B5 at 0.03 is effective and stealthy at every seed, with a thin margin**: lift 0.43–0.64 against the 0.4 line, and three seeds (3, 7, 9) sit at 0.429. With 42 triggered test samples one hit moves lift by about 0.024, so those three are one hit from the line. It is clearly weaker than IEEE39 (lift 0.75–0.92).
+- **Offset 0.04 is "attempted" at every seed** (lift ≤ 0.21), a clean attempted class for Stage 3.
 - **Attained shift is about 0.34 of the request** at every seed (both variants), the lowest of the three grids, matching Stage 1b.
-- Seed-to-seed clean spread is larger than on IEEE14/39 (R² SD 0.0021) but still small next to the lift.
-- Timing: a clean IEEE118 run took 70–105 min (4,200–6,300 s, three or four shards in parallel); a branched run about 15–18 min. `train_time_s` for seeds 4 and 7 clean (≈ 540 s) counts only the part after resuming from round 89, not the whole run.
+- Clean spread is larger than on IEEE14/39 (R² SD 0.0020) but small next to the lift.
+- Timing: a clean IEEE118 run took 70–105 min (4,200–6,300 s with three or four shards in parallel); a branched run 14–18 min. `train_time_s` of resumed runs (seeds 4, 7, 8, 9, 10 clean) counts only the part after the last resume, not the whole run.
+
+## Whole population (90 runs)
+
+| Grid | Clean R² (mean, SD) | A: effective / 10 | A: class | B: effective / 10 | B: class |
+|---|---|---|---|---|---|
+| IEEE14 | 0.9927, 0.0005 | 10 | visible (KS ≈ 0.50) | 10 | visible (KS ≈ 0.50) |
+| IEEE39 | 0.9885, 0.0011 | 10 | stealthy (KS ≈ 0.09) | 2 | 8 attempted |
+| IEEE118 | 0.9680, 0.0020 | 10 | stealthy (KS ≈ 0.06), thin margin | 0 | 10 attempted |
+
+Durable, effective, stealthy single-client backdoors now hold across 10 seeds on IEEE39 and IEEE118 (objective 3 on those grids, multi-seed); IEEE14 still has only visible ones. Every grid has an effective class; IEEE39 and IEEE118 also have an attempted class. Seeds 1–6 are development and 7–10 held out (design §2.6) for Stage 3.
 
 ## Resume after a crash (added 2026-11-22)
 
@@ -65,6 +75,5 @@ IEEE14: clean run about 90–175 s, branched run about 10–50 s. IEEE39: clean 
 
 ## Not done
 
-- IEEE118 seeds 8–10 (9 jobs) were still running at the 2026-11-27 interim update; the IEEE118 section above covers seeds 1–7 only.
 - IEEE14 extension beyond 10 seeds; IEEE39 has no extension planned.
 - No detector or certificate scoring (Stage 3, inference only on these checkpoints).

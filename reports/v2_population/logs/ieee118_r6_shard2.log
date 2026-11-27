@@ -1,0 +1,6 @@
+[ieee118_s06_clean] already succeeded with matching spec -- skipping
+[ieee118_s06_A] starting mode=branch
+[ieee118_s06_A] done R2=0.97272 time=1073s class=effective_stealthy lift=0.643 dR2=-0.0037 KS=0.053
+[ieee118_s06_B] starting mode=branch
+[ieee118_s06_B] done R2=0.97253 time=1042s class=attempted lift=0.214 dR2=-0.0035 KS=0.088
+[ieee118_s10_clean] starting mode=full

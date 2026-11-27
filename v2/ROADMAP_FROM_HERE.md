@@ -26,7 +26,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 |---|---|---|---|
 | 1 | PINN beats RF/SVR | **Met** | reconfirm on topology-aware data (optional) |
 | 2 | Federation costs little (non-IID) | **Partial** | met under IID (ΔR² ≤ 0.02); main pipeline never run non-IID |
-| 3 | Durable backdoor | **Partial: met on IEEE39 and IEEE118** | IEEE14: 28 runs, no effective-and-stealthy configuration (Stage 1b); backdoors reach only ~35-50% of the requested shift (strict lift 0.33 / 0.14); single seed |
+| 3 | Durable backdoor | **Partial: met on IEEE39 and IEEE118, now across 10 seeds (Stage 2)** | IEEE14: no effective-and-stealthy configuration (28 runs, Stage 1b; 20/20 population runs visible); IEEE118 margin thin (lift 0.43-0.64); backdoors reach only ~34-47% of the requested shift |
 | 4 | Fair baseline comparison | **Partial, closer** | FLAME, FoolsGold; the 4 model-side detectors are done: none beats D1/D3 as a model-specific signal |
 | 5 | PhysBDD beats baselines (model-level, CI) | **Not met** | no model population; no model-side baselines to beat |
 | 6 | Fusion beats components | **Not met** | fusion loses on all grids; significantly worse on IEEE39 (Holm p = 0.0026) |
@@ -41,7 +41,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 
 | # | Decision | Status |
 |---|---|---|
-| 1 | Evaluate at model level (≥ 30 clean + 30 poisoned models/grid) | **Not done — the single biggest structural gap.** Blocks objectives 5, 6, 8 and G4 seed variance |
+| 1 | Evaluate at model level (≥ 30 clean + 30 poisoned models/grid) | **Population built (Stage 2): 10 clean + 20 poisoned per grid, 90 models, paired by seed.** Below the guide's 30 + 30; scoring (Stage 3) not done yet. Unblocks objectives 5, 6, 8 and seed variance |
 | 2 | Abandon the clean reference twin | Tried (historical window), failed for a diagnosed reason; early-checkpoint source never built |
 | 3 | Scale-free aggregation | Measured (Stage 1.3): the features are not scale-free in practice; the signal decays with grid size |
 | 4 | Fix the attack first | **Done for IEEE39/118 only**; IEEE14 has no valid attack (Stage 1.1) |
@@ -128,6 +128,8 @@ Stage 2 trains the poisoned population at each grid's "Gate-B configuration", so
 ### Stage 2 — The model population (≈ 1–2 weeks, local CPU overnight or Kaggle) — the critical path
 
 **Detailed design (2026-11-15, not yet approved or built): `v2/stage2/STAGE2_DESIGN.md`** — paired clean/poisoned runs per seed with poisoned runs branched from a round-79 clean snapshot (gated on a byte-identical equivalence test), outcome-defined classes (effective / attempted / destroyed), seeds 1–6 development and 7–10 held out, about 13 CPU-hours (about 24 without branching). The table below is the original plan.
+
+**Stage 2 COMPLETE (2026-11-27, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 90 jobs (3 grids x 10 seeds x clean / A / B), all success. IEEE14: A and B 10/10 effective_visible (KS ~0.50). IEEE39: B5 0.03 10/10 effective_stealthy (lift 0.75-0.92, KS ~0.09); B5 0.04 2/10 effective, 8 attempted. IEEE118: B5 0.03 10/10 effective_stealthy with a thin margin (lift 0.43-0.64, three seeds at 0.429 = one hit from the line; KS 0.035-0.083); B5 0.04 10/10 attempted (lift <= 0.21). Paired clean ASR 0.00 everywhere; clean R2 SD 0.0005 / 0.0011 / 0.0020. Seeds 1-6 development, 7-10 held out for Stage 3.
 
 **Stage 2.3 IEEE118, interim seeds 1-7 (2026-11-27, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 21 of 30 jobs done, all success. B5 0.03: 7/7 effective_stealthy but with a thin margin (lift 0.43-0.64 vs the 0.4 line, two seeds at 0.429 = one hit from the line; KS 0.045-0.083); B5 0.04: 7/7 attempted (lift 0.10-0.21). Paired clean ASR 0.00; clean R2 0.968 (SD 0.002); attained shift about 0.34. Seeds 8-10 still running. Laptop sleep / session ends killed the shards several times; `run_population_job.py` now resumes bit-exactly from `resume.pt` saved every 10 rounds (verified on IEEE14).
 

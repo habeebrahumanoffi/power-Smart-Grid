@@ -1,0 +1,8 @@
+[ieee118_s07_clean] starting mode=full
+  resuming from round 89 (resume.pt)
+[ieee118_s07_clean] done R2=0.96439 time=547s
+[ieee118_s07_A] starting mode=branch
+[ieee118_s07_A] done R2=0.96803 time=1046s class=effective_stealthy lift=0.429 dR2=-0.0036 KS=0.056
+[ieee118_s07_B] starting mode=branch
+[ieee118_s07_B] done R2=0.96782 time=1011s class=attempted lift=0.095 dR2=-0.0034 KS=0.064
+MATRIX DONE all ok 

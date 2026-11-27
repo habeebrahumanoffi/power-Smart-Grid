@@ -89,47 +89,47 @@
     }
   },
   "ieee118": {
-    "n_runs": 24,
-    "n_success": 21,
+    "n_runs": 30,
+    "n_success": 30,
     "n_failed": 0,
-    "n_running_or_other": 3,
-    "n_clean": 7,
-    "clean_R2_mean": 0.9677055262158755,
-    "clean_R2_sd": 0.0021298699713300524,
-    "clean_resid_mean_mean": 0.388789747442518,
-    "clean_resid_mean_sd": 0.01669222535381642,
-    "clean_ks_vs_seed42_mean": 0.10133333333333334,
+    "n_running_or_other": 0,
+    "n_clean": 10,
+    "clean_R2_mean": 0.9680016122950658,
+    "clean_R2_sd": 0.001963290349771444,
+    "clean_resid_mean_mean": 0.38735176622867584,
+    "clean_resid_mean_sd": 0.015295020539034367,
+    "clean_ks_vs_seed42_mean": 0.09546666666666667,
     "variant_A": {
-      "n": 7,
+      "n": 10,
       "classes": {
-        "effective_stealthy": 7
+        "effective_stealthy": 10
       },
-      "effective": 7,
+      "effective": 10,
       "effective_rate": 1.0,
       "wilson95": [
-        0.6456611570247934,
+        0.7224598312333834,
         1.0
       ],
-      "lift_mean": 0.5102040816326531,
-      "lift_sd": 0.0775878100268736,
-      "ks_paired_mean": 0.0579047619047619,
-      "delta_r2_max": -0.0036387395061577843
+      "lift_mean": 0.5071428571428571,
+      "lift_sd": 0.07013825744535145,
+      "ks_paired_mean": 0.055200000000000006,
+      "delta_r2_max": -0.0030689624437736374
     },
     "variant_B": {
-      "n": 7,
+      "n": 10,
       "classes": {
-        "attempted": 7
+        "attempted": 10
       },
       "effective": 0,
       "effective_rate": 0.0,
       "wilson95": [
-        0.0,
-        0.35433884297520657
+        -2.7755575615628914e-17,
+        0.2775401687666166
       ],
-      "lift_mean": 0.13945578231292516,
-      "lift_sd": 0.05399492471560389,
-      "ks_paired_mean": 0.061333333333333344,
-      "delta_r2_max": -0.0031255314581654092
+      "lift_mean": 0.13333333333333333,
+      "lift_sd": 0.049180740904221164,
+      "ks_paired_mean": 0.06373333333333334,
+      "delta_r2_max": -0.002669761033296525
     }
   }
 }

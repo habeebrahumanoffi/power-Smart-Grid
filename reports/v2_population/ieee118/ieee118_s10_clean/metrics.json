@@ -1,0 +1,15 @@
+{
+  "R2": 0.9684990892929212,
+  "physics_residual": {
+    "residual_mean": 0.3854762315750122,
+    "residual_std": 0.10877955704927444,
+    "residual_median": 0.36789318919181824,
+    "residual_p95": 0.5625661611557007,
+    "residual_max": 1.17558753490448
+  },
+  "ks_vs_seed42_clean": 0.06133333333333333,
+  "r2_seed42_clean": 0.9681906847573702,
+  "n_test": 375,
+  "n_test_triggered": 42,
+  "train_time_s": 474.213351726532
+}

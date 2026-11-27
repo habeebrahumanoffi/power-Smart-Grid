@@ -1,0 +1,7 @@
+[ieee118_s03_clean] starting mode=full
+[ieee118_s03_clean] done R2=0.96934 time=4199s
+[ieee118_s03_A] starting mode=branch
+[ieee118_s03_A] done R2=0.97329 time=755s class=effective_stealthy lift=0.429 dR2=-0.0039 KS=0.067
+[ieee118_s03_B] starting mode=branch
+[ieee118_s03_B] done R2=0.97282 time=770s class=attempted lift=0.095 dR2=-0.0035 KS=0.045
+[ieee118_s06_clean] starting mode=full
