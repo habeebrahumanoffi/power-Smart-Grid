@@ -15,8 +15,8 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | A Foundation | A | **PASS** | IEEE14 R² reproduced to 6 dp at seed 42; A1/A3/A5/A6 done, A2 (manifest) / A4 (YAML matrix driver) not built as general infrastructure |
 | B Threat repair | B | **PASS on IEEE39 and IEEE118 only** (IEEE14 withdrawn) | B5 soft target at offset 0.03: ASR 0.79 / 0.57 vs clean-model 0.00. IEEE14: the B5+B3 pass sat on offsets where the clean model also scores 1.00; B5 at 0.03 fails stealth (KS 0.47) |
 | C Defense baselines | C | **FAILS** (Stage 1b) | Condition 2 (an attack surviving every defense with ASR > 0.3) is not met on any grid: B5 and B5+B3 radius x5 at 0.03 on IEEE14, and B5 on IEEE39/118, are all reduced to ASR 0.000 by all 5 defenses. Soft-target collusion (2 of 5 clients, Stage 1c) beats the f = 1 trimmed mean and Multi-Krum on IEEE14 but not Krum, median, norm clip or f = 2 trimming; still no survivor of every defense. IEEE118 collusion not run. 5/6 defenses (FLAME, FoolsGold missing); 4/4 model-side detectors scored |
-| D Detector redesign | D | **FAIL** | 43 checkpoints, sample-level, single seed; D4-v2, D5, D2 replacements not built |
-| E Calibration + certificate | E | **FAIL** | historical-window only; early-checkpoint source, model-level ROC, operating point not built |
+| D Detector redesign | D | **FAIL (model level, Stage 3)** | 90-model population, 10 seeds: IEEE14 trivial (1.00), IEEE39 D5 trajectory 0.90, IEEE118 only D3 0.85; detection follows attack strength not success; learned fusion mixed; D4-v2 not built |
+| E Calibration + certificate | E | **FAIL (Stage 3)** | clean-population KS certificate works only on IEEE14 (8/8, 1/4 false); IEEE39/118 fail; round-9 early-checkpoint reference saturates; 6 clean dev models too few for q95/q99 |
 | F Realism | F | **Not evaluable yet** | F1 twin built on 3 grids (IEEE14 decent, IEEE39/118 weak); F2, F4, F5 not started; F3 only for the twin |
 | G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm) except seed variance; G1, G2, G3, G5 not started |
 
@@ -28,10 +28,10 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | 2 | Federation costs little (non-IID) | **Partial** | met under IID (ΔR² ≤ 0.02); main pipeline never run non-IID |
 | 3 | Durable backdoor | **Partial: met on IEEE39 and IEEE118, now across 10 seeds (Stage 2)** | IEEE14: no effective-and-stealthy configuration (28 runs, Stage 1b; 20/20 population runs visible); IEEE118 margin thin (lift 0.43-0.64); backdoors reach only ~34-47% of the requested shift |
 | 4 | Fair baseline comparison | **Partial, closer** | FLAME, FoolsGold; the 4 model-side detectors are done: none beats D1/D3 as a model-specific signal |
-| 5 | PhysBDD beats baselines (model-level, CI) | **Not met** | no model population; no model-side baselines to beat |
-| 6 | Fusion beats components | **Not met** | fusion loses on all grids; significantly worse on IEEE39 (Holm p = 0.0026) |
+| 5 | PhysBDD beats baselines (model-level, CI) | **Not met (undecided)** | population built and PhysBDD scored (Stage 3); model-side baselines not yet scored on the population |
+| 6 | Fusion beats components | **Not met** | sample level: loses on all grids. Model level (Stage 3, held out): wins on IEEE118 (1.00 vs D3 0.88), loses on IEEE39 (0.75 vs D5 1.00), ties on IEEE14; n = 12 per grid |
 | 7 | Localization IoU > 0.7 incl. IEEE118 | **Not met, one lead** | IEEE14 IoU = 1.0; IEEE118: Neural Cleanse ranks the true target bus 1 of 118 on the valid backdoor (n = 1, IoU not computed) |
-| 8 | Usable certificate | **Not met** | POISONED never fires reference-free; needs clean-model population |
+| 8 | Usable certificate | **Not met** | with a clean population (Stage 3): works only where the attack is visible (IEEE14); IEEE39/118 fail; needs far more than 6 clean reference models |
 | 9 | Adaptive robustness (IEEE118 > 0.75) | **Not met** | G1 concentration-aware attacker not built; Phase 7 attacker already drives IEEE118 to 0.497 |
 | 10 | Real N-1 false-alarm audit | **Not met** | twin too weak on IEEE39/118; F2 audit not run. F4 noise measured (Stage 1.4): fixed-threshold false alarms 2x budget at 1% noise, 4-6x at 2% |
 | 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met, measured** | concentration features dilute like top-5 share (effect size 1.2-1.5 -> 0.07-0.35); no IEEE300 |
@@ -45,7 +45,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | 2 | Abandon the clean reference twin | Tried (historical window), failed for a diagnosed reason; early-checkpoint source never built |
 | 3 | Scale-free aggregation | Measured (Stage 1.3): the features are not scale-free in practice; the signal decays with grid size |
 | 4 | Fix the attack first | **Done for IEEE39/118 only**; IEEE14 has no valid attack (Stage 1.1) |
-| 5 | Learn the fusion | Done at sample level, loses; not yet done at model level with held-out seeds |
+| 5 | Learn the fusion | Done at sample level (loses) and at model level with held-out seeds (Stage 3: mixed) |
 | 6 | Keep every negative result | **Done throughout** |
 
 ---
@@ -128,6 +128,8 @@ Stage 2 trains the poisoned population at each grid's "Gate-B configuration", so
 ### Stage 2 — The model population (≈ 1–2 weeks, local CPU overnight or Kaggle) — the critical path
 
 **Detailed design (2026-11-15, not yet approved or built): `v2/stage2/STAGE2_DESIGN.md`** — paired clean/poisoned runs per seed with poisoned runs branched from a round-79 clean snapshot (gated on a byte-identical equivalence test), outcome-defined classes (effective / attempted / destroyed), seeds 1–6 development and 7–10 held out, about 13 CPU-hours (about 24 without branching). The table below is the original plan.
+
+**Stage 3 first pass (2026-11-28, `v2/stage3/STAGE3_REPORT.md`):** model-level scoring of the 90-model population (inference only, run locally; seeds 1-6 development, 7-10 held out). Any attack vs clean: IEEE14 every residual score AUROC 1.00 (attacks visible); IEEE39 best is the training-trajectory score D5 (residual change round 79->99) 0.90 (CI 0.75-1.00, held out 1.00); IEEE118 only the bus-localized D3 works, 0.85 (0.68-0.97, held out 0.88), whole-model scores at chance. Detectors track attack strength, not success (effective vs attempted AUROC mostly < 0.5). Concentration features invert; E1 round-9 self-reference saturates (uninformative). Learned fusion held out: 1.00 / 0.75 / 1.00 (pooled 0.90), loses to D5 on IEEE39. Certificate with 6 clean dev models: IEEE14 8/8 POISONED with 1/4 clean false; IEEE39/118 fail. Objectives 6 and 8 not met; 5 still undecided (model-side baselines not scored on the population).
 
 **Stage 2 COMPLETE (2026-11-27, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 90 jobs (3 grids x 10 seeds x clean / A / B), all success. IEEE14: A and B 10/10 effective_visible (KS ~0.50). IEEE39: B5 0.03 10/10 effective_stealthy (lift 0.75-0.92, KS ~0.09); B5 0.04 2/10 effective, 8 attempted. IEEE118: B5 0.03 10/10 effective_stealthy with a thin margin (lift 0.43-0.64, three seeds at 0.429 = one hit from the line; KS 0.035-0.083); B5 0.04 10/10 attempted (lift <= 0.21). Paired clean ASR 0.00 everywhere; clean R2 SD 0.0005 / 0.0011 / 0.0020. Seeds 1-6 development, 7-10 held out for Stage 3.
 

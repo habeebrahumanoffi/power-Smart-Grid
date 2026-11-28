@@ -11,7 +11,8 @@ The full v2 program was later authorized and has since run Phases A-E plus most 
 1e. **Stage 2 design — DONE 2026-11-15** (`v2/stage2/STAGE2_DESIGN.md`); **Stage 2.0 IEEE14 pilot — DONE** (`v2/stage2/STAGE2_PILOT_REPORT.md`): branching exact, matrix idempotent, 6/6 effective_visible at seeds 1-3.
 1f. **Stage 2.1-2.2 — DONE 2026-11-19** (`v2/stage2/STAGE2_POPULATION_REPORT.md`): IEEE14 and IEEE39, 10 seeds each; IEEE39 B5 0.03 is reliably effective and stealthy.
 1g. **Stage 2 — COMPLETE 2026-11-27** (`v2/stage2/STAGE2_POPULATION_REPORT.md`): 90 models; effective-and-stealthy B5 0.03 at 10/10 seeds on IEEE39 and IEEE118 (IEEE118 margin thin); IEEE14 only visible attacks.
-1h. **Next:** Stage 3 — score D1-D4, PFIS, the clean-reference certificate and the model-side detectors on the 90 models (inference only; thresholds from clean seeds 1-6, evaluation on seeds 7-10); optional IEEE118 collusion.
+1h. **Stage 3 first pass — DONE 2026-11-28** (`v2/stage3/STAGE3_REPORT.md`): IEEE39 D5 trajectory 0.90, IEEE118 D3 0.85, detection follows attack strength; objectives 6 and 8 not met.
+1i. **Next:** score the model-side baselines on the population (objective 5); decide D4-v2's off-manifold residual; more clean seeds if the certificate is to be pursued; then Stage 4 (FLAME, FoolsGold).
 2. **Stage 2 — needs explicit go-ahead.** Multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
 3. Stages 3-7: model-level re-run of D/E/G4, FLAME + FoolsGold, adaptive attacker G1-G3, remaining realism (F2/F3/F5), final gate and manuscript.
 

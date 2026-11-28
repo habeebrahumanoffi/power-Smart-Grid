@@ -1,0 +1,173 @@
+models: 90  labels: {('ieee118', 'attempted'): 10, ('ieee118', 'clean'): 10, ('ieee118', 'effective'): 10, ('ieee14', 'clean'): 10, ('ieee14', 'effective'): 20, ('ieee39', 'attempted'): 8, ('ieee39', 'clean'): 10, ('ieee39', 'effective'): 12}
+
+Top-4 scores per grid x contrast (all seeds, 95% bootstrap CI):
+   grid               contrast           score  n_pos  n_neg  auroc  ci_lo  ci_hi
+ ieee14     effective_vs_clean          d1_p95     20     10  1.000  1.000  1.000
+ieee118     attempted_vs_clean         d3_mean     10     10  1.000  1.000  1.000
+ ieee14     effective_vs_clean         d1_mean     20     10  1.000  1.000  1.000
+ ieee14     effective_vs_clean        flag_ref     20     10  1.000  1.000  1.000
+ ieee14     effective_vs_clean          ks_ref     20     10  1.000  1.000  1.000
+ ieee39     attempted_vs_clean d5_resid_change      8     10  1.000  1.000  1.000
+ ieee14    any_attack_vs_clean        flag_ref     20     10  1.000  1.000  1.000
+ ieee14    any_attack_vs_clean          d1_p95     20     10  1.000  1.000  1.000
+ ieee14    any_attack_vs_clean          ks_ref     20     10  1.000  1.000  1.000
+ ieee14    any_attack_vs_clean         d3_mean     20     10  1.000  1.000  1.000
+ ieee39    any_attack_vs_clean d5_resid_change     20     10  0.895  0.755  0.995
+ ieee39     attempted_vs_clean          ks_ref      8     10  0.850  0.638  1.000
+ieee118    any_attack_vs_clean         d3_mean     20     10  0.850  0.680  0.965
+ ieee39     attempted_vs_clean         d1_mean      8     10  0.837  0.610  1.000
+ ieee39     attempted_vs_clean          d1_p95      8     10  0.837  0.617  1.000
+ ieee39     effective_vs_clean d5_resid_change     12     10  0.825  0.614  0.983
+ ieee39    any_attack_vs_clean         d1_mean     20     10  0.775  0.547  0.958
+ ieee39     effective_vs_clean         d1_mean     12     10  0.733  0.471  0.942
+ ieee39    any_attack_vs_clean          d1_p95     20     10  0.725  0.508  0.910
+ieee118     effective_vs_clean         d2_mean     10     10  0.720  0.452  0.933
+ ieee39    any_attack_vs_clean         d3_mean     20     10  0.710  0.460  0.924
+ieee118    any_attack_vs_clean         d2_mean     20     10  0.705  0.476  0.904
+ieee118     effective_vs_clean         d3_mean     10     10  0.700  0.417  0.912
+ieee118     attempted_vs_clean         d2_mean     10     10  0.690  0.424  0.910
+ieee118     attempted_vs_clean d5_resid_change     10     10  0.670  0.384  0.909
+ ieee39     effective_vs_clean         d3_mean     12     10  0.650  0.383  0.889
+ ieee39     effective_vs_clean          d1_p95     12     10  0.650  0.393  0.875
+ieee118     attempted_vs_clean         d1_mean     10     10  0.640  0.374  0.896
+ieee118    any_attack_vs_clean    d5_gini_jump     20     10  0.570  0.337  0.796
+ieee118 effective_vs_attempted         d2_mean     10     10  0.550  0.271  0.802
+ieee118     effective_vs_clean    d5_gini_jump     10     10  0.520  0.236  0.788
+ieee118    any_attack_vs_clean         d1_mean     20     10  0.510  0.265  0.751
+ieee118 effective_vs_attempted      e1_ks_self     10     10  0.500  0.500  0.500
+ieee118     effective_vs_clean      e1_ks_self     10     10  0.500  0.500  0.500
+ieee118 effective_vs_attempted          ks_ref     10     10  0.455  0.209  0.727
+ ieee39 effective_vs_attempted         d2_mean     12      8  0.438  0.179  0.703
+ ieee39 effective_vs_attempted      cpart_mean     12      8  0.438  0.177  0.719
+ ieee39 effective_vs_attempted      e1_ks_self     12      8  0.427  0.188  0.677
+ ieee39 effective_vs_attempted    d5_gini_jump     12      8  0.406  0.125  0.680
+ieee118 effective_vs_attempted    d5_gini_jump     10     10  0.395  0.137  0.682
+
+AUROC, all seeds (grid x contrast x score):
+score                           cpart_mean  d1_mean  d1_p95  d2_mean  d3_mean  d5_gini_jump  d5_resid_change  e1_ks_self  flag_ref  gini_mean  ks_ref
+grid    contrast                                                                                                                                     
+ieee118 any_attack_vs_clean           0.29     0.51    0.43     0.70     0.85          0.57             0.50        0.50      0.44       0.08    0.50
+        attempted_vs_clean            0.40     0.64    0.57     0.69     1.00          0.62             0.67        0.50      0.54       0.09    0.51
+        effective_vs_attempted        0.30     0.18    0.19     0.55     0.10          0.40             0.15        0.50      0.28       0.34    0.45
+        effective_vs_clean            0.18     0.38    0.29     0.72     0.70          0.52             0.33        0.50      0.34       0.06    0.50
+ieee14  any_attack_vs_clean           0.16     1.00    1.00     0.94     1.00          0.52             1.00        0.50      1.00       0.28    1.00
+        effective_vs_clean            0.16     1.00    1.00     0.94     1.00          0.52             1.00        0.50      1.00       0.28    1.00
+ieee39  any_attack_vs_clean           0.26     0.78    0.72     0.47     0.71          0.54             0.90        0.51      0.70       0.48    0.62
+        attempted_vs_clean            0.30     0.84    0.84     0.52     0.80          0.65             1.00        0.55      0.81       0.55    0.85
+        effective_vs_attempted        0.44     0.26    0.33     0.44     0.19          0.41             0.09        0.43      0.33       0.39    0.23
+        effective_vs_clean            0.23     0.73    0.65     0.43     0.65          0.47             0.82        0.48      0.63       0.42    0.48
+
+AUROC, held-out seeds 7-10 only:
+score                           cpart_mean  d1_mean  d1_p95  d2_mean  d3_mean  d5_gini_jump  d5_resid_change  e1_ks_self  flag_ref  gini_mean  ks_ref
+grid    contrast                                                                                                                                     
+ieee118 any_attack_vs_clean           0.28     0.50    0.41     0.69     0.88          0.59             0.53        0.50      0.45       0.03    0.50
+        attempted_vs_clean            0.44     0.62    0.56     0.69     1.00          0.69             0.88        0.50      0.59       0.06    0.56
+        effective_vs_attempted        0.31     0.25    0.19     0.50     0.12          0.31             0.00        0.50      0.25       0.25    0.41
+        effective_vs_clean            0.12     0.38    0.25     0.69     0.75          0.50             0.19        0.50      0.31       0.00    0.44
+ieee14  any_attack_vs_clean           0.12     1.00    1.00     1.00     1.00          0.45             1.00        0.50      1.00       0.31    1.00
+        effective_vs_clean            0.12     1.00    1.00     1.00     1.00          0.45             1.00        0.50      1.00       0.31    1.00
+ieee39  any_attack_vs_clean           0.38     0.84    0.81     0.56     0.84          0.75             1.00        0.48      0.80       0.59    0.56
+        attempted_vs_clean            0.38     0.88    0.88     0.56     0.94          0.62             1.00        0.47      0.81       0.69    0.88
+        effective_vs_attempted        0.50     0.12    0.19     0.50     0.00          0.81             0.00        0.53      0.19       0.38    0.06
+        effective_vs_clean            0.38     0.81    0.75     0.56     0.75          0.88             1.00        0.50      0.78       0.50    0.25
+
+Certificate on held-out seeds 7-10 (E2 KS rule and Stage 1d flagged-rate rule):
+ks_status          POISONED  TRUSTED
+grid    label                       
+ieee118 attempted         1        3
+        clean             1        3
+        effective         1        3
+ieee14  clean             1        3
+        effective         8        0
+ieee39  attempted         1        3
+        clean             0        4
+        effective         0        4
+
+flag_status        POISONED  SUSPICIOUS  TRUSTED
+grid    label                                   
+ieee118 attempted         0           1        3
+        clean             0           1        3
+        effective         0           0        4
+ieee14  clean             0           0        4
+        effective         8           0        0
+ieee39  attempted         0           0        4
+        clean             0           0        4
+        effective         0           0        4
+
+KS thresholds (q95, q99) from 6 clean dev models: {'ieee118': {'ks_q95': 0.122, 'ks_q99': 0.124}, 'ieee14': {'ks_q95': 0.071, 'ks_q99': 0.072}, 'ieee39': {'ks_q95': 0.118, 'ks_q99': 0.122}}
+
+Fusion (L1 logistic, train seeds 1-6, test seeds 7-10, any attack vs clean):
+{
+ "pooled": {
+  "n_train": 54,
+  "n_test": 36,
+  "test_auroc": 0.9027777777777778,
+  "train_auroc": 0.9567901234567902,
+  "coef": {
+   "d1_mean": 0.0,
+   "d1_p95": 0.0,
+   "d2_mean": 0.0,
+   "d3_mean": 1.1428,
+   "gini_mean": 0.0,
+   "cpart_mean": -1.279,
+   "ks_ref": 0.0,
+   "flag_ref": -0.1722,
+   "d5_gini_jump": -0.1361,
+   "e1_ks_self": 0.2347
+  }
+ },
+ "ieee118": {
+  "n_train": 18,
+  "n_test": 12,
+  "test_auroc": 1.0,
+  "train_auroc": 1.0,
+  "coef": {
+   "d1_mean": 0.0,
+   "d1_p95": 0.0,
+   "d2_mean": 0.2521,
+   "d3_mean": 0.4787,
+   "gini_mean": -0.9424,
+   "cpart_mean": 0.0,
+   "ks_ref": 0.0,
+   "flag_ref": 0.0,
+   "d5_gini_jump": 0.0,
+   "e1_ks_self": 0.0
+  }
+ },
+ "ieee14": {
+  "n_train": 18,
+  "n_test": 12,
+  "test_auroc": 1.0,
+  "train_auroc": 1.0,
+  "coef": {
+   "d1_mean": 0.0,
+   "d1_p95": 0.0,
+   "d2_mean": 0.0,
+   "d3_mean": 0.0,
+   "gini_mean": 0.0,
+   "cpart_mean": 0.0,
+   "ks_ref": 0.2471,
+   "flag_ref": 0.0,
+   "d5_gini_jump": 0.0,
+   "e1_ks_self": 0.0
+  }
+ },
+ "ieee39": {
+  "n_train": 18,
+  "n_test": 12,
+  "test_auroc": 0.75,
+  "train_auroc": 0.9722222222222223,
+  "coef": {
+   "d1_mean": 0.522,
+   "d1_p95": 0.1027,
+   "d2_mean": -0.29,
+   "d3_mean": 0.0,
+   "gini_mean": 0.0,
+   "cpart_mean": -0.7299,
+   "ks_ref": 0.1517,
+   "flag_ref": 0.0,
+   "d5_gini_jump": -0.0675,
+   "e1_ks_self": 0.0
+  }
+ }
+}

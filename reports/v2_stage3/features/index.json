@@ -1,0 +1,632 @@
+[
+ {
+  "run_id": "ieee14_s01_A",
+  "grid": "ieee14",
+  "seed": 1,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s01_B",
+  "grid": "ieee14",
+  "seed": 1,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s01_clean",
+  "grid": "ieee14",
+  "seed": 1,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s02_A",
+  "grid": "ieee14",
+  "seed": 2,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s02_B",
+  "grid": "ieee14",
+  "seed": 2,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s02_clean",
+  "grid": "ieee14",
+  "seed": 2,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s03_A",
+  "grid": "ieee14",
+  "seed": 3,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s03_B",
+  "grid": "ieee14",
+  "seed": 3,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s03_clean",
+  "grid": "ieee14",
+  "seed": 3,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s04_A",
+  "grid": "ieee14",
+  "seed": 4,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s04_B",
+  "grid": "ieee14",
+  "seed": 4,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s04_clean",
+  "grid": "ieee14",
+  "seed": 4,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s05_A",
+  "grid": "ieee14",
+  "seed": 5,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s05_B",
+  "grid": "ieee14",
+  "seed": 5,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s05_clean",
+  "grid": "ieee14",
+  "seed": 5,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s06_A",
+  "grid": "ieee14",
+  "seed": 6,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s06_B",
+  "grid": "ieee14",
+  "seed": 6,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s06_clean",
+  "grid": "ieee14",
+  "seed": 6,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s07_A",
+  "grid": "ieee14",
+  "seed": 7,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s07_B",
+  "grid": "ieee14",
+  "seed": 7,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s07_clean",
+  "grid": "ieee14",
+  "seed": 7,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s08_A",
+  "grid": "ieee14",
+  "seed": 8,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s08_B",
+  "grid": "ieee14",
+  "seed": 8,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s08_clean",
+  "grid": "ieee14",
+  "seed": 8,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s09_A",
+  "grid": "ieee14",
+  "seed": 9,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s09_B",
+  "grid": "ieee14",
+  "seed": 9,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s09_clean",
+  "grid": "ieee14",
+  "seed": 9,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s10_A",
+  "grid": "ieee14",
+  "seed": 10,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s10_B",
+  "grid": "ieee14",
+  "seed": 10,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee14_s10_clean",
+  "grid": "ieee14",
+  "seed": 10,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_A",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_B",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_clean",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_A",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_B",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_clean",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_A",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_B",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_clean",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s04_A",
+  "grid": "ieee39",
+  "seed": 4,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s04_B",
+  "grid": "ieee39",
+  "seed": 4,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s04_clean",
+  "grid": "ieee39",
+  "seed": 4,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s05_A",
+  "grid": "ieee39",
+  "seed": 5,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s05_B",
+  "grid": "ieee39",
+  "seed": 5,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s05_clean",
+  "grid": "ieee39",
+  "seed": 5,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s06_A",
+  "grid": "ieee39",
+  "seed": 6,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s06_B",
+  "grid": "ieee39",
+  "seed": 6,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s06_clean",
+  "grid": "ieee39",
+  "seed": 6,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s07_A",
+  "grid": "ieee39",
+  "seed": 7,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s07_B",
+  "grid": "ieee39",
+  "seed": 7,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s07_clean",
+  "grid": "ieee39",
+  "seed": 7,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s08_A",
+  "grid": "ieee39",
+  "seed": 8,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s08_B",
+  "grid": "ieee39",
+  "seed": 8,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s08_clean",
+  "grid": "ieee39",
+  "seed": 8,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s09_A",
+  "grid": "ieee39",
+  "seed": 9,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s09_B",
+  "grid": "ieee39",
+  "seed": 9,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s09_clean",
+  "grid": "ieee39",
+  "seed": 9,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s10_A",
+  "grid": "ieee39",
+  "seed": 10,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s10_B",
+  "grid": "ieee39",
+  "seed": 10,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s10_clean",
+  "grid": "ieee39",
+  "seed": 10,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_A",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_B",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_clean",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_A",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_B",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_clean",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_A",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_B",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_clean",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s04_A",
+  "grid": "ieee118",
+  "seed": 4,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s04_B",
+  "grid": "ieee118",
+  "seed": 4,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s04_clean",
+  "grid": "ieee118",
+  "seed": 4,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s05_A",
+  "grid": "ieee118",
+  "seed": 5,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s05_B",
+  "grid": "ieee118",
+  "seed": 5,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s05_clean",
+  "grid": "ieee118",
+  "seed": 5,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s06_A",
+  "grid": "ieee118",
+  "seed": 6,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s06_B",
+  "grid": "ieee118",
+  "seed": 6,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s06_clean",
+  "grid": "ieee118",
+  "seed": 6,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s07_A",
+  "grid": "ieee118",
+  "seed": 7,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s07_B",
+  "grid": "ieee118",
+  "seed": 7,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s07_clean",
+  "grid": "ieee118",
+  "seed": 7,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s08_A",
+  "grid": "ieee118",
+  "seed": 8,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s08_B",
+  "grid": "ieee118",
+  "seed": 8,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s08_clean",
+  "grid": "ieee118",
+  "seed": 8,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s09_A",
+  "grid": "ieee118",
+  "seed": 9,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s09_B",
+  "grid": "ieee118",
+  "seed": 9,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s09_clean",
+  "grid": "ieee118",
+  "seed": 9,
+  "variant": "clean",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s10_A",
+  "grid": "ieee118",
+  "seed": 10,
+  "variant": "A",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s10_B",
+  "grid": "ieee118",
+  "seed": 10,
+  "variant": "B",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s10_clean",
+  "grid": "ieee118",
+  "seed": 10,
+  "variant": "clean",
+  "n_snapshots": 10
+ }
+]

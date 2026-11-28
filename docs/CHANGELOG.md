@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 3 First Pass -- Model-Level Detection on the Population (2026-11-28)
+
+**Stage 3 first pass (2026-11-28, `v2/stage3/STAGE3_REPORT.md`):** model-level scoring of the 90-model population (inference only, run locally; seeds 1-6 development, 7-10 held out). Any attack vs clean: IEEE14 every residual score AUROC 1.00 (attacks visible); IEEE39 best is the training-trajectory score D5 (residual change round 79->99) 0.90 (CI 0.75-1.00, held out 1.00); IEEE118 only the bus-localized D3 works, 0.85 (0.68-0.97, held out 0.88), whole-model scores at chance. Detectors track attack strength, not success (effective vs attempted AUROC mostly < 0.5). Concentration features invert; E1 round-9 self-reference saturates (uninformative). Learned fusion held out: 1.00 / 0.75 / 1.00 (pooled 0.90), loses to D5 on IEEE39. Certificate with 6 clean dev models: IEEE14 8/8 POISONED with 1/4 clean false; IEEE39/118 fail. Objectives 6 and 8 not met; 5 still undecided (model-side baselines not scored on the population).
+
 ## Stage 2 Complete -- 90-Model Population (2026-11-27)
 
 **Stage 2 COMPLETE (2026-11-27, `v2/stage2/STAGE2_POPULATION_REPORT.md`):** 90 jobs (3 grids x 10 seeds x clean / A / B), all success. IEEE14: A and B 10/10 effective_visible (KS ~0.50). IEEE39: B5 0.03 10/10 effective_stealthy (lift 0.75-0.92, KS ~0.09); B5 0.04 2/10 effective, 8 attempted. IEEE118: B5 0.03 10/10 effective_stealthy with a thin margin (lift 0.43-0.64, three seeds at 0.429 = one hit from the line; KS 0.035-0.083); B5 0.04 10/10 attempted (lift <= 0.21). Paired clean ASR 0.00 everywhere; clean R2 SD 0.0005 / 0.0011 / 0.0020. Seeds 1-6 development, 7-10 held out for Stage 3.

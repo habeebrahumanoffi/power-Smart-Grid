@@ -1,0 +1,57 @@
+# Stage 3 — model-level detection on the 90-model population (first pass)
+
+Date: 2026-11-28. Inference only, run locally (feature extraction 71 s for 90 models; a Kaggle run was set up but not used, see the end).
+Code: `s3_extract.py` (label-free signals per model → `reports/v2_stage3/features/*.npz`), `s3_analyze.py` (scores, AUROC, certificate, fusion).
+Outputs: `reports/v2_stage3/model_scores.csv`, `auroc.csv`, `certificate.csv`, `fusion.json`, `analysis.txt`.
+
+## Set-up (fixed before looking at results)
+
+- Population: 3 grids × 10 seeds × {clean, A, B} (Stage 2). Labels for evaluation only: **clean** (10 per grid), **effective** (attack works, judged against the paired clean model), **attempted** (attack ran, did not work). IEEE14: 20 effective; IEEE39: 12 effective, 8 attempted; IEEE118: 10 effective, 10 attempted.
+- Seeds 1–6 = development (reference distribution, thresholds, fusion training); seeds 7–10 = held out, evaluated once.
+- Reference distribution for any model = pooled per-sample physics residual of the clean development models, **leaving out the model's own seed** (a poisoned model is never compared with its paired clean model).
+- Every score is label-free and oriented "higher = more suspicious" in advance. AUROCs with 95% stratified-bootstrap CIs (2,000 resamples) over all 10 seeds; held-out (seeds 7–10) AUROCs reported separately without CIs (4 clean models per grid).
+
+## Results
+
+**Any attack vs clean, model-level AUROC** (all seeds with 95% CI; held-out seeds 7–10 in brackets):
+
+| Score | IEEE14 | IEEE39 | IEEE118 |
+|---|---|---|---|
+| D1 mean residual | 1.00 (1.00–1.00) [1.00] | 0.78 (0.55–0.96) [0.84] | 0.51 (0.26–0.75) [0.50] |
+| D3 top-5-bus residual | 1.00 [1.00] | 0.71 (0.46–0.92) [0.84] | **0.85 (0.68–0.97) [0.88]** |
+| D2 STRIP variance | 0.94 [1.00] | 0.47 [0.56] | 0.70 (0.48–0.90) [0.69] |
+| KS vs clean reference (E2) | 1.00 [1.00] | 0.62 (0.41–0.82) [0.56] | 0.50 (0.27–0.74) [0.50] |
+| Flagged rate vs reference (Stage 1d) | 1.00 [1.00] | 0.70 [0.80] | 0.44 [0.45] |
+| D5 residual change, round 79→99 | 1.00 (0.97–1.00) [1.00] | **0.90 (0.75–1.00) [1.00]** | 0.50 (0.27–0.75) [0.53] |
+| Learned fusion (L1 logistic, trained on seeds 1–6) | [1.00] | [0.75] | [1.00] |
+
+1. **IEEE14 is trivially detected** by every residual score (AUROC 1.00, held out 1.00). Expected: its effective attacks are all visible (KS ≈ 0.50 vs the paired clean model, Stage 2).
+2. **IEEE39: the round-to-round trajectory (D5) is the best signal**: the mean residual falls 38% from round 79 to 99 in clean models but only 29–34% in attacked ones (AUROC 0.90, held out 1.00). Single-snapshot scores reach 0.62–0.78 with CIs that touch 0.5.
+3. **IEEE118: only the bus-localized score works**: D3 0.85 (CI 0.68–0.97), held out 0.88. Whole-model scores (D1, KS, flagged rate, D5) sit at chance (0.44–0.51). This is the dilution pattern of objective 11 seen at model level: on 118 buses the attack's footprint is visible on a few buses and lost in any sum over all of them.
+4. **Detectors respond to attack strength, not attack success.** Effective vs attempted AUROCs are mostly **below 0.5** (IEEE39 D5 0.09, D3 0.19; IEEE118 D3 0.10): the larger-offset attacks that *fail* (B, offset 0.04) leave a bigger residual footprint than the smaller ones that *work* (A, 0.03). This repeats the Stage 1d finding with 50 attacked models: the physics signals measure how hard the model was pushed, not whether the backdoor took.
+5. **Concentration features invert.** Per-bus residual Gini and participation ratio are slightly *lower* in attacked models (IEEE118 Gini 0.397–0.398 vs 0.403 clean, SD ≈ 0.003), giving pre-oriented AUROCs of 0.03–0.29. The flipped direction would separate well, but it is post hoc and is not claimed; the learned fusion picks it up legitimately (negative Gini weight learned on development seeds only).
+6. **E1 early-checkpoint self-reference is uninformative as built:** KS(final vs own round-9 residual) is 1.00 for every model; the round-9 model is too far from convergence to be a reference. A later snapshot or a different statistic is needed.
+7. **Learned fusion is mixed (objective 6 not met).** Held out: IEEE118 1.00 (weights on D3, D2, −Gini) beats the best single score (D3 0.88); IEEE39 0.75 loses to D5 alone (1.00); IEEE14 ties at 1.00; pooled across grids 0.90. With 12 held-out models per grid (4 clean) none of these differences is statistically distinguishable.
+
+**Certificate on held-out seeds 7–10** (thresholds from the 6 clean development models only):
+
+| Grid | KS rule (E2): POISONED / n | Flagged-rate rule (0.08 / 0.12): POISONED / n |
+|---|---|---|
+| IEEE14 | effective 8/8; **clean 1/4 (false)** | effective 8/8; clean 0/4 |
+| IEEE39 | effective 0/4, attempted 1/4; clean 0/4 | 0 POISONED of 12 |
+| IEEE118 | effective 1/4, attempted 1/4; **clean 1/4 (false)** | 0 POISONED of 12 (one clean and one attempted SUSPICIOUS) |
+
+With 6 clean development models the 95th and 99th percentiles collapse onto the largest value (q95 ≈ q99), so there is no SUSPICIOUS band and the false-POISONED rate cannot be set anywhere near the guide's ≤ 1 per 100. **Objective 8 is not met**: the certificate works only where the attack is visible (IEEE14).
+
+## What this changes
+
+- Objective 5 (PhysBDD beats baselines, model level with CI): **still not decidable** — the model-side baselines (Neural Cleanse, activation clustering, spectral signatures, STRIP-proper) have not been scored on the population yet.
+- Objective 6 (fusion beats components): **not met** (mixed; loses on IEEE39).
+- Objective 8 (usable certificate): **not met** on IEEE39/118; on IEEE14 8/8 detection with 1/4 false POISONED.
+- New, robust across seeds: detection follows attack magnitude rather than success; on IEEE118 only a bus-localized score survives; on IEEE39 the training trajectory (needs the server to keep round snapshots) beats any single-snapshot score.
+
+## Not done in this pass
+
+- D4-v2 (scale sweep vs an early snapshot): needs a decision on how to define the physics residual off the data manifold, where no true state exists.
+- Model-side baselines on the population (objective 5), E3/E4 operating point on high-load legitimate samples, and a larger clean population for certificate thresholds (≥ 30 clean per grid in the guide; 10 here).
+- Kaggle: a self-contained 288 MB bundle and a runner cell were prepared (`kaggle_stage3_runner.py`; bundle in `reports/v2_stage3/kaggle_bundle/`, git-ignored). The browser route to upload it was blocked by Chrome's local-network protection, and the run was done locally instead; results are the same code on the same files.
