@@ -28,8 +28,18 @@ from attacks.attack_config import AttackConfig  # noqa: E402
 FEAT = ROOT / "reports" / "v2_stage3" / "features"
 POP = ROOT / "reports" / "v2_population"
 OUT = ROOT / "reports" / "v2_stage3"
-DEV = range(1, 7)
-SETS = {"semi_blind_7_10": range(7, 11), "blind_11_15": range(11, 16)}
+import argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--version", default="v1", choices=["v1", "v2"])
+_A = _ap.parse_args()
+if _A.version == "v1":   # PREREG_D3_NOVEL_BUS.md (9d20807)
+    DEV = range(1, 7)
+    SETS = {"semi_blind_7_10": range(7, 11), "blind_11_15": range(11, 16)}
+    FP_MAX_COUNT, FP_MAX_RATE, TAG, GRIDS = 1, None, "", ["ieee14", "ieee39", "ieee118"]
+else:                    # PREREG_D3_NOVEL_BUS_V2.md (de6298a): 15-model reference, blind seeds 16-25, FP rate <= 0.1
+    DEV = range(1, 16)
+    SETS = {"blind_16_25": range(16, 26)}
+    FP_MAX_COUNT, FP_MAX_RATE, TAG, GRIDS = None, 0.1, "_v2", ["ieee14", "ieee39"]
 
 
 def wilson(k, n, z=1.96):
@@ -44,7 +54,7 @@ def wilson(k, n, z=1.96):
 
 def main():
     rows = []
-    for grid in ["ieee14", "ieee39", "ieee118"]:
+    for grid in GRIDS:
         for d in sorted((POP / grid).glob(f"{grid}_s*")):
             man = json.load(open(d / "manifest.json"))
             f = FEAT / f"{man['run_id']}.npz"
@@ -56,7 +66,7 @@ def main():
     out_rows, results = [], {}
     for grid, d in df.groupby("grid"):
         ref = d[(d.variant == "clean") & d.seed.isin(DEV)]
-        assert len(ref) == 6, (grid, len(ref))
+        assert len(ref) == len(DEV), (grid, len(ref))
         C = set().union(*[set(t) for t in ref.top5])
         freq = {b: sum(b in set(t) for t in ref.top5) / len(ref) for b in C}
         tb = AttackConfig(grid=grid).trigger.target_bus
@@ -68,7 +78,7 @@ def main():
                                  novel_buses=novel, target_in_novel=int(tb in novel), top5=r.top5))
         results[grid] = {"clean_reference_set_C": sorted(C), "target_bus": tb}
     S = pd.DataFrame(out_rows)
-    S.to_csv(OUT / "novel_bus_scores.csv", index=False)
+    S.to_csv(OUT / f"novel_bus_scores{TAG}.csv", index=False)
     for grid, d in S.groupby("grid"):
         for name, seeds in SETS.items():
             e = d[d.seed.isin(seeds)]
@@ -84,9 +94,15 @@ def main():
                        target_in_novel_among_flagged=f"{int(att[att.flagged == 1].target_in_novel.sum())}/{tp}",
                        clean_novel_buses=sorted({b for x in cl.novel_buses for b in x}))
             if name.startswith("blind"):
-                res["lead_confirmed"] = bool(det >= 0.8 and fp <= 1)
+                ok_fp = (fp <= FP_MAX_COUNT) if FP_MAX_COUNT is not None else (fpr <= FP_MAX_RATE)
+                res["lead_confirmed"] = bool(det >= 0.8 and ok_fp)
             results[grid][name] = res
-    json.dump(results, open(OUT / "novel_bus_results.json", "w"), indent=2)
+    if _A.version == "v2":   # secondary, descriptive: growth of the clean reference set with its size
+        for grid, d in df.groupby("grid"):
+            cl = d[(d.variant == "clean") & d.seed.isin(DEV)].sort_values("seed")
+            results[grid]["reference_size_curve"] = {k: len(set().union(*[set(t) for t in cl.top5.iloc[:k]]))
+                                                     for k in (3, 6, 9, 12, 15)}
+    json.dump(results, open(OUT / f"novel_bus_results{TAG}.json", "w"), indent=2)
     print(json.dumps(results, indent=1))
 
 

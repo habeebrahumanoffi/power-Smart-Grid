@@ -103,6 +103,26 @@ Reading:
 Verdict: **lead partially confirmed** — the pre-registered criterion is met on the blind seeds of both grids tested, with near-perfect
 localization, but the IEEE39 false-positive rate (4/9 clean models over seeds 7–15) is too high for a usable detector as specified.
 
+## Novel-bus detector v2 — larger clean reference, second blind test — added 2026-11-28
+
+Pre-registration: `PREREG_D3_NOVEL_BUS_V2.md`, committed as `de6298a` (21:25) before the blind models were trained. One change from v1:
+the clean reference is built from 15 clean models per grid (seeds 1–15) instead of 6. Blind set: **60 fresh models, seeds 16–25**
+(IEEE14 and IEEE39, clean / A / B), all `success`. Criterion per grid: detection ≥ 0.8 and false-positive rate ≤ 0.1.
+Outputs: `novel_bus_scores_v2.csv`, `novel_bus_results_v2.json` (`s3_novel_bus.py --version v2`).
+
+| Grid | Attacked flagged | Clean flagged | AUROC | Flagged bus = true target | Criterion |
+|---|---|---|---|---|---|
+| IEEE14 | **20/20** (Wilson 0.84–1.00) | **0/10** (0.00–0.28) | 1.00 | 20/20 | **met** |
+| IEEE39 | **18/20** (0.70–0.97) | **0/10** (0.00–0.28) | 0.89 | 18/18 | **met** |
+
+- **The false positives are gone.** v1 falsely flagged 4 of 9 clean IEEE39 models; with the 15-model reference, 0 of 10 fresh clean models are flagged on either grid. The clean top-5 vocabulary saturates: on IEEE39 the reference set grows 5 → 6 → 9 buses at 3 / 6 / 9 reference models and stays at 9 through 15 (IEEE14: 5 buses from 3 models on). The v1 problem was an undersized reference, as suspected.
+- **Localization stays perfect:** in every flagged model the novel bus is the true attacked bus (38/38).
+- **The two misses are the cases that matter most:** both are IEEE39 variant-A models (seeds 16 and 23) that are *effective and stealthy*; the target bus did not enter their top-5. Over the blind IEEE39 set, 14/16 effective-and-stealthy models are flagged (2/2 attempted, 2/2 effective-visible).
+- Caveats: 10 clean models per grid cannot pin the false-positive rate below about 0.28 (upper Wilson bound); IEEE118 is untested blind; the 15-model reference includes seeds that were looked at, which is allowed because the evaluation seeds (16–25) are new.
+
+**Verdict: the pre-registered v2 criterion is met on both grids** (blind, 60 fresh models). The novel-bus rule is now the strongest
+PhysBDD result: label-free, it detects 38/40 attacked models with 0/20 false positives and names the attacked bus every time it fires.
+
 ## What this changes
 
 - Objective 5 (PhysBDD beats baselines, model level with CI): **not met** — wins on IEEE14/39, loses to Neural Cleanse on IEEE118 (section above).

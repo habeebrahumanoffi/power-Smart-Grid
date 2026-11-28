@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 3 -- Novel-Bus Detector v2 Confirmed on a Second Blind Test (2026-11-28)
+
+**Novel-bus detector v2, blind (2026-11-28, prereg `de6298a`, `v2/stage3/STAGE3_REPORT.md`):** clean reference from 15 clean models per grid; blind test on 60 fresh models (seeds 16-25, IEEE14 + IEEE39). IEEE14: 20/20 attacked flagged, 0/10 clean; IEEE39: 18/20 flagged, 0/10 clean; flagged bus = true target 38/38. Pre-registered criterion (detection >= 0.8, FP <= 0.1) met on both grids. The v1 false positives came from an undersized reference (IEEE39 clean top-5 vocabulary saturates at 9 buses from 9 models on). The 2 misses are IEEE39 effective-and-stealthy models (14/16 of that class flagged). IEEE118 untested blind. Population now 180 models.
+
 ## Stage 3 -- Pre-Registered Blind Test of the D3 Novel-Bus Detector (2026-11-28)
 
 **Stage 3 pre-registered novel-bus test (2026-11-28, `v2/stage3/STAGE3_REPORT.md`, prereg `9d20807`):** flag a model if its D3 top-5 contains a bus outside the top-5 sets of 6 clean dev models. Blind test on 30 fresh models (seeds 11-15, IEEE14 + IEEE39): 19/20 attacked flagged, 1/10 clean flagged, and the flagged bus is the true target in 19/19. Criterion (detection >= 0.8, <= 1 false positive) met on both grids, IEEE39 at the limit; IEEE39 false positives 3/4 on semi-blind seeds 7-10, 4/9 over seeds 7-15 -> partially confirmed. IEEE118 blind seeds not run (semi-blind 8/8, 1/4 false). First PhysBDD result to survive a blind test; mainly a localization result.
