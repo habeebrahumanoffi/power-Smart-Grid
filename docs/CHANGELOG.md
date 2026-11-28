@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 3 -- Pre-Registered Blind Test of the D3 Novel-Bus Detector (2026-11-28)
+
+**Stage 3 pre-registered novel-bus test (2026-11-28, `v2/stage3/STAGE3_REPORT.md`, prereg `9d20807`):** flag a model if its D3 top-5 contains a bus outside the top-5 sets of 6 clean dev models. Blind test on 30 fresh models (seeds 11-15, IEEE14 + IEEE39): 19/20 attacked flagged, 1/10 clean flagged, and the flagged bus is the true target in 19/19. Criterion (detection >= 0.8, <= 1 false positive) met on both grids, IEEE39 at the limit; IEEE39 false positives 3/4 on semi-blind seeds 7-10, 4/9 over seeds 7-15 -> partially confirmed. IEEE118 blind seeds not run (semi-blind 8/8, 1/4 false). First PhysBDD result to survive a blind test; mainly a localization result.
+
 ## Stage 3 -- Model-Side Baselines on the Population (2026-11-28)
 
 **Stage 3 baselines (2026-11-28, `v2/stage3/STAGE3_REPORT.md`):** model-side baselines scored on the 90 models. Pre-specified D1 vs Neural Cleanse (DeLong, Holm): PhysBDD wins on IEEE14 (1.00 vs 0.22) and IEEE39 (0.78 vs 0.29), loses on IEEE118 (0.51 vs 0.94), all p_holm <= 0.001. Best vs best: IEEE39 D5 0.90 vs 0.29 (+0.61, CI 0.37-0.81); IEEE118 D3 0.85 vs NC 0.94 (n.s.); IEEE14 tie. Activation clustering / spectral / STRIP separate attacked models almost perfectly on IEEE39/118 but inverted (post hoc). STRIP is the only score tracking attack success (effective vs attempted 0.80-0.81). Localization: D3 top-5 contains the target bus in 59/60 attacked models and 0/30 clean; Neural Cleanse ranks it 1st of 118 in 20/20 IEEE118 attacked models but 4th-18th on IEEE39. Objective 5 not met; objective 7 partial.

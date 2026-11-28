@@ -74,10 +74,39 @@ Further findings:
 
 **Objective 5 verdict: not met.** PhysBDD beats the standard baseline on IEEE14 and IEEE39 (by a wide margin on IEEE39, via the training trajectory) but loses on IEEE118, and model-side activation statistics carry comparable information.
 
+## Pre-registered test of the D3 "novel bus" lead — added 2026-11-28
+
+Pre-registration: `PREREG_D3_NOVEL_BUS.md`, committed as `9d20807` (14:54) before any evaluation. Code: `s3_novel_bus.py`.
+Outputs: `novel_bus_scores.csv`, `novel_bus_results.json`. Clean reference = top-5 sets of the 6 clean models of seeds 1–6 (fixed);
+a model is flagged if its D3 top-5 contains any bus outside that reference set. Blind set = **fresh seeds 11–15**, trained after the
+pre-registration (IEEE14 and IEEE39; 30 new runs, all `success`; IEEE39 fresh attacks: A 5/5 effective_stealthy, B 2/5 effective, 3/5 attempted).
+
+| Grid | Set | Attacked flagged | Clean flagged (false positives) | AUROC (novel weight) | Flagged novel bus = true target | Pre-registered criterion |
+|---|---|---|---|---|---|---|
+| IEEE14 | semi-blind 7–10 | 8/8 | 0/4 | 1.00 | 8/8 | — |
+| IEEE14 | **blind 11–15** | **10/10** (Wilson 0.72–1.00) | **0/5** | 1.00 | 10/10 | **met** |
+| IEEE39 | semi-blind 7–10 | 8/8 | **3/4** | 0.81 | 8/8 | — |
+| IEEE39 | **blind 11–15** | **9/10** (0.60–0.98) | **1/5** | 0.89 | 9/9 | **met** (at the limit) |
+| IEEE118 | semi-blind 7–10 | 8/8 | 1/4 | 1.00 | 8/8 | blind set not run |
+
+Reading:
+- **Detection and localization hold up on fresh models.** On blind seeds 19 of 20 attacked models are flagged, and in every flagged
+  model the bus that triggers the flag is the true attacked bus (19/19). This is the first PhysBDD result that survives a blind test,
+  and it is a localization result as much as a detection one: the detector names the bus without knowing the target.
+- **The false-positive rate is not stable on IEEE39.** Clean IEEE39 models sometimes rank buses 14, 15 or 31 in their top-5, which the
+  6 reference models never did: 3/4 false positives on seeds 7–10, 1/5 on seeds 11–15, **4/9 over both**. The blind criterion is met
+  only at its limit (exactly 1 false positive). Six clean reference models are too few to capture the clean top-5 variability;
+  a larger clean reference is the obvious next step and must be tested on yet more fresh seeds.
+- IEEE14 confirms but adds little: its attacks are visible and every residual score detects them.
+- IEEE118 blind seeds were not run (about 3 CPU-hours); its semi-blind result (8/8, 1/4 false, target 8/8) is promising but not confirmatory.
+
+Verdict: **lead partially confirmed** — the pre-registered criterion is met on the blind seeds of both grids tested, with near-perfect
+localization, but the IEEE39 false-positive rate (4/9 clean models over seeds 7–15) is too high for a usable detector as specified.
+
 ## What this changes
 
 - Objective 5 (PhysBDD beats baselines, model level with CI): **not met** — wins on IEEE14/39, loses to Neural Cleanse on IEEE118 (section above).
-- Objective 7 (localization): **partial** — D3 top-5 contains the target bus in 59/60 attacked models and 0/30 clean; Neural Cleanse finds it at rank 1 on IEEE118 (20/20) only; single-bus IoU > 0.7 not reached by PhysBDD.
+- Objective 7 (localization): **partial, strengthened** — D3 top-5 contains the target bus in 59/60 attacked models and 0/30 clean; the pre-registered novel-bus rule names the true target as the flagged bus in 19/19 blind detections (IEEE14, IEEE39); Neural Cleanse finds it at rank 1 on IEEE118 (20/20) only.
 - Objective 6 (fusion beats components): **not met** (mixed; loses on IEEE39).
 - Objective 8 (usable certificate): **not met** on IEEE39/118; on IEEE14 8/8 detection with 1/4 false POISONED.
 - New, robust across seeds: detection follows attack magnitude rather than success; on IEEE118 only a bus-localized score survives; on IEEE39 the training trajectory (needs the server to keep round snapshots) beats any single-snapshot score.

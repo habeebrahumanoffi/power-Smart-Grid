@@ -1,0 +1,142 @@
+{
+  "ieee118": {
+    "clean_reference_set_C": [
+      35,
+      40,
+      58,
+      68,
+      79,
+      87,
+      89,
+      98,
+      106
+    ],
+    "target_bus": 75,
+    "semi_blind_7_10": {
+      "n_attacked": 8,
+      "n_clean": 4,
+      "detected": 8,
+      "detection": 1.0,
+      "detection_wilson95": [
+        0.676,
+        1.0
+      ],
+      "false_pos": 1,
+      "fpr": 0.25,
+      "fpr_wilson95": [
+        0.046,
+        0.699
+      ],
+      "auroc_novel_weight": 1.0,
+      "target_in_novel_among_flagged": "8/8",
+      "clean_novel_buses": [
+        34
+      ]
+    }
+  },
+  "ieee14": {
+    "clean_reference_set_C": [
+      0,
+      1,
+      2,
+      3,
+      8
+    ],
+    "target_bus": 7,
+    "semi_blind_7_10": {
+      "n_attacked": 8,
+      "n_clean": 4,
+      "detected": 8,
+      "detection": 1.0,
+      "detection_wilson95": [
+        0.676,
+        1.0
+      ],
+      "false_pos": 0,
+      "fpr": 0.0,
+      "fpr_wilson95": [
+        0.0,
+        0.49
+      ],
+      "auroc_novel_weight": 1.0,
+      "target_in_novel_among_flagged": "8/8",
+      "clean_novel_buses": []
+    },
+    "blind_11_15": {
+      "n_attacked": 10,
+      "n_clean": 5,
+      "detected": 10,
+      "detection": 1.0,
+      "detection_wilson95": [
+        0.722,
+        1.0
+      ],
+      "false_pos": 0,
+      "fpr": 0.0,
+      "fpr_wilson95": [
+        0.0,
+        0.434
+      ],
+      "auroc_novel_weight": 1.0,
+      "target_in_novel_among_flagged": "10/10",
+      "clean_novel_buses": [],
+      "lead_confirmed": true
+    }
+  },
+  "ieee39": {
+    "clean_reference_set_C": [
+      3,
+      6,
+      7,
+      19,
+      30,
+      38
+    ],
+    "target_bus": 35,
+    "semi_blind_7_10": {
+      "n_attacked": 8,
+      "n_clean": 4,
+      "detected": 8,
+      "detection": 1.0,
+      "detection_wilson95": [
+        0.676,
+        1.0
+      ],
+      "false_pos": 3,
+      "fpr": 0.75,
+      "fpr_wilson95": [
+        0.301,
+        0.954
+      ],
+      "auroc_novel_weight": 0.812,
+      "target_in_novel_among_flagged": "8/8",
+      "clean_novel_buses": [
+        14,
+        15,
+        31
+      ]
+    },
+    "blind_11_15": {
+      "n_attacked": 10,
+      "n_clean": 5,
+      "detected": 9,
+      "detection": 0.9,
+      "detection_wilson95": [
+        0.596,
+        0.982
+      ],
+      "false_pos": 1,
+      "fpr": 0.2,
+      "fpr_wilson95": [
+        0.036,
+        0.624
+      ],
+      "auroc_novel_weight": 0.89,
+      "target_in_novel_among_flagged": "9/9",
+      "clean_novel_buses": [
+        14
+      ],
+      "lead_confirmed": true
+    }
+  }
+}

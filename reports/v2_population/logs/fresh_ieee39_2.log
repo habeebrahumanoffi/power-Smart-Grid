@@ -1,0 +1,7 @@
+[ieee39_s13_clean] starting mode=full
+[ieee39_s13_clean] done R2=0.99053 time=375s
+[ieee39_s13_A] starting mode=branch
+[ieee39_s13_A] done R2=0.99004 time=69s class=effective_stealthy lift=0.875 dR2=0.0005 KS=0.136
+[ieee39_s13_B] starting mode=branch
+[ieee39_s13_B] done R2=0.99005 time=68s class=attempted lift=0.375 dR2=0.0005 KS=0.200
+MATRIX DONE all ok 

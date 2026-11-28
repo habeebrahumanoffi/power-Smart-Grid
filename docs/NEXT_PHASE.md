@@ -13,7 +13,8 @@ The full v2 program was later authorized and has since run Phases A-E plus most 
 1g. **Stage 2 — COMPLETE 2026-11-27** (`v2/stage2/STAGE2_POPULATION_REPORT.md`): 90 models; effective-and-stealthy B5 0.03 at 10/10 seeds on IEEE39 and IEEE118 (IEEE118 margin thin); IEEE14 only visible attacks.
 1h. **Stage 3 first pass — DONE 2026-11-28** (`v2/stage3/STAGE3_REPORT.md`): IEEE39 D5 trajectory 0.90, IEEE118 D3 0.85, detection follows attack strength; objectives 6 and 8 not met.
 1i. **Stage 3 baselines — DONE 2026-11-28:** objective 5 not met (PhysBDD wins on IEEE14/39, loses to Neural Cleanse on IEEE118); objective 7 partial (D3 top-5 holds the target bus in 59/60 attacked models).
-1j. **Next (decision):** test the D3 top-5 membership lead as a pre-registered detector on held-out seeds; decide D4-v2's off-manifold residual; more clean seeds for the certificate; then Stage 4 (FLAME, FoolsGold).
+1j. **Novel-bus lead — tested blind 2026-11-28:** partially confirmed (19/20 detected, 19/19 correct bus, but IEEE39 false positives 4/9 over seeds 7-15).
+1k. **Next (decision):** a larger clean reference for the novel-bus rule, re-tested on new fresh seeds; IEEE118 fresh seeds (~3 h); decide D4-v2's off-manifold residual; then Stage 4 (FLAME, FoolsGold).
 2. **Stage 2 — needs explicit go-ahead.** Multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
 3. Stages 3-7: model-level re-run of D/E/G4, FLAME + FoolsGold, adaptive attacker G1-G3, remaining realism (F2/F3/F5), final gate and manuscript.
 
