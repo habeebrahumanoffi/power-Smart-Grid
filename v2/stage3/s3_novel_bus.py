@@ -30,16 +30,20 @@ POP = ROOT / "reports" / "v2_population"
 OUT = ROOT / "reports" / "v2_stage3"
 import argparse
 _ap = argparse.ArgumentParser()
-_ap.add_argument("--version", default="v1", choices=["v1", "v2"])
+_ap.add_argument("--version", default="v1", choices=["v1", "v2", "v3"])
 _A = _ap.parse_args()
 if _A.version == "v1":   # PREREG_D3_NOVEL_BUS.md (9d20807)
     DEV = range(1, 7)
     SETS = {"semi_blind_7_10": range(7, 11), "blind_11_15": range(11, 16)}
     FP_MAX_COUNT, FP_MAX_RATE, TAG, GRIDS = 1, None, "", ["ieee14", "ieee39", "ieee118"]
-else:                    # PREREG_D3_NOVEL_BUS_V2.md (de6298a): 15-model reference, blind seeds 16-25, FP rate <= 0.1
+elif _A.version == "v2":  # PREREG_D3_NOVEL_BUS_V2.md (de6298a): 15-model reference, blind seeds 16-25, FP rate <= 0.1
     DEV = range(1, 16)
     SETS = {"blind_16_25": range(16, 26)}
     FP_MAX_COUNT, FP_MAX_RATE, TAG, GRIDS = None, 0.1, "_v2", ["ieee14", "ieee39"]
+else:                    # PREREG_D3_NOVEL_BUS_V3_IEEE118.md: 10-model IEEE118 reference, blind seeds 11-20, FP rate <= 0.1
+    DEV = range(1, 11)
+    SETS = {"blind_11_20": range(11, 21)}
+    FP_MAX_COUNT, FP_MAX_RATE, TAG, GRIDS = None, 0.1, "_v3", ["ieee118"]
 
 
 def wilson(k, n, z=1.96):
@@ -97,11 +101,11 @@ def main():
                 ok_fp = (fp <= FP_MAX_COUNT) if FP_MAX_COUNT is not None else (fpr <= FP_MAX_RATE)
                 res["lead_confirmed"] = bool(det >= 0.8 and ok_fp)
             results[grid][name] = res
-    if _A.version == "v2":   # secondary, descriptive: growth of the clean reference set with its size
+    if _A.version in ("v2", "v3"):   # secondary, descriptive: growth of the clean reference set with its size
         for grid, d in df.groupby("grid"):
             cl = d[(d.variant == "clean") & d.seed.isin(DEV)].sort_values("seed")
             results[grid]["reference_size_curve"] = {k: len(set().union(*[set(t) for t in cl.top5.iloc[:k]]))
-                                                     for k in (3, 6, 9, 12, 15)}
+                                                     for k in (3, 6, 9, 12, 15) if k <= len(cl)}
     json.dump(results, open(OUT / f"novel_bus_results{TAG}.json", "w"), indent=2)
     print(json.dumps(results, indent=1))
 
