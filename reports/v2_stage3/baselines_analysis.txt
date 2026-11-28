@@ -1,0 +1,80 @@
+AUROC (all 10 seeds), PhysBDD scores and model-side baselines:
+score                           d1_mean  d1_p95  d2_mean  d3_mean  ks_ref  flag_ref  d5_resid_change  nc_anomaly_index  ac_silhouette  ss_energy_ratio  strip_p95
+grid    contrast                                                                                                                                                 
+ieee118 any_attack_vs_clean        0.51    0.43     0.70     0.85    0.50      0.44             0.50              0.94           0.02             0.00       0.00
+        attempted_vs_clean         0.64    0.57     0.69     1.00    0.51      0.54             0.67              0.98           0.02             0.00       0.00
+        effective_vs_attempted     0.18    0.19     0.55     0.10    0.45      0.28             0.15              0.11           0.46             0.44       0.80
+        effective_vs_clean         0.38    0.29     0.72     0.70    0.50      0.34             0.33              0.89           0.02             0.00       0.00
+ieee14  any_attack_vs_clean        1.00    1.00     0.94     1.00    1.00      1.00             1.00              0.22           0.98             0.99       0.00
+        effective_vs_clean         1.00    1.00     0.94     1.00    1.00      1.00             1.00              0.22           0.98             0.99       0.00
+ieee39  any_attack_vs_clean        0.78    0.72     0.47     0.71    0.62      0.70             0.90              0.29           0.05             0.08       0.00
+        attempted_vs_clean         0.84    0.84     0.52     0.80    0.85      0.81             1.00              0.30           0.00             0.01       0.00
+        effective_vs_attempted     0.26    0.33     0.44     0.19    0.23      0.33             0.09              0.54           0.78             0.80       0.81
+        effective_vs_clean         0.73    0.65     0.43     0.65    0.48      0.63             0.82              0.28           0.09             0.12       0.00
+
+Primary pre-specified test (D1 mean vs Neural Cleanse AI, any attack vs clean; DeLong, Holm over 3 grids):
+{
+ "ieee118": {
+  "auc_a": 0.51,
+  "auc_b": 0.935,
+  "diff": -0.425,
+  "se_diff": 0.1161,
+  "z": -3.6616,
+  "p_two_sided": 0.0003
+ },
+ "ieee14": {
+  "auc_a": 1.0,
+  "auc_b": 0.22,
+  "diff": 0.78,
+  "se_diff": 0.1208,
+  "z": 6.4596,
+  "p_two_sided": 0.0
+ },
+ "ieee39": {
+  "auc_a": 0.775,
+  "auc_b": 0.29,
+  "diff": 0.485,
+  "se_diff": 0.1469,
+  "z": 3.3025,
+  "p_two_sided": 0.001
+ }
+}
+{
+ "ieee118": {
+  "p_raw": 0.00025065809330349076,
+  "p_holm": 0.0005013161866069815,
+  "reject_at_0.05": true
+ },
+ "ieee14": {
+  "p_raw": 1.0498246716394988e-10,
+  "p_holm": 3.1494740149184963e-10,
+  "reject_at_0.05": true
+ },
+ "ieee39": {
+  "p_raw": 0.0009581551252597631,
+  "p_holm": 0.0009581551252597631,
+  "reject_at_0.05": true
+ }
+}
+
+Best PhysBDD vs best baseline per grid x contrast (paired bootstrap CI of the AUROC difference):
+   grid               contrast    best_physbdd  auroc_physbdd    best_baseline  auroc_baseline   diff  diff_ci_lo  diff_ci_hi
+ieee118    any_attack_vs_clean         d3_mean          0.850 nc_anomaly_index           0.935 -0.085      -0.255       0.074
+ieee118     attempted_vs_clean         d3_mean          1.000 nc_anomaly_index           0.980  0.020       0.000       0.088
+ieee118 effective_vs_attempted         d2_mean          0.550        strip_p95           0.800 -0.250      -0.583       0.088
+ieee118     effective_vs_clean         d2_mean          0.720 nc_anomaly_index           0.890 -0.170      -0.458       0.101
+ ieee14    any_attack_vs_clean        flag_ref          1.000  ss_energy_ratio           0.985  0.015       0.000       0.057
+ ieee14     effective_vs_clean        flag_ref          1.000  ss_energy_ratio           0.985  0.015       0.000       0.057
+ ieee39    any_attack_vs_clean d5_resid_change          0.895 nc_anomaly_index           0.290  0.605       0.368       0.810
+ ieee39     attempted_vs_clean d5_resid_change          1.000 nc_anomaly_index           0.300  0.700       0.390       0.935
+ ieee39 effective_vs_attempted         d2_mean          0.438        strip_p95           0.812 -0.375      -0.737       0.042
+ ieee39     effective_vs_clean d5_resid_change          0.825 nc_anomaly_index           0.283  0.542       0.248       0.802
+
+Neural Cleanse target-bus rank (localisation check, uses ground truth):
+                   mean  min   max
+grid    label                     
+ieee118 attempted   1.0  1.0   1.0
+        effective   1.0  1.0   1.0
+ieee14  effective   2.8  1.0   4.0
+ieee39  attempted   6.9  4.0  10.0
+        effective  14.1  4.0  18.0

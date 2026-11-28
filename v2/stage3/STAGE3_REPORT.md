@@ -43,9 +43,41 @@ Outputs: `reports/v2_stage3/model_scores.csv`, `auroc.csv`, `certificate.csv`, `
 
 With 6 clean development models the 95th and 99th percentiles collapse onto the largest value (q95 ≈ q99), so there is no SUSPICIOUS band and the false-POISONED rate cannot be set anywhere near the guide's ≤ 1 per 100. **Objective 8 is not met**: the certificate works only where the attack is visible (IEEE14).
 
+## Model-side baselines on the population (objective 5) — added 2026-11-28
+
+Code: `s3_baselines.py` (Stage 1.2 implementations reused unchanged). Outputs: `baseline_scores.csv`, `auroc_with_baselines.csv`,
+`physbdd_vs_baselines.csv`, `objective5_primary.json`, `baselines_analysis.txt`. Orientations are each method's standard one, fixed in advance.
+
+**Primary pre-specified test** — D1 mean residual vs Neural Cleanse anomaly index, any attack vs clean, all 10 seeds, DeLong, Holm over 3 grids:
+
+| Grid | D1 | Neural Cleanse | Difference | Holm p |
+|---|---|---|---|---|
+| IEEE14 | 1.00 | 0.22 | +0.78 | < 0.001 |
+| IEEE39 | 0.78 | 0.29 | +0.49 | 0.001 |
+| IEEE118 | 0.51 | **0.94** | −0.43 | < 0.001 |
+
+PhysBDD's primary signal beats the standard baseline on IEEE14 and IEEE39 and **loses significantly on IEEE118**.
+
+**Best of each family** (selected on the same data, so optimistic for both; paired-bootstrap 95% CI of the AUROC difference):
+
+| Grid | Best PhysBDD | Best baseline | Difference (CI) |
+|---|---|---|---|
+| IEEE14 | flagged rate 1.00 | spectral energy 0.98 | +0.02 (0.00 to 0.06) |
+| IEEE39 | D5 trajectory 0.90 | Neural Cleanse 0.29 | **+0.61 (0.37 to 0.81)** |
+| IEEE118 | D3 0.85 | Neural Cleanse 0.94 | −0.09 (−0.26 to 0.07) |
+
+Further findings:
+- **The activation-based baselines separate attacked from clean models almost perfectly, but in the opposite direction to their standard orientation**: activation-clustering silhouette 0.02 / 0.05, spectral energy 0.00 / 0.08 and STRIP 0.00 / 0.00 on IEEE118 / IEEE39 (attacked models have *less* clustered, *less* spectrally concentrated activations). On IEEE14 AC and spectral work in the standard direction (0.98). These inverted separations are post hoc and not claimed as detection, but they show model-side statistics carry at least as much information as PhysBDD's on IEEE39/118. Like the PhysBDD scores, they track "a scaled malicious client was present", not the backdoor itself.
+- **STRIP is the only score that tracks attack success rather than strength**: effective vs attempted 0.81 (CI 0.58–0.98) on IEEE39 and 0.80 (0.57–0.96) on IEEE118, in its standard orientation. Every PhysBDD score is below 0.55 on that contrast.
+- **Localization (objective 7).** Neural Cleanse ranks the true target bus **1st of 118 in 20 of 20 attacked IEEE118 models** (clean models: rank 31–47), but 4th–18th of 39 on IEEE39 and 1st–4th on IEEE14. PhysBDD's D3 top-5 buses contain the target bus in **20/20 attacked IEEE118 models, 19/20 IEEE39, 20/20 IEEE14, and 0/30 clean models**, but never at rank 1 on IEEE39/118 (so a single-bus IoU is 0.2, below the 0.7 target). The two methods are complementary: Neural Cleanse pin-points the bus on IEEE118 only; D3 narrows it to 5 buses on every grid.
+- Lead, not tested: because the target bus enters D3's top-5 in every attacked model and no clean one, "does this model's top-5 contain a bus the clean population never ranks there" is a candidate label-free detector. It would need to be defined and evaluated on held-out seeds before any claim.
+
+**Objective 5 verdict: not met.** PhysBDD beats the standard baseline on IEEE14 and IEEE39 (by a wide margin on IEEE39, via the training trajectory) but loses on IEEE118, and model-side activation statistics carry comparable information.
+
 ## What this changes
 
-- Objective 5 (PhysBDD beats baselines, model level with CI): **still not decidable** — the model-side baselines (Neural Cleanse, activation clustering, spectral signatures, STRIP-proper) have not been scored on the population yet.
+- Objective 5 (PhysBDD beats baselines, model level with CI): **not met** — wins on IEEE14/39, loses to Neural Cleanse on IEEE118 (section above).
+- Objective 7 (localization): **partial** — D3 top-5 contains the target bus in 59/60 attacked models and 0/30 clean; Neural Cleanse finds it at rank 1 on IEEE118 (20/20) only; single-bus IoU > 0.7 not reached by PhysBDD.
 - Objective 6 (fusion beats components): **not met** (mixed; loses on IEEE39).
 - Objective 8 (usable certificate): **not met** on IEEE39/118; on IEEE14 8/8 detection with 1/4 false POISONED.
 - New, robust across seeds: detection follows attack magnitude rather than success; on IEEE118 only a bus-localized score survives; on IEEE39 the training trajectory (needs the server to keep round snapshots) beats any single-snapshot score.
@@ -53,5 +85,5 @@ With 6 clean development models the 95th and 99th percentiles collapse onto the 
 ## Not done in this pass
 
 - D4-v2 (scale sweep vs an early snapshot): needs a decision on how to define the physics residual off the data manifold, where no true state exists.
-- Model-side baselines on the population (objective 5), E3/E4 operating point on high-load legitimate samples, and a larger clean population for certificate thresholds (≥ 30 clean per grid in the guide; 10 here).
+- E3/E4 operating point on high-load legitimate samples, and a larger clean population for certificate thresholds (≥ 30 clean per grid in the guide; 10 here).
 - Kaggle: a self-contained 288 MB bundle and a runner cell were prepared (`kaggle_stage3_runner.py`; bundle in `reports/v2_stage3/kaggle_bundle/`, git-ignored). The browser route to upload it was blocked by Chrome's local-network protection, and the run was done locally instead; results are the same code on the same files.

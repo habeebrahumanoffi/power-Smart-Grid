@@ -1,0 +1,11 @@
+grid,contrast,best_physbdd,auroc_physbdd,best_baseline,auroc_baseline,diff,diff_ci_lo,diff_ci_hi
+ieee118,any_attack_vs_clean,d3_mean,0.85,nc_anomaly_index,0.935,-0.08500000000000008,-0.2547155365769497,0.07386889730639727
+ieee118,attempted_vs_clean,d3_mean,1.0,nc_anomaly_index,0.98,0.020000000000000018,0.0,0.08791208791208793
+ieee118,effective_vs_attempted,d2_mean,0.5499999999999999,strip_p95,0.8,-0.2500000000000001,-0.5833964646464646,0.08791208791208788
+ieee118,effective_vs_clean,d2_mean,0.72,nc_anomaly_index,0.89,-0.17000000000000004,-0.45833333333333337,0.10108901515151471
+ieee14,any_attack_vs_clean,flag_ref,1.0,ss_energy_ratio,0.9850000000000001,0.014999999999999902,0.0,0.0574162679425837
+ieee14,effective_vs_clean,flag_ref,1.0,ss_energy_ratio,0.9850000000000001,0.014999999999999902,0.0,0.0574162679425837
+ieee39,any_attack_vs_clean,d5_resid_change,0.895,nc_anomaly_index,0.29,0.605,0.3680555555555557,0.8100046296296296
+ieee39,attempted_vs_clean,d5_resid_change,1.0,nc_anomaly_index,0.3,0.7,0.389592352092352,0.935064935064935
+ieee39,effective_vs_attempted,d2_mean,0.4375,strip_p95,0.8125,-0.375,-0.7373737373737373,0.04179687499999936
+ieee39,effective_vs_clean,d5_resid_change,0.825,nc_anomaly_index,0.2833333333333333,0.5416666666666666,0.24785714285714286,0.8020833333333334

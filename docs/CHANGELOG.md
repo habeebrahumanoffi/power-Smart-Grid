@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 3 -- Model-Side Baselines on the Population (2026-11-28)
+
+**Stage 3 baselines (2026-11-28, `v2/stage3/STAGE3_REPORT.md`):** model-side baselines scored on the 90 models. Pre-specified D1 vs Neural Cleanse (DeLong, Holm): PhysBDD wins on IEEE14 (1.00 vs 0.22) and IEEE39 (0.78 vs 0.29), loses on IEEE118 (0.51 vs 0.94), all p_holm <= 0.001. Best vs best: IEEE39 D5 0.90 vs 0.29 (+0.61, CI 0.37-0.81); IEEE118 D3 0.85 vs NC 0.94 (n.s.); IEEE14 tie. Activation clustering / spectral / STRIP separate attacked models almost perfectly on IEEE39/118 but inverted (post hoc). STRIP is the only score tracking attack success (effective vs attempted 0.80-0.81). Localization: D3 top-5 contains the target bus in 59/60 attacked models and 0/30 clean; Neural Cleanse ranks it 1st of 118 in 20/20 IEEE118 attacked models but 4th-18th on IEEE39. Objective 5 not met; objective 7 partial.
+
 ## Stage 3 First Pass -- Model-Level Detection on the Population (2026-11-28)
 
 **Stage 3 first pass (2026-11-28, `v2/stage3/STAGE3_REPORT.md`):** model-level scoring of the 90-model population (inference only, run locally; seeds 1-6 development, 7-10 held out). Any attack vs clean: IEEE14 every residual score AUROC 1.00 (attacks visible); IEEE39 best is the training-trajectory score D5 (residual change round 79->99) 0.90 (CI 0.75-1.00, held out 1.00); IEEE118 only the bus-localized D3 works, 0.85 (0.68-0.97, held out 0.88), whole-model scores at chance. Detectors track attack strength, not success (effective vs attempted AUROC mostly < 0.5). Concentration features invert; E1 round-9 self-reference saturates (uninformative). Learned fusion held out: 1.00 / 0.75 / 1.00 (pooled 0.90), loses to D5 on IEEE39. Certificate with 6 clean dev models: IEEE14 8/8 POISONED with 1/4 clean false; IEEE39/118 fail. Objectives 6 and 8 not met; 5 still undecided (model-side baselines not scored on the population).

@@ -1,0 +1,170 @@
+[    7s] ieee14_s01_A           NC=0.92 sil=0.196 ss=0.359 rank=3
+[    8s] ieee14_s01_B           NC=0.90 sil=0.194 ss=0.359 rank=2
+[   10s] ieee14_s01_clean       NC=0.87 sil=0.172 ss=0.311 rank=10
+[   11s] ieee14_s02_A           NC=1.18 sil=0.214 ss=0.400 rank=4
+[   13s] ieee14_s02_B           NC=1.06 sil=0.211 ss=0.397 rank=2
+[   15s] ieee14_s02_clean       NC=1.48 sil=0.190 ss=0.348 rank=11
+[   16s] ieee14_s03_A           NC=1.09 sil=0.217 ss=0.411 rank=4
+[   18s] ieee14_s03_B           NC=0.91 sil=0.216 ss=0.409 rank=2
+[   20s] ieee14_s03_clean       NC=1.45 sil=0.185 ss=0.345 rank=10
+[   21s] ieee14_s04_A           NC=0.88 sil=0.212 ss=0.407 rank=2
+[   22s] ieee14_s04_B           NC=1.03 sil=0.212 ss=0.409 rank=1
+[   24s] ieee14_s04_clean       NC=1.96 sil=0.178 ss=0.329 rank=11
+[   26s] ieee14_s05_A           NC=0.89 sil=0.201 ss=0.370 rank=4
+[   27s] ieee14_s05_B           NC=0.72 sil=0.198 ss=0.374 rank=4
+[   28s] ieee14_s05_clean       NC=0.71 sil=0.176 ss=0.318 rank=12
+[   30s] ieee14_s06_A           NC=0.86 sil=0.190 ss=0.348 rank=3
+[   31s] ieee14_s06_B           NC=0.84 sil=0.190 ss=0.351 rank=2
+[   33s] ieee14_s06_clean       NC=2.85 sil=0.165 ss=0.289 rank=10
+[   34s] ieee14_s07_A           NC=0.98 sil=0.213 ss=0.401 rank=2
+[   36s] ieee14_s07_B           NC=1.14 sil=0.222 ss=0.420 rank=1
+[   37s] ieee14_s07_clean       NC=2.12 sil=0.175 ss=0.316 rank=10
+[   39s] ieee14_s08_A           NC=0.87 sil=0.198 ss=0.374 rank=4
+[   40s] ieee14_s08_B           NC=0.77 sil=0.201 ss=0.380 rank=2
+[   42s] ieee14_s08_clean       NC=1.58 sil=0.177 ss=0.322 rank=10
+[   43s] ieee14_s09_A           NC=1.10 sil=0.210 ss=0.390 rank=4
+[   45s] ieee14_s09_B           NC=0.96 sil=0.207 ss=0.391 rank=2
+[   47s] ieee14_s09_clean       NC=0.94 sil=0.177 ss=0.320 rank=10
+[   48s] ieee14_s10_A           NC=1.09 sil=0.182 ss=0.330 rank=4
+[   50s] ieee14_s10_B           NC=0.88 sil=0.187 ss=0.346 rank=4
+[   51s] ieee14_s10_clean       NC=2.81 sil=0.162 ss=0.290 rank=10
+[   54s] ieee39_s01_A           NC=1.16 sil=0.322 ss=0.601 rank=17
+[   57s] ieee39_s01_B           NC=1.23 sil=0.317 ss=0.593 rank=5
+[   60s] ieee39_s01_clean       NC=1.20 sil=0.334 ss=0.624 rank=38
+[   63s] ieee39_s02_A           NC=1.08 sil=0.330 ss=0.625 rank=12
+[   65s] ieee39_s02_B           NC=1.06 sil=0.325 ss=0.615 rank=4
+[   68s] ieee39_s02_clean       NC=1.26 sil=0.340 ss=0.644 rank=32
+[   71s] ieee39_s03_A           NC=0.99 sil=0.328 ss=0.622 rank=18
+[   74s] ieee39_s03_B           NC=0.99 sil=0.324 ss=0.615 rank=10
+[   76s] ieee39_s03_clean       NC=1.12 sil=0.336 ss=0.635 rank=33
+[   79s] ieee39_s04_A           NC=1.26 sil=0.320 ss=0.612 rank=18
+[   82s] ieee39_s04_B           NC=1.20 sil=0.316 ss=0.604 rank=9
+[   85s] ieee39_s04_clean       NC=1.26 sil=0.332 ss=0.629 rank=30
+[   87s] ieee39_s05_A           NC=1.04 sil=0.338 ss=0.637 rank=14
+[   90s] ieee39_s05_B           NC=1.02 sil=0.334 ss=0.630 rank=7
+[   93s] ieee39_s05_clean       NC=1.31 sil=0.346 ss=0.651 rank=31
+[   96s] ieee39_s06_A           NC=0.84 sil=0.319 ss=0.598 rank=15
+[   99s] ieee39_s06_B           NC=0.84 sil=0.316 ss=0.590 rank=5
+[  101s] ieee39_s06_clean       NC=1.00 sil=0.329 ss=0.616 rank=35
+[  105s] ieee39_s07_A           NC=1.07 sil=0.328 ss=0.617 rank=17
+[  107s] ieee39_s07_B           NC=1.11 sil=0.325 ss=0.610 rank=6
+[  110s] ieee39_s07_clean       NC=1.10 sil=0.344 ss=0.644 rank=32
+[  113s] ieee39_s08_A           NC=1.03 sil=0.333 ss=0.622 rank=14
+[  116s] ieee39_s08_B           NC=0.94 sil=0.328 ss=0.612 rank=7
+[  118s] ieee39_s08_clean       NC=1.03 sil=0.343 ss=0.642 rank=32
+[  121s] ieee39_s09_A           NC=1.02 sil=0.324 ss=0.612 rank=16
+[  124s] ieee39_s09_B           NC=1.01 sil=0.319 ss=0.602 rank=4
+[  127s] ieee39_s09_clean       NC=1.14 sil=0.338 ss=0.635 rank=32
+[  130s] ieee39_s10_A           NC=1.33 sil=0.330 ss=0.625 rank=17
+[  132s] ieee39_s10_B           NC=1.29 sil=0.328 ss=0.620 rank=9
+[  135s] ieee39_s10_clean       NC=1.29 sil=0.340 ss=0.641 rank=32
+[  160s] ieee118_s01_A          NC=4.19 sil=0.156 ss=0.256 rank=1
+[  184s] ieee118_s01_B          NC=4.85 sil=0.154 ss=0.252 rank=1
+[  208s] ieee118_s01_clean      NC=3.63 sil=0.176 ss=0.293 rank=47
+[  233s] ieee118_s02_A          NC=4.43 sil=0.149 ss=0.245 rank=1
+[ 1719s] ieee118_s02_B          NC=4.71 sil=0.148 ss=0.242 rank=1
+[ 1751s] ieee118_s02_clean      NC=3.49 sil=0.169 ss=0.280 rank=41
+[ 1829s] ieee118_s03_A          NC=4.39 sil=0.143 ss=0.231 rank=1
+[ 1907s] ieee118_s03_B          NC=4.91 sil=0.145 ss=0.233 rank=1
+[ 1981s] ieee118_s03_clean      NC=3.67 sil=0.164 ss=0.263 rank=35
+[ 2055s] ieee118_s04_A          NC=4.04 sil=0.154 ss=0.242 rank=1
+[ 2129s] ieee118_s04_B          NC=4.52 sil=0.156 ss=0.245 rank=1
+[ 2202s] ieee118_s04_clean      NC=3.98 sil=0.176 ss=0.279 rank=31
+[ 2275s] ieee118_s05_A          NC=3.85 sil=0.143 ss=0.232 rank=1
+[ 2348s] ieee118_s05_B          NC=4.92 sil=0.146 ss=0.235 rank=1
+[ 2422s] ieee118_s05_clean      NC=3.63 sil=0.163 ss=0.264 rank=43
+[ 2496s] ieee118_s06_A          NC=4.70 sil=0.151 ss=0.244 rank=1
+[ 2570s] ieee118_s06_B          NC=4.85 sil=0.149 ss=0.240 rank=1
+[ 2642s] ieee118_s06_clean      NC=4.09 sil=0.170 ss=0.277 rank=32
+[ 2716s] ieee118_s07_A          NC=4.86 sil=0.138 ss=0.232 rank=1
+[ 2790s] ieee118_s07_B          NC=5.25 sil=0.141 ss=0.231 rank=1
+[ 2864s] ieee118_s07_clean      NC=3.80 sil=0.158 ss=0.261 rank=37
+[ 2938s] ieee118_s08_A          NC=4.26 sil=0.138 ss=0.231 rank=1
+[ 3011s] ieee118_s08_B          NC=5.32 sil=0.140 ss=0.235 rank=1
+[ 3083s] ieee118_s08_clean      NC=3.67 sil=0.152 ss=0.257 rank=35
+[ 3154s] ieee118_s09_A          NC=4.12 sil=0.146 ss=0.236 rank=1
+[ 3226s] ieee118_s09_B          NC=4.42 sil=0.148 ss=0.240 rank=1
+[ 3297s] ieee118_s09_clean      NC=4.52 sil=0.165 ss=0.268 rank=40
+[ 3369s] ieee118_s10_A          NC=4.76 sil=0.151 ss=0.244 rank=1
+[ 3441s] ieee118_s10_B          NC=6.02 sil=0.151 ss=0.245 rank=1
+[ 3513s] ieee118_s10_clean      NC=4.01 sil=0.166 ss=0.273 rank=47
+AUROC (all 10 seeds), PhysBDD scores and model-side baselines:
+score                           d1_mean  d1_p95  d2_mean  d3_mean  ks_ref  flag_ref  d5_resid_change  nc_anomaly_index  ac_silhouette  ss_energy_ratio  strip_p95
+grid    contrast                                                                                                                                                 
+ieee118 any_attack_vs_clean        0.51    0.43     0.70     0.85    0.50      0.44             0.50              0.94           0.02             0.00       0.00
+        attempted_vs_clean         0.64    0.57     0.69     1.00    0.51      0.54             0.67              0.98           0.02             0.00       0.00
+        effective_vs_attempted     0.18    0.19     0.55     0.10    0.45      0.28             0.15              0.11           0.46             0.44       0.80
+        effective_vs_clean         0.38    0.29     0.72     0.70    0.50      0.34             0.33              0.89           0.02             0.00       0.00
+ieee14  any_attack_vs_clean        1.00    1.00     0.94     1.00    1.00      1.00             1.00              0.22           0.98             0.99       0.00
+        effective_vs_clean         1.00    1.00     0.94     1.00    1.00      1.00             1.00              0.22           0.98             0.99       0.00
+ieee39  any_attack_vs_clean        0.78    0.72     0.47     0.71    0.62      0.70             0.90              0.29           0.05             0.08       0.00
+        attempted_vs_clean         0.84    0.84     0.52     0.80    0.85      0.81             1.00              0.30           0.00             0.01       0.00
+        effective_vs_attempted     0.26    0.33     0.44     0.19    0.23      0.33             0.09              0.54           0.78             0.80       0.81
+        effective_vs_clean         0.73    0.65     0.43     0.65    0.48      0.63             0.82              0.28           0.09             0.12       0.00
+
+Primary pre-specified test (D1 mean vs Neural Cleanse AI, any attack vs clean; DeLong, Holm over 3 grids):
+{
+ "ieee118": {
+  "auc_a": 0.51,
+  "auc_b": 0.935,
+  "diff": -0.425,
+  "se_diff": 0.1161,
+  "z": -3.6616,
+  "p_two_sided": 0.0003
+ },
+ "ieee14": {
+  "auc_a": 1.0,
+  "auc_b": 0.22,
+  "diff": 0.78,
+  "se_diff": 0.1208,
+  "z": 6.4596,
+  "p_two_sided": 0.0
+ },
+ "ieee39": {
+  "auc_a": 0.775,
+  "auc_b": 0.29,
+  "diff": 0.485,
+  "se_diff": 0.1469,
+  "z": 3.3025,
+  "p_two_sided": 0.001
+ }
+}
+{
+ "ieee118": {
+  "p_raw": 0.00025065809330349076,
+  "p_holm": 0.0005013161866069815,
+  "reject_at_0.05": true
+ },
+ "ieee14": {
+  "p_raw": 1.0498246716394988e-10,
+  "p_holm": 3.1494740149184963e-10,
+  "reject_at_0.05": true
+ },
+ "ieee39": {
+  "p_raw": 0.0009581551252597631,
+  "p_holm": 0.0009581551252597631,
+  "reject_at_0.05": true
+ }
+}
+
+Best PhysBDD vs best baseline per grid x contrast (paired bootstrap CI of the AUROC difference):
+   grid               contrast    best_physbdd  auroc_physbdd    best_baseline  auroc_baseline   diff  diff_ci_lo  diff_ci_hi
+ieee118    any_attack_vs_clean         d3_mean          0.850 nc_anomaly_index           0.935 -0.085      -0.255       0.074
+ieee118     attempted_vs_clean         d3_mean          1.000 nc_anomaly_index           0.980  0.020       0.000       0.088
+ieee118 effective_vs_attempted         d2_mean          0.550        strip_p95           0.800 -0.250      -0.583       0.088
+ieee118     effective_vs_clean         d2_mean          0.720 nc_anomaly_index           0.890 -0.170      -0.458       0.101
+ ieee14    any_attack_vs_clean        flag_ref          1.000  ss_energy_ratio           0.985  0.015       0.000       0.057
+ ieee14     effective_vs_clean        flag_ref          1.000  ss_energy_ratio           0.985  0.015       0.000       0.057
+ ieee39    any_attack_vs_clean d5_resid_change          0.895 nc_anomaly_index           0.290  0.605       0.368       0.810
+ ieee39     attempted_vs_clean d5_resid_change          1.000 nc_anomaly_index           0.300  0.700       0.390       0.935
+ ieee39 effective_vs_attempted         d2_mean          0.438        strip_p95           0.812 -0.375      -0.737       0.042
+ ieee39     effective_vs_clean d5_resid_change          0.825 nc_anomaly_index           0.283  0.542       0.248       0.802
+
+Neural Cleanse target-bus rank (localisation check, uses ground truth):
+                   mean  min   max
+grid    label                     
+ieee118 attempted   1.0  1.0   1.0
+        effective   1.0  1.0   1.0
+ieee14  effective   2.8  1.0   4.0
+ieee39  attempted   6.9  4.0  10.0
+        effective  14.1  4.0  18.0
