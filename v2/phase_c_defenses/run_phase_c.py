@@ -51,6 +51,8 @@ from physbdd.pfis import WEIGHTS as PFIS_V1_WEIGHTS  # noqa: E402
 from experiments.phase_b_core.run_late_attack import _score_detectors  # noqa: E402
 from defenses import trimmed_mean, multi_krum  # noqa: E402 (Stage 2, unmodified)
 from defenses_v2 import krum, coordinate_median, norm_clip_noise  # noqa: E402 (new)
+sys.path.insert(0, str(ROOT / "v2" / "stage4"))
+from defenses_stage4 import flame, FoolsGold  # noqa: E402 (Stage 4; opt-in via --defense, not in DEFENSES / --all)
 from soft_target_attack import SoftTargetAttack, soft_target_attained  # noqa: E402
 from attack_variants import honest_update_norms, median  # noqa: E402
 
@@ -77,6 +79,8 @@ GRID_ATTACK = {
     "ieee118": {"offset": 0.03, "self_project": False},
 }
 DEFENSES = ["trimmed_mean", "multi_krum", "krum", "coordinate_median", "norm_clip_noise"]
+STAGE4_DEFENSES = ["flame", "foolsgold"]   # Stage 4 additions; run only when named explicitly
+_FOOLSGOLD = None   # per-run FoolsGold state, reset in run_one
 
 assert PFIS_V1_WEIGHTS == {"D1": 0.35, "D2": 0.20, "D3": 0.25, "D4": 0.20}
 
@@ -101,6 +105,12 @@ def aggregate(defense: str, client_states: list, sample_counts: list, broadcast_
         return coordinate_median(client_states, sample_counts), None
     if defense == "norm_clip_noise":
         return norm_clip_noise(client_states, sample_counts, broadcast_state), None
+    if defense == "flame":
+        new_state, admitted, _ = flame(client_states, sample_counts, broadcast_state)
+        return new_state, admitted
+    if defense == "foolsgold":
+        new_state, weights = _FOOLSGOLD(client_states, sample_counts, broadcast_state)
+        return new_state, [i for i, w in enumerate(weights) if w > 0]
     raise ValueError(defense)
 
 
@@ -119,6 +129,8 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
 
     torch.manual_seed(SEED)
     np.random.seed(SEED)
+    global _FOOLSGOLD
+    _FOOLSGOLD = FoolsGold() if defense == "foolsgold" else None
 
     atk_spec = {**GRID_ATTACK[grid], **(attack_override or {})}
     SoftTargetAttack.offset = atk_spec["offset"]
@@ -301,7 +313,7 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--grid", choices=list(GRID_ATTACK.keys()))
     g.add_argument("--all", action="store_true")
-    ap.add_argument("--defense", choices=DEFENSES + ["fedavg"])
+    ap.add_argument("--defense", choices=DEFENSES + ["fedavg"] + STAGE4_DEFENSES)
     ap.add_argument("--f-byzantine", type=int, default=None, help="override the assumed number of Byzantine clients f (needs --tag)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--offset", type=float, default=None, help="override the attack offset (needs --tag)")

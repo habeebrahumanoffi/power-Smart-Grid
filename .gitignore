@@ -6,3 +6,4 @@ v2/stage2/checkpoints/**/round*.pt
 v2/stage2/checkpoints/**/resume.pt*
 reports/v2_stage3/kaggle_bundle/
 reports/v2_stage3/_test/
+reports/v2_population/locks/
