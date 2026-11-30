@@ -107,13 +107,13 @@ Fusion (L1 logistic, train seeds 1-6, test seeds 7-10, any attack vs clean):
    "d1_mean": 0.0,
    "d1_p95": 0.0,
    "d2_mean": 0.0,
-   "d3_mean": 1.1428,
+   "d3_mean": 1.1431,
    "gini_mean": 0.0,
-   "cpart_mean": -1.279,
+   "cpart_mean": -1.2785,
    "ks_ref": 0.0,
-   "flag_ref": -0.1722,
+   "flag_ref": -0.1714,
    "d5_gini_jump": -0.1361,
-   "e1_ks_self": 0.2347
+   "e1_ks_self": 0.2354
   }
  },
  "ieee118": {
@@ -124,9 +124,9 @@ Fusion (L1 logistic, train seeds 1-6, test seeds 7-10, any attack vs clean):
   "coef": {
    "d1_mean": 0.0,
    "d1_p95": 0.0,
-   "d2_mean": 0.2521,
-   "d3_mean": 0.4787,
-   "gini_mean": -0.9424,
+   "d2_mean": 0.2517,
+   "d3_mean": 0.479,
+   "gini_mean": -0.9425,
    "cpart_mean": 0.0,
    "ks_ref": 0.0,
    "flag_ref": 0.0,
@@ -158,13 +158,13 @@ Fusion (L1 logistic, train seeds 1-6, test seeds 7-10, any attack vs clean):
   "test_auroc": 0.75,
   "train_auroc": 0.9722222222222223,
   "coef": {
-   "d1_mean": 0.522,
-   "d1_p95": 0.1027,
-   "d2_mean": -0.29,
+   "d1_mean": 0.5231,
+   "d1_p95": 0.1022,
+   "d2_mean": -0.2905,
    "d3_mean": 0.0,
    "gini_mean": 0.0,
-   "cpart_mean": -0.7299,
-   "ks_ref": 0.1517,
+   "cpart_mean": -0.7296,
+   "ks_ref": 0.1515,
    "flag_ref": 0.0,
    "d5_gini_jump": -0.0675,
    "e1_ks_self": 0.0

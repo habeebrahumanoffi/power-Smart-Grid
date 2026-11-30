@@ -149,7 +149,7 @@ def fusion(S):
     res = {}
     for scope, d in [("pooled", Z)] + [(g, Z[Z.grid == g]) for g in sorted(Z.grid.unique())]:
         tr, te = d[d.seed.isin(DEV)], d[d.seed.isin(TEST)]
-        clf = LogisticRegression(penalty="l1", solver="liblinear", C=1.0, max_iter=1000).fit(tr[feats], tr.y)
+        clf = LogisticRegression(penalty="l1", solver="liblinear", C=1.0, max_iter=1000, random_state=0).fit(tr[feats], tr.y)
         p = clf.decision_function(te[feats])
         res[scope] = dict(n_train=len(tr), n_test=len(te), test_auroc=float(auroc(p, te.y.values)),
                           train_auroc=float(auroc(clf.decision_function(tr[feats]), tr.y.values)),
