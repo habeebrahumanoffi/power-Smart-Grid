@@ -16,8 +16,8 @@ The full v2 program was later authorized and has since run Phases A-E plus most 
 1j. **Novel-bus lead — tested blind 2026-11-28:** partially confirmed (19/20 detected, 19/19 correct bus, but IEEE39 false positives 4/9 over seeds 7-15).
 1k. **Novel-bus v2 — CONFIRMED blind 2026-11-28** (15-model reference; 38/40 detected, 0/20 false, target named 38/38 on IEEE14/39).
 1l. **Next (decision):** IEEE118 blind test of the v2 rule (needs ~15 clean IEEE118 reference models + fresh seeds, several CPU-hours); then Stage 4 (FLAME, FoolsGold) and the adaptive attacker (Stage 5), which should target this detector.
-2. **Stage 2 — needs explicit go-ahead.** Multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
-3. Stages 3-7: model-level re-run of D/E/G4, FLAME + FoolsGold, adaptive attacker G1-G3, remaining realism (F2/F3/F5), final gate and manuscript.
+2. **Stage 2 — DONE 2026-11-27** (population; see 1g). Original plan: multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
+3. Stage 3 done (1h-1k); Stage 4 code ready 2026-11-29 (FLAME, FoolsGold; runs pending); Stages 5-7 not started: adaptive attacker G1-G3 (should target the novel-bus detector), remaining realism (F2/F3/F5), final gate and manuscript.
 
 Everything below this line is the historical post-Phase-B-Core decision point (2026-10-12 to 2026-10-17), kept for the record.
 

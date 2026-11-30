@@ -61,6 +61,8 @@ def load():
     idx = json.load(open(FEAT / "index.json"))
     rows, arrays = [], {}
     for it in idx:
+        if it["seed"] > 10:   # the Stage 3 first pass is defined on seeds 1-10; later seeds are blind-test sets
+            continue
         rid, grid = it["run_id"], it["grid"]
         a = np.load(FEAT / f"{rid}.npz")
         arrays[rid] = a

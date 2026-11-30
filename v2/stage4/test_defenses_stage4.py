@@ -67,3 +67,14 @@ for r in range(5):
     new, w = fg(states, [1] * 5, G0)
 print("FoolsGold, single attacker (no sybils): weights", np.round(w, 3), "-- attacker not singled out, as expected")
 print("ALL TESTS PASSED")
+
+# 6. Regression (2026-11-29): FLAME on real-scale updates (large float32 vectors) must not fail HDBSCAN's
+#    symmetry check. Uses the actual IEEE14 seed-42 clean checkpoint plus perturbed copies.
+ckpt = Path(__file__).resolve().parent.parent.parent / "federated" / "checkpoints" / "ieee14_global_final.pt"
+base = torch.load(ckpt, map_location="cpu")
+gen = torch.Generator().manual_seed(1)
+real_states = [{k: v.float() + 1e-3 * torch.randn(v.shape, generator=gen) for k, v in base.items()} for _ in range(5)]
+new, admitted, info = flame(real_states, [1] * 5, {k: v.float() for k, v in base.items()})
+assert len(admitted) >= 3, admitted
+print("FLAME on real-scale IEEE14 updates: ok, admitted", admitted)
+print("ALL TESTS PASSED (incl. regression)")

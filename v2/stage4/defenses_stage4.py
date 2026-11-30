@@ -51,8 +51,12 @@ def _unflatten(vec, broadcast_state, keys):
 def flame(state_dicts, sample_counts, broadcast_state, noise_lambda=0.001, seed=42):
     keys, D = _deltas(state_dicts, broadcast_state)
     n = D.shape[0]
-    Dn = D / (D.norm(dim=1, keepdim=True) + 1e-12)
-    cos_dist = (1.0 - Dn @ Dn.T).clamp(min=0.0).double().numpy()
+    # float64 and explicit symmetrisation: a float32 Gram matrix is not exactly symmetric, and HDBSCAN's
+    # precomputed metric rejects it (failed the first IEEE14 FLAME run, 2026-11-29)
+    D64 = D.double()
+    Dn = D64 / (D64.norm(dim=1, keepdim=True) + 1e-12)
+    cos_dist = (1.0 - Dn @ Dn.T).clamp(min=0.0).numpy()
+    cos_dist = 0.5 * (cos_dist + cos_dist.T)
     np.fill_diagonal(cos_dist, 0.0)
     labels = HDBSCAN(min_cluster_size=n // 2 + 1, min_samples=1, metric="precomputed",
                      allow_single_cluster=True, copy=True).fit(cos_dist).labels_

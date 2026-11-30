@@ -12,22 +12,22 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 
 | Phase | Gate | Verdict | Evaluated on |
 |---|---|---|---|
-| A Foundation | A | **PASS** | IEEE14 R² reproduced to 6 dp at seed 42; A1/A3/A5/A6 done, A2 (manifest) / A4 (YAML matrix driver) not built as general infrastructure |
+| A Foundation | A | **PASS** | IEEE14 R² reproduced to 6 dp at seed 42; A1/A3/A5/A6 done; A2/A4 built in Stage 2 as population tooling (`v2/stage2/`: manifests with seed, spec hash, git commit, thread count; `run_matrix.py`, `run_queue.py`; bit-exact branching and resume), not as a general YAML driver |
 | B Threat repair | B | **PASS on IEEE39 and IEEE118 only** (IEEE14 withdrawn) | B5 soft target at offset 0.03: ASR 0.79 / 0.57 vs clean-model 0.00. IEEE14: the B5+B3 pass sat on offsets where the clean model also scores 1.00; B5 at 0.03 fails stealth (KS 0.47) |
 | C Defense baselines | C | **FAILS** (Stage 1b) | Condition 2 (an attack surviving every defense with ASR > 0.3) is not met on any grid: B5 and B5+B3 radius x5 at 0.03 on IEEE14, and B5 on IEEE39/118, are all reduced to ASR 0.000 by all 5 defenses. Soft-target collusion (2 of 5 clients, Stage 1c) beats the f = 1 trimmed mean and Multi-Krum on IEEE14 but not Krum, median, norm clip or f = 2 trimming; still no survivor of every defense. IEEE118 collusion not run. 5/6 defenses (FLAME, FoolsGold missing); 4/4 model-side detectors scored |
 | D Detector redesign | D | **FAIL (model level, Stage 3)** | 90-model population, 10 seeds: IEEE14 trivial (1.00), IEEE39 D5 trajectory 0.90, IEEE118 only D3 0.85; detection follows attack strength not success; learned fusion mixed; D4-v2 not built |
 | E Calibration + certificate | E | **FAIL (Stage 3)** | clean-population KS certificate works only on IEEE14 (8/8, 1/4 false); IEEE39/118 fail; round-9 early-checkpoint reference saturates; 6 clean dev models too few for q95/q99 |
 | F Realism | F | **Not evaluable yet** | F1 twin built on 3 grids (IEEE14 decent, IEEE39/118 weak); F2, F4, F5 not started; F3 only for the twin |
-| G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm) except seed variance; G1, G2, G3, G5 not started |
+| G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm), seed variance now reported (Stage 2/3, 10-25 seeds per grid); pre-registered blind tests used (Stage 3); G1, G2, G3, G5 not started |
 
-### 12 objectives: 1 met, 4 partial, 7 not met
+### 12 objectives: 1 met, 5 partial, 6 not met (as of 2026-11-29)
 
 | # | Objective | Status | What is missing |
 |---|---|---|---|
 | 1 | PINN beats RF/SVR | **Met** | reconfirm on topology-aware data (optional) |
 | 2 | Federation costs little (non-IID) | **Partial** | met under IID (ΔR² ≤ 0.02); main pipeline never run non-IID |
 | 3 | Durable backdoor | **Partial: met on IEEE39 and IEEE118, now across 10 seeds (Stage 2)** | IEEE14: no effective-and-stealthy configuration (28 runs, Stage 1b; 20/20 population runs visible); IEEE118 margin thin (lift 0.43-0.64); backdoors reach only ~34-47% of the requested shift |
-| 4 | Fair baseline comparison | **Partial, closer** | FLAME, FoolsGold; the 4 model-side detectors are done: none beats D1/D3 as a model-specific signal |
+| 4 | Fair baseline comparison | **Partial, closer** | 4 model-side detectors scored on the population (Stage 3: Neural Cleanse beats PhysBDD on IEEE118); FLAME + FoolsGold implemented and unit-tested (`v2/stage4/`, 2026-11-29) but not yet run against the attacks |
 | 5 | PhysBDD beats baselines (model-level, CI) | **Not met** | Stage 3: beats Neural Cleanse on IEEE14/39 (Holm p <= 0.001; IEEE39 D5 +0.61), loses on IEEE118 (D1 0.51 vs NC 0.94); activation baselines separate IEEE39/118 inverted (post hoc) |
 | 6 | Fusion beats components | **Not met** | sample level: loses on all grids. Model level (Stage 3, held out): wins on IEEE118 (1.00 vs D3 0.88), loses on IEEE39 (0.75 vs D5 1.00), ties on IEEE14; n = 12 per grid |
 | 7 | Localization IoU > 0.7 incl. IEEE118 | **Partial; met blind on IEEE14/39 by the novel-bus rule (flagged bus = target 38/38); IEEE118 not blind-tested** | Stage 3 (60 attacked models): D3 top-5 contains the target bus in 59/60, 0/30 clean, but never rank 1 on IEEE39/118 (single-bus IoU 0.2); Neural Cleanse rank 1 in 20/20 IEEE118 models, 4-18 on IEEE39 |
