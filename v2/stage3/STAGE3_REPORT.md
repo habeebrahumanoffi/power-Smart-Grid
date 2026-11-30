@@ -123,10 +123,31 @@ Outputs: `novel_bus_scores_v2.csv`, `novel_bus_results_v2.json` (`s3_novel_bus.p
 **Verdict: the pre-registered v2 criterion is met on both grids** (blind, 60 fresh models). The novel-bus rule is now the strongest
 PhysBDD result: label-free, it detects 38/40 attacked models with 0/20 false positives and names the attacked bus every time it fires.
 
+## Novel-bus detector v3 — blind test on IEEE118 — added 2026-11-30
+
+Pre-registration: `PREREG_D3_NOVEL_BUS_V3_IEEE118.md`, committed as `2b707d6` before the 30 test models (fresh IEEE118 seeds 11–20) were
+trained. Reference = the 10 clean IEEE118 models of seeds 1–10 (a stated deviation from v2's 15, justified by an apparently saturated
+top-5 vocabulary). Criterion: detection ≥ 0.8 and false-positive rate ≤ 0.1. Output: `novel_bus_results_v3.json`, `novel_bus_scores_v3.csv`.
+
+| IEEE118, blind seeds 11–20 | Result |
+|---|---|
+| Attacked flagged | **20/20** (Wilson 0.84–1.00): 9/9 effective-stealthy, 11/11 attempted |
+| Flagged bus = true target (bus 75) | 19/20 |
+| Clean flagged (false positives) | **6/10** (Wilson 0.31–0.83) |
+| AUROC (novel weight) | 0.71 |
+| **Pre-registered criterion** | **not met** |
+
+- **Detection and localization transfer to IEEE118**: every attacked model is flagged and the attacked bus is named in 19/20.
+- **The false-positive rate fails badly**: in 6 of the 10 fresh clean models bus 115 enters the D3 top-5 (once together with bus 0); bus 115 never did in the 10 reference models. The reference vocabulary was not saturated after all, and the pre-registration's assumption was wrong.
+- **Not explained.** Diagnostics found no mechanical difference between reference and test clean models: every run used 3 threads and the same code; the number of D1-flagged samples D3 ranks on is similar (17–39 in both groups); bus 115's rank by all-sample mean residual is 19th–47th in all 20 seeds with no shift. Bus 115 appearing in 6/10 new vs 0/10 reference clean models is unlikely by chance alone (Fisher exact p ≈ 0.01). One untested possibility: the blind clean runs were resumed from saved state several times, and bit-exact resume was verified on IEEE14 only (Stage 2). A cheap IEEE118 resume-exactness check would settle that; until then the cause is open.
+
+**Verdict: not confirmed on IEEE118.** The novel-bus rule detects and localizes on all three grids, but on IEEE118 a 10-model clean reference does not
+control false positives. Combined with v2, the detector is confirmed blind on IEEE14 and IEEE39 only.
+
 ## What this changes
 
 - Objective 5 (PhysBDD beats baselines, model level with CI): **not met** — wins on IEEE14/39, loses to Neural Cleanse on IEEE118 (section above).
-- Objective 7 (localization): **partial, strengthened** — D3 top-5 contains the target bus in 59/60 attacked models and 0/30 clean; the pre-registered novel-bus rule names the true target as the flagged bus in 19/19 blind detections (IEEE14, IEEE39); Neural Cleanse finds it at rank 1 on IEEE118 (20/20) only.
+- Objective 7 (localization): **partial, strengthened (IEEE14/39 blind; IEEE118 blind detection 20/20 and target named 19/20, but false positives 6/10)** — D3 top-5 contains the target bus in 59/60 attacked models and 0/30 clean; the pre-registered novel-bus rule names the true target as the flagged bus in 19/19 blind detections (IEEE14, IEEE39); Neural Cleanse finds it at rank 1 on IEEE118 (20/20) only.
 - Objective 6 (fusion beats components): **not met** (mixed; loses on IEEE39).
 - Objective 8 (usable certificate): **not met** on IEEE39/118; on IEEE14 8/8 detection with 1/4 false POISONED.
 - New, robust across seeds: detection follows attack magnitude rather than success; on IEEE118 only a bus-localized score survives; on IEEE39 the training trajectory (needs the server to keep round snapshots) beats any single-snapshot score.

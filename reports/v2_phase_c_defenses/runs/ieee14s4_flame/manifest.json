@@ -1,0 +1,16 @@
+{
+  "run_id": "ieee14s4_flame",
+  "grid": "ieee14",
+  "defense": "flame",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "s4",
+  "n_malicious": 1,
+  "start_time": "2026-11-30T06:44:55.616448+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14s4_flame_final.pt",
+  "end_time": "2026-11-30T06:52:36.703171+00:00"
+}

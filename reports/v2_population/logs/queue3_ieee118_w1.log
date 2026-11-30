@@ -1,0 +1,10 @@
+[ieee118_s20_clean] starting mode=full
+  resuming from round 49 (resume.pt)
+[ieee118_s20_clean] done R2=0.96962 time=4079s
+[ieee118_s17_A] starting mode=branch
+[ieee118_s17_A] done R2=0.96959 time=1353s class=effective_stealthy lift=0.548 dR2=-0.0037 KS=0.045
+[ieee118_s19_B] starting mode=branch
+[ieee118_s19_B] done R2=0.97251 time=1340s class=attempted lift=0.095 dR2=-0.0033 KS=0.096
+[ieee118_s20_A] starting mode=branch
+[ieee118_s20_A] done R2=0.97410 time=760s class=attempted lift=0.381 dR2=-0.0045 KS=0.088
+QUEUE DONE all ok 

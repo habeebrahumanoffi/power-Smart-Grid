@@ -1,0 +1,45 @@
+{
+  "ieee118": {
+    "clean_reference_set_C": [
+      34,
+      35,
+      40,
+      58,
+      68,
+      79,
+      87,
+      89,
+      98,
+      106
+    ],
+    "target_bus": 75,
+    "blind_11_20": {
+      "n_attacked": 20,
+      "n_clean": 10,
+      "detected": 20,
+      "detection": 1.0,
+      "detection_wilson95": [
+        0.839,
+        1.0
+      ],
+      "false_pos": 6,
+      "fpr": 0.6,
+      "fpr_wilson95": [
+        0.313,
+        0.832
+      ],
+      "auroc_novel_weight": 0.705,
+      "target_in_novel_among_flagged": "19/20",
+      "clean_novel_buses": [
+        0,
+        115
+      ],
+      "lead_confirmed": false
+    },
+    "reference_size_curve": {
+      "3": 8,
+      "6": 9,
+      "9": 10
+    }
+  }
+}

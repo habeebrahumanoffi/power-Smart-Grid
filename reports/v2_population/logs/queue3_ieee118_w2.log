@@ -1,0 +1,12 @@
+[ieee118_s13_A] starting mode=branch
+  resuming from round 89 (resume.pt)
+[ieee118_s13_A] done R2=0.97441 time=987s class=effective_stealthy lift=0.500 dR2=-0.0044 KS=0.075
+[ieee118_s14_B] starting mode=branch
+[ieee118_s14_B] done R2=0.97247 time=1825s class=attempted lift=0.119 dR2=-0.0032 KS=0.075
+[ieee118_s15_A] starting mode=branch
+[ieee118_s15_A] done R2=0.97219 time=1265s class=effective_stealthy lift=0.524 dR2=-0.0030 KS=0.048
+[ieee118_s17_B] starting mode=branch
+[ieee118_s17_B] done R2=0.96944 time=1342s class=attempted lift=0.167 dR2=-0.0035 KS=0.077
+[ieee118_s18_B] starting mode=branch
+[ieee118_s18_B] done R2=0.97437 time=1364s class=attempted lift=0.167 dR2=-0.0029 KS=0.080
+QUEUE DONE all ok 

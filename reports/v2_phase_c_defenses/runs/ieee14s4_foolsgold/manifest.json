@@ -1,0 +1,16 @@
+{
+  "run_id": "ieee14s4_foolsgold",
+  "grid": "ieee14",
+  "defense": "foolsgold",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "s4",
+  "n_malicious": 1,
+  "start_time": "2026-11-29T11:27:46.971648+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14s4_foolsgold_final.pt",
+  "end_time": "2026-11-29T11:33:02.569349+00:00"
+}

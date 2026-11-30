@@ -1,5 +1,9 @@
 # Changelog
 
+## IEEE118 Novel-Bus Blind Test (fails) and Stage 4 Interim (2026-11-30)
+
+**Novel-bus v3 on IEEE118 + Stage 4 interim (2026-11-30):** IEEE118 blind test (prereg `2b707d6`, 30 fresh models, seeds 11-20): 20/20 attacked flagged, target named 19/20, but 6/10 clean flagged (bus 115 enters the clean top-5 in 6 new seeds, never in the 10 reference seeds; Fisher p ~ 0.01; cause not found, untested: IEEE118 resume exactness) -> criterion NOT met; the detector is blind-confirmed on IEEE14/39 only. Stage 4 (`v2/stage4/STAGE4_REPORT.md`): FLAME removes the attack on IEEE14/39 (attacker dropped 19/20 rounds) but costs IEEE39 dR2 0.050 (vs <= 0.008 for the other defenses); FoolsGold gives no protection against the single attacker (IEEE14 ASR 1.00 visible; IEEE39 ASR 0.79 stealthy, KS 0.144). Gate C still fails. IEEE118 FLAME/FoolsGold running. Population now 210 models.
+
 ## Stage 3 -- Novel-Bus Detector v2 Confirmed on a Second Blind Test (2026-11-28)
 
 **Novel-bus detector v2, blind (2026-11-28, prereg `de6298a`, `v2/stage3/STAGE3_REPORT.md`):** clean reference from 15 clean models per grid; blind test on 60 fresh models (seeds 16-25, IEEE14 + IEEE39). IEEE14: 20/20 attacked flagged, 0/10 clean; IEEE39: 18/20 flagged, 0/10 clean; flagged bus = true target 38/38. Pre-registered criterion (detection >= 0.8, FP <= 0.1) met on both grids. The v1 false positives came from an undersized reference (IEEE39 clean top-5 vocabulary saturates at 9 buses from 9 models on). The 2 misses are IEEE39 effective-and-stealthy models (14/16 of that class flagged). IEEE118 untested blind. Population now 180 models.

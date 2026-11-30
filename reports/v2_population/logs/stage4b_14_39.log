@@ -1,0 +1,13 @@
+>> C:\PINN_smartgrid\v2\phase_c_defenses\run_phase_c.py --grid ieee14 --defense flame --offset 0.03 --no-projection --tag s4
+[ieee14s4_flame] starting: defense=flame grid=ieee14 attack_offset=0.03 self_project=False
+[ieee14s4_flame] done. ASR_test_soft=0.0000 dR2=-0.00117 KS=0.2356 cert=SUSPICIOUS malicious_selected=56/100 train_time=460.1s
+PHASE C BATCH COMPLETE
+>> C:\PINN_smartgrid\v2\phase_c_defenses\run_phase_c.py --grid ieee14 --defense foolsgold --offset 0.03 --no-projection --tag s4
+[ieee14s4_foolsgold] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+>> C:\PINN_smartgrid\v2\phase_c_defenses\run_phase_c.py --grid ieee39 --defense flame
+[ieee39_flame] starting: defense=flame grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39_flame] done. ASR_test_soft=0.0000 dR2=0.04995 KS=0.8467 cert=TRUSTED malicious_selected=63/100 train_time=1893.8s
+PHASE C BATCH COMPLETE
+>> C:\PINN_smartgrid\v2\phase_c_defenses\run_phase_c.py --grid ieee39 --defense foolsgold
+STAGE4 DONE failed: [('ieee39', 'foolsgold')]
