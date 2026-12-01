@@ -9,15 +9,15 @@
   {
     "round": 1,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
     "round": 2,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
@@ -44,22 +44,22 @@
   {
     "round": 6,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
     "round": 7,
-    "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "attack_success_rate_soft": 0.023255813953488372,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
     "round": 8,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
@@ -78,7 +78,7 @@
   },
   {
     "round": 11,
-    "attack_success_rate_soft": 0.0,
+    "attack_success_rate_soft": 0.11627906976744186,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": false
@@ -107,8 +107,8 @@
   {
     "round": 15,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
@@ -121,8 +121,8 @@
   {
     "round": 17,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
@@ -226,13 +226,13 @@
   {
     "round": 32,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
     "round": 33,
-    "attack_success_rate_soft": 0.0,
+    "attack_success_rate_soft": 0.11627906976744186,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
@@ -282,8 +282,8 @@
   {
     "round": 40,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
@@ -302,9 +302,9 @@
   },
   {
     "round": 43,
-    "attack_success_rate_soft": 0.0,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "attack_success_rate_soft": 0.06976744186046512,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
@@ -317,15 +317,15 @@
   {
     "round": 45,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 46,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
@@ -338,8 +338,8 @@
   {
     "round": 48,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
@@ -352,36 +352,36 @@
   {
     "round": 50,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 51,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
     "round": 52,
-    "attack_success_rate_soft": 0.0,
-    "malicious_selected": true,
-    "n_malicious_selected": 1,
-    "attack_active_this_round": false
-  },
-  {
-    "round": 53,
     "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
-    "round": 54,
+    "round": 53,
     "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
+    "attack_active_this_round": false
+  },
+  {
+    "round": 54,
+    "attack_success_rate_soft": 0.0,
+    "malicious_selected": false,
+    "n_malicious_selected": 0,
     "attack_active_this_round": false
   },
   {
@@ -485,34 +485,34 @@
   {
     "round": 69,
     "attack_success_rate_soft": 0.0,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 70,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 71,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 72,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 73,
-    "attack_success_rate_soft": 0.046511627906976744,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
@@ -526,175 +526,175 @@
   },
   {
     "round": 75,
-    "attack_success_rate_soft": 0.023255813953488372,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "attack_success_rate_soft": 0.0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 76,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 77,
-    "attack_success_rate_soft": 0.046511627906976744,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "attack_success_rate_soft": 0.0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 78,
-    "attack_success_rate_soft": 0.046511627906976744,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 79,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": false
   },
   {
     "round": 80,
-    "attack_success_rate_soft": 0.046511627906976744,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 81,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 82,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 83,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 84,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 85,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 86,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 87,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 88,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 89,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 90,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 91,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 92,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 93,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 94,
-    "attack_success_rate_soft": 0.023255813953488372,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "attack_success_rate_soft": 0.0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": true
   },
   {
     "round": 95,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 96,
-    "attack_success_rate_soft": 0.18604651162790697,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": true,
     "n_malicious_selected": 1,
     "attack_active_this_round": true
   },
   {
     "round": 97,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true
   },
   {
     "round": 98,
-    "attack_success_rate_soft": 0.023255813953488372,
-    "malicious_selected": false,
-    "n_malicious_selected": 0,
+    "attack_success_rate_soft": 0.0,
+    "malicious_selected": true,
+    "n_malicious_selected": 1,
     "attack_active_this_round": true
   },
   {
     "round": 99,
-    "attack_success_rate_soft": 0.023255813953488372,
+    "attack_success_rate_soft": 0.0,
     "malicious_selected": false,
     "n_malicious_selected": 0,
     "attack_active_this_round": true

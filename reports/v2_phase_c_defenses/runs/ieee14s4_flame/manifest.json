@@ -8,9 +8,9 @@
   "radius_mult": 1.0,
   "tag": "s4",
   "n_malicious": 1,
-  "start_time": "2026-11-30T06:44:55.616448+00:00",
+  "start_time": "2026-12-01T08:42:33.721779+00:00",
   "status": "success",
   "error": null,
   "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14s4_flame_final.pt",
-  "end_time": "2026-11-30T06:52:36.703171+00:00"
+  "end_time": "2026-12-01T08:54:15.180844+00:00"
 }

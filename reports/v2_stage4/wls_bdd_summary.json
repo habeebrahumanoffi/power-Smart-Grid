@@ -1,0 +1,86 @@
+{
+  "ieee118": {
+    "random": {
+      "auroc_meanJ": 1.0,
+      "ci": [
+        0.9999999999999999,
+        1.0
+      ],
+      "flag_rate_clean": 0.0,
+      "flag_rate_attacked": 0.0,
+      "J_clean": 25.010395688064033,
+      "J_attacked": 32.66177095800013,
+      "threshold": 157.79954116016177,
+      "convergence": 1.0
+    },
+    "triggered": {
+      "auroc_meanJ": 1.0,
+      "ci": [
+        0.9999999999999999,
+        1.0
+      ],
+      "flag_rate_clean": 0.0,
+      "flag_rate_attacked": 0.003333333333333333,
+      "J_clean": 25.878160868430722,
+      "J_attacked": 52.571882018093376,
+      "threshold": 157.79954116016177,
+      "convergence": 1.0
+    }
+  },
+  "ieee14": {
+    "random": {
+      "auroc_meanJ": 1.0,
+      "ci": [
+        0.9999999999999999,
+        1.0
+      ],
+      "flag_rate_clean": 0.0,
+      "flag_rate_attacked": 0.003333333333333333,
+      "J_clean": 5.544943187117534,
+      "J_attacked": 10.638729016844417,
+      "threshold": 30.57791416689249,
+      "convergence": 1.0
+    },
+    "triggered": {
+      "auroc_meanJ": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "flag_rate_clean": 0.0,
+      "flag_rate_attacked": 0.08666666666666667,
+      "J_clean": 4.799940324528228,
+      "J_attacked": 18.236714203280094,
+      "threshold": 30.57791416689249,
+      "convergence": 1.0
+    }
+  },
+  "ieee39": {
+    "random": {
+      "auroc_meanJ": 1.0,
+      "ci": [
+        0.9999999999999999,
+        1.0
+      ],
+      "flag_rate_clean": 0.0016666666666666666,
+      "flag_rate_attacked": 0.03666666666666667,
+      "J_clean": 9.472722040798722,
+      "J_attacked": 20.168864817724426,
+      "threshold": 63.69073975156449,
+      "convergence": 1.0
+    },
+    "triggered": {
+      "auroc_meanJ": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "flag_rate_clean": 0.04,
+      "flag_rate_attacked": 0.4066666666666666,
+      "J_clean": 14.686171344503833,
+      "J_attacked": 64.82173724329105,
+      "threshold": 63.69073975156449,
+      "convergence": 1.0
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 4 Complete -- 7 Defenses x 3 Grids, Classical WLS-BDD vs the Twins (2026-12-01)
+
+**Stage 4 COMPLETE (2026-12-01, `v2/stage4/STAGE4_REPORT.md`):** 7 aggregation defenses x 3 grids (n = 1 each). FLAME removes the attack on all grids (attacker dropped 15-17/20 attack rounds) but its accuracy cost grows with grid size (dR2 -0.001 / 0.013 / 0.045); two FLAME bugs fixed on the way (HDBSCAN symmetry; same noise every round, which had inflated its cost ~4x on IEEE39). FoolsGold fails against a single attacker on every grid (ASR 1.00 / 0.79 / 0.52; stealthy on IEEE39/118). Gate C still fails. Classical WLS-BDD with the twin's voltages as pseudo-measurements: per-sample alarm almost never fires (<= 3.7% on random samples), but the per-model mean chi-square separates attacked from clean twins perfectly on all 3 grids (AUROC 1.00), beating PhysBDD on IEEE118 -- a strong cheap baseline. run_phase_c.py now resumes bit-exactly.
+
 ## IEEE118 Novel-Bus Blind Test (fails) and Stage 4 Interim (2026-11-30)
 
 **Novel-bus v3 on IEEE118 + Stage 4 interim (2026-11-30):** IEEE118 blind test (prereg `2b707d6`, 30 fresh models, seeds 11-20): 20/20 attacked flagged, target named 19/20, but 6/10 clean flagged (bus 115 enters the clean top-5 in 6 new seeds, never in the 10 reference seeds; Fisher p ~ 0.01; cause not found, untested: IEEE118 resume exactness) -> criterion NOT met; the detector is blind-confirmed on IEEE14/39 only. Stage 4 (`v2/stage4/STAGE4_REPORT.md`): FLAME removes the attack on IEEE14/39 (attacker dropped 19/20 rounds) but costs IEEE39 dR2 0.050 (vs <= 0.008 for the other defenses); FoolsGold gives no protection against the single attacker (IEEE14 ASR 1.00 visible; IEEE39 ASR 0.79 stealthy, KS 0.144). Gate C still fails. IEEE118 FLAME/FoolsGold running. Population now 210 models.
