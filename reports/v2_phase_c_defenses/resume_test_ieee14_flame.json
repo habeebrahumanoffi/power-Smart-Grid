@@ -1,0 +1,7 @@
+{
+  "grid": "ieee14",
+  "defense": "flame",
+  "test": "crash after round 49 then resume vs uninterrupted, 3 threads, run_phase_c.py",
+  "identical_final_state": true,
+  "max_abs_diff": 0.0
+}

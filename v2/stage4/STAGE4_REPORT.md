@@ -1,5 +1,12 @@
 # Stage 4 — FLAME and FoolsGold (interim: IEEE14 and IEEE39; IEEE118 running)
 
+> **Correction (2026-12-01): the FLAME rows below are SUPERSEDED.** The first FLAME implementation re-seeded its noise
+> generator on every call, so the same noise vector was added in every round (a systematic drift instead of fresh noise).
+> Fixed in `defenses_stage4.py` (one persistent generator per run, regression test added); FLAME is being re-run on all
+> three grids. A test re-run on IEEE14 with the fix gives ASR 0.000, ΔR² −0.0006, KS 0.060 (was KS 0.236), so the bug
+> inflated FLAME's distortion; the IEEE39 accuracy cost (ΔR² 0.050) must be re-measured before it is reported.
+> FoolsGold does not add noise and is unaffected.
+
 Date: 2026-11-30. Code: `defenses_stage4.py` (both defenses), `test_defenses_stage4.py` (unit tests incl. a real-checkpoint regression
 test), `run_stage4.py` (runner); both defenses are opt-in options of `v2/phase_c_defenses/run_phase_c.py`. Same set-up as the Phase C
 table so the rows join it: seed 42, single malicious client 0, rounds 80–99, lambda_bd 100, B5 soft target at offset 0.03

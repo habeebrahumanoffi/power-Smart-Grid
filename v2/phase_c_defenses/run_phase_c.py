@@ -81,6 +81,7 @@ GRID_ATTACK = {
 DEFENSES = ["trimmed_mean", "multi_krum", "krum", "coordinate_median", "norm_clip_noise"]
 STAGE4_DEFENSES = ["flame", "foolsgold"]   # Stage 4 additions; run only when named explicitly
 _FOOLSGOLD = None   # per-run FoolsGold state, reset in run_one
+_FLAME_GEN = None   # per-run FLAME noise generator (fresh noise every round), reset in run_one
 
 assert PFIS_V1_WEIGHTS == {"D1": 0.35, "D2": 0.20, "D3": 0.25, "D4": 0.20}
 
@@ -106,7 +107,7 @@ def aggregate(defense: str, client_states: list, sample_counts: list, broadcast_
     if defense == "norm_clip_noise":
         return norm_clip_noise(client_states, sample_counts, broadcast_state), None
     if defense == "flame":
-        new_state, admitted, _ = flame(client_states, sample_counts, broadcast_state)
+        new_state, admitted, _ = flame(client_states, sample_counts, broadcast_state, generator=_FLAME_GEN)
         return new_state, admitted
     if defense == "foolsgold":
         new_state, weights = _FOOLSGOLD(client_states, sample_counts, broadcast_state)
@@ -129,8 +130,9 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
 
     torch.manual_seed(SEED)
     np.random.seed(SEED)
-    global _FOOLSGOLD
+    global _FOOLSGOLD, _FLAME_GEN
     _FOOLSGOLD = FoolsGold() if defense == "foolsgold" else None
+    _FLAME_GEN = torch.Generator().manual_seed(SEED) if defense == "flame" else None
 
     atk_spec = {**GRID_ATTACK[grid], **(attack_override or {})}
     SoftTargetAttack.offset = atk_spec["offset"]
@@ -181,7 +183,27 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
 
         history = []
         t0 = time.time()
-        for r in range(fed_cfg["rounds"]):
+        # Resume (added 2026-12-01; long IEEE118 runs kept dying with the session). Saved every 10 rounds; only
+        # used when thread count, defense and attack spec match, so a resumed run continues the same computation.
+        start_round = 0
+        resume_path = CKPT_DIR / f"{run_id}_resume.pt"
+        if resume_path.exists() and not force:
+            rs = torch.load(resume_path, map_location="cpu", weights_only=False)
+            if (rs.get("torch_threads") == torch.get_num_threads() and rs.get("defense") == defense
+                    and rs.get("attack_spec") == atk_spec):
+                global_state = {k: v.clone() for k, v in rs["state"].items()}
+                torch.set_rng_state(rs["torch_rng"])
+                np.random.set_state(rs["np_rng"])
+                history = rs["history"]
+                start_round = rs["round"] + 1
+                if _FOOLSGOLD is not None:
+                    _FOOLSGOLD.history = rs["foolsgold_history"]
+                if _FLAME_GEN is not None:
+                    _FLAME_GEN.set_state(rs["flame_gen"])
+                print(f"[{run_id}] resuming from round {rs['round']}", flush=True)
+            else:
+                print(f"[{run_id}] resume file does not match (threads/defense/attack) -- starting over", flush=True)
+        for r in range(start_round, fed_cfg["rounds"]):
             lr_r = cosine_lr(fed_cfg["lr0"], r, fed_cfg["rounds"])
             client_cfg = dict(width=arch_cfg["width"], depth=arch_cfg["depth"],
                                local_epochs=fed_cfg["local_epochs"], batch_size=fed_cfg["batch_size"], lr=lr_r,
@@ -238,10 +260,22 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
                              "malicious_selected": (0 in sel_list) if sel_list is not None else None,
                              "n_malicious_selected": (sum(1 for i in mal_ids if i in sel_list) if sel_list is not None else None),
                              "attack_active_this_round": is_attack_round})
+            if (r + 1) % 10 == 0:
+                tmp = CKPT_DIR / f"{run_id}_resume.pt.tmp"
+                torch.save({"state": {k: v.clone() for k, v in global_state.items()}, "torch_rng": torch.get_rng_state(),
+                            "np_rng": np.random.get_state(), "history": history, "round": r, "defense": defense,
+                            "attack_spec": atk_spec, "torch_threads": torch.get_num_threads(),
+                            "foolsgold_history": _FOOLSGOLD.history if _FOOLSGOLD is not None else None,
+                            "flame_gen": _FLAME_GEN.get_state() if _FLAME_GEN is not None else None}, tmp)
+                tmp.replace(resume_path)
+            if r == int(__import__("os").environ.get("PHYSBDD_TEST_STOP_AFTER", -1)):   # test hook: simulate a crash
+                __import__("os")._exit(3)
 
         train_time = time.time() - t0
         final_ckpt = CKPT_DIR / f"{run_id}_final.pt"
         torch.save(global_state, final_ckpt)
+        if resume_path.exists():
+            resume_path.unlink()
 
         global_model.load_state_dict(global_state)
         V_pred, theta_pred = predict(global_model, shared["X_test"], device=DEVICE)

@@ -9,7 +9,8 @@ FLAME (Nguyen et al., USENIX Security 2022):
      min_samples = 1); clients outside the largest cluster are dropped;
   2. S = median L2 norm of ALL client updates; each admitted update is clipped to S;
   3. new global = broadcast + mean of clipped admitted updates;
-  4. adaptive Gaussian noise N(0, (lambda * S)^2) added to every parameter
+  4. adaptive Gaussian noise N(0, (lambda * S)^2) added to every parameter, drawn fresh each round from a
+     per-run generator
      (lambda = 0.001, the paper's value for its non-image tasks; 0 disables).
   If HDBSCAN returns no cluster (all noise), every client is admitted (clipping and noise
   still apply) and the fallback is reported.
@@ -48,7 +49,7 @@ def _unflatten(vec, broadcast_state, keys):
     return out
 
 
-def flame(state_dicts, sample_counts, broadcast_state, noise_lambda=0.001, seed=42):
+def flame(state_dicts, sample_counts, broadcast_state, noise_lambda=0.001, seed=42, generator=None):
     keys, D = _deltas(state_dicts, broadcast_state)
     n = D.shape[0]
     # float64 and explicit symmetrisation: a float32 Gram matrix is not exactly symmetric, and HDBSCAN's
@@ -72,7 +73,10 @@ def flame(state_dicts, sample_counts, broadcast_state, noise_lambda=0.001, seed=
     clipped = torch.stack([D[i] * min(1.0, S / (float(norms[i]) + 1e-12)) for i in admitted])
     agg = clipped.mean(dim=0)
     if noise_lambda > 0:
-        g = torch.Generator().manual_seed(seed)
+        # pass a persistent `generator` (one per training run) so each round draws FRESH noise; without it a new
+        # generator seeded with `seed` is made per call, which repeats the same noise vector every round
+        # (the bug in the first IEEE14/IEEE39 FLAME runs, fixed 2026-12-01)
+        g = generator if generator is not None else torch.Generator().manual_seed(seed)
         agg = agg + torch.randn(agg.shape, generator=g) * (noise_lambda * S)
     return _unflatten(agg, broadcast_state, keys), admitted, dict(labels=labels.tolist(), clip_norm=S,
                                                                    fallback_all_admitted=fallback)

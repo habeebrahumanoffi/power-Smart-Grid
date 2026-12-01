@@ -25,11 +25,14 @@ ATTACK_ARGS = {
 ap = argparse.ArgumentParser()
 ap.add_argument("--grids", default="ieee14,ieee39")
 ap.add_argument("--defenses", default="flame,foolsgold")
+ap.add_argument("--force", action="store_true", help="re-run even if a successful manifest exists")
 a = ap.parse_args()
 failed = []
 for grid in a.grids.split(","):
     for d in a.defenses.split(","):
         cmd = [sys.executable, str(DRIVER), "--grid", grid, "--defense", d] + ATTACK_ARGS[grid]
+        if a.force:
+            cmd.append("--force")
         print(">>", " ".join(cmd[1:]), flush=True)
         r = subprocess.run(cmd, cwd=ROOT)
         if r.returncode != 0:

@@ -78,3 +78,16 @@ new, admitted, info = flame(real_states, [1] * 5, {k: v.float() for k, v in base
 assert len(admitted) >= 3, admitted
 print("FLAME on real-scale IEEE14 updates: ok, admitted", admitted)
 print("ALL TESTS PASSED (incl. regression)")
+
+# 7. Regression (2026-12-01): with a persistent generator FLAME must draw DIFFERENT noise on successive rounds,
+#    and the same sequence again when the generator is re-seeded (reproducible across runs).
+states = [client(honest_dir) for _ in range(5)]
+g = torch.Generator().manual_seed(42)
+a1, _, _ = flame(states, [1] * 5, G0, noise_lambda=0.01, generator=g)
+a2, _, _ = flame(states, [1] * 5, G0, noise_lambda=0.01, generator=g)
+assert not all(torch.equal(a1[k], a2[k]) for k in SHAPES), "FLAME noise repeats across rounds"
+g = torch.Generator().manual_seed(42)
+b1, _, _ = flame(states, [1] * 5, G0, noise_lambda=0.01, generator=g)
+assert all(torch.equal(a1[k], b1[k]) for k in SHAPES), "FLAME noise not reproducible with a re-seeded generator"
+print("FLAME: fresh noise each round, reproducible per run")
+print("ALL TESTS PASSED (incl. noise regression)")
