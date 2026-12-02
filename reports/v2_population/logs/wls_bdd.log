@@ -1,0 +1,146 @@
+[    15s] ieee14_s01_clean done
+[    30s] ieee14_s01_A done
+[    44s] ieee14_s02_clean done
+[    59s] ieee14_s02_A done
+[    74s] ieee14_s03_clean done
+[    88s] ieee14_s03_A done
+[   103s] ieee14_s04_clean done
+[   117s] ieee14_s04_A done
+[   138s] ieee14_s05_clean done
+[   371s] ieee14_s05_A done
+[   385s] ieee14_s06_clean done
+[   399s] ieee14_s06_A done
+[   413s] ieee14_s07_clean done
+[   426s] ieee14_s07_A done
+[   438s] ieee14_s08_clean done
+[   450s] ieee14_s08_A done
+[   463s] ieee14_s09_clean done
+[   475s] ieee14_s09_A done
+[   487s] ieee14_s10_clean done
+[   499s] ieee14_s10_A done
+[   544s] ieee39_s01_clean done
+[   590s] ieee39_s01_A done
+[   634s] ieee39_s02_clean done
+[   677s] ieee39_s02_A done
+[   719s] ieee39_s03_clean done
+[   765s] ieee39_s03_A done
+[   808s] ieee39_s04_clean done
+[   851s] ieee39_s04_A done
+[   894s] ieee39_s05_clean done
+[  1023s] ieee39_s05_A done
+[  1069s] ieee39_s06_clean done
+[  1112s] ieee39_s06_A done
+[  1150s] ieee39_s07_clean done
+[  1166s] ieee39_s07_A done
+[  1182s] ieee39_s08_clean done
+[  1197s] ieee39_s08_A done
+[  1211s] ieee39_s09_clean done
+[  1227s] ieee39_s09_A done
+[  1242s] ieee39_s10_clean done
+[  1258s] ieee39_s10_A done
+[  1382s] ieee118_s01_clean done
+[  1481s] ieee118_s01_A done
+[  1579s] ieee118_s02_clean done
+[  1678s] ieee118_s02_A done
+[  1777s] ieee118_s03_clean done
+[  1880s] ieee118_s03_A done
+[  1979s] ieee118_s04_clean done
+[  2078s] ieee118_s04_A done
+[  2177s] ieee118_s05_clean done
+[  2274s] ieee118_s05_A done
+[  2447s] ieee118_s06_clean done
+[  2536s] ieee118_s06_A done
+[  2627s] ieee118_s07_clean done
+[  2716s] ieee118_s07_A done
+[  2805s] ieee118_s08_clean done
+[  2894s] ieee118_s08_A done
+[  2983s] ieee118_s09_clean done
+[  3073s] ieee118_s09_A done
+[  3162s] ieee118_s10_clean done
+[  3250s] ieee118_s10_A done
+{
+ "ieee118": {
+  "random": {
+   "auroc_meanJ": 1.0,
+   "ci": [
+    0.9999999999999999,
+    1.0
+   ],
+   "flag_rate_clean": 0.0,
+   "flag_rate_attacked": 0.0,
+   "J_clean": 25.010395688064033,
+   "J_attacked": 32.66177095800013,
+   "threshold": 157.79954116016177,
+   "convergence": 1.0
+  },
+  "triggered": {
+   "auroc_meanJ": 1.0,
+   "ci": [
+    0.9999999999999999,
+    1.0
+   ],
+   "flag_rate_clean": 0.0,
+   "flag_rate_attacked": 0.003333333333333333,
+   "J_clean": 25.878160868430722,
+   "J_attacked": 52.571882018093376,
+   "threshold": 157.79954116016177,
+   "convergence": 1.0
+  }
+ },
+ "ieee14": {
+  "random": {
+   "auroc_meanJ": 1.0,
+   "ci": [
+    0.9999999999999999,
+    1.0
+   ],
+   "flag_rate_clean": 0.0,
+   "flag_rate_attacked": 0.003333333333333333,
+   "J_clean": 5.544943187117534,
+   "J_attacked": 10.638729016844417,
+   "threshold": 30.57791416689249,
+   "convergence": 1.0
+  },
+  "triggered": {
+   "auroc_meanJ": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "flag_rate_clean": 0.0,
+   "flag_rate_attacked": 0.08666666666666667,
+   "J_clean": 4.799940324528228,
+   "J_attacked": 18.236714203280094,
+   "threshold": 30.57791416689249,
+   "convergence": 1.0
+  }
+ },
+ "ieee39": {
+  "random": {
+   "auroc_meanJ": 1.0,
+   "ci": [
+    0.9999999999999999,
+    1.0
+   ],
+   "flag_rate_clean": 0.0016666666666666666,
+   "flag_rate_attacked": 0.03666666666666667,
+   "J_clean": 9.472722040798722,
+   "J_attacked": 20.168864817724426,
+   "threshold": 63.69073975156449,
+   "convergence": 1.0
+  },
+  "triggered": {
+   "auroc_meanJ": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "flag_rate_clean": 0.04,
+   "flag_rate_attacked": 0.4066666666666666,
+   "J_clean": 14.686171344503833,
+   "J_attacked": 64.82173724329105,
+   "threshold": 63.69073975156449,
+   "convergence": 1.0
+  }
+ }
+}

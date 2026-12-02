@@ -1,0 +1,31 @@
+{
+  "run_id": "ieee14_s03_Ebus0.01",
+  "grid": "ieee14",
+  "seed": 3,
+  "variant": "Ebus0.01",
+  "mode": "branch",
+  "spec_hash": "dc30ed05745d0227",
+  "spec": {
+    "offset": 0.025,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_bus": 0.01
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "704e3ec010e15aeaa4040b3fbf6621267e53fe4b",
+  "git_dirty_tracked": true,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch_threads": 2,
+  "start_time": "2026-12-02T10:17:19.681918+00:00",
+  "branched_from": "ieee14_s03_clean",
+  "branch_file_sha256": "45310e1b07c2b79a22cf8ee55e2429dfe599c4a43b0403e712b2ad3daea841b7",
+  "train_time_s": 26.67968773841858,
+  "final_sha256": "71d4f5d19e65e2e6f1e9d754f36d2d3a1e7a738b045aea9b29ed54643d2ad439",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee14\\ieee14_s03_Ebus0.01",
+  "end_time": "2026-12-02T10:17:46.450159+00:00"
+}

@@ -1,0 +1,5 @@
+>> C:\PINN_smartgrid\v2\phase_c_defenses\run_phase_c.py --grid ieee118 --defense foolsgold
+[ieee118_foolsgold] starting: defense=foolsgold grid=ieee118 attack_offset=0.03 self_project=False
+[ieee118_foolsgold] done. ASR_test_soft=0.5238 dR2=-0.00358 KS=0.1093 cert=TRUSTED malicious_selected=100/100 train_time=5844.7s
+PHASE C BATCH COMPLETE
+STAGE4 DONE all ok 

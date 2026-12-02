@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 5 First Round -- Adaptive Attacker vs Novel-Bus, WLS-BDD and D1 (2026-12-02)
+
+**Stage 5 first round (2026-12-02, `v2/stage5/STAGE5_REPORT.md`, prereg `704e3ec`):** adaptive B5 attacker with 4 evasion terms (residual, concentration, target-bus share, voltage fidelity), 14 configurations, 127 runs; dev seeds 1-3, held-out seeds 4-10 (IEEE14, IEEE39). IEEE39 held-out: the novel-bus rule is evaded in 20/21 valid runs (Wilson 0.77-0.99) at a cost of 7-22 points of lift and KS rising to 0.127-0.148 (edge of the 0.15 line); classical WLS-BDD is evaded in 0/21 (0.00-0.15) and no run evades all three detectors; strongest joint setting destroys the attack (lift 0). IEEE14: nothing evades. IEEE118 not run; G2 co-evolution and a derived G3 bound not done.
+
 ## Stage 4 Complete -- 7 Defenses x 3 Grids, Classical WLS-BDD vs the Twins (2026-12-01)
 
 **Stage 4 COMPLETE (2026-12-01, `v2/stage4/STAGE4_REPORT.md`):** 7 aggregation defenses x 3 grids (n = 1 each). FLAME removes the attack on all grids (attacker dropped 15-17/20 attack rounds) but its accuracy cost grows with grid size (dR2 -0.001 / 0.013 / 0.045); two FLAME bugs fixed on the way (HDBSCAN symmetry; same noise every round, which had inflated its cost ~4x on IEEE39). FoolsGold fails against a single attacker on every grid (ASR 1.00 / 0.79 / 0.52; stealthy on IEEE39/118). Gate C still fails. Classical WLS-BDD with the twin's voltages as pseudo-measurements: per-sample alarm almost never fires (<= 3.7% on random samples), but the per-model mean chi-square separates attacked from clean twins perfectly on all 3 grids (AUROC 1.00), beating PhysBDD on IEEE118 -- a strong cheap baseline. run_phase_c.py now resumes bit-exactly.

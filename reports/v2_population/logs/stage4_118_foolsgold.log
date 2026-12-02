@@ -1,0 +1,2 @@
+>> C:\PINN_smartgrid\v2\phase_c_defenses\run_phase_c.py --grid ieee118 --defense foolsgold
+STAGE4 DONE failed: [('ieee118', 'foolsgold')]

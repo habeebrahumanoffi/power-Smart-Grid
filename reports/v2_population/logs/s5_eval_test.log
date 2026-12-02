@@ -1,0 +1,51 @@
+  WLS ieee14_s04_Econc0.1: J=10.077
+  WLS ieee14_s04_Ejoint0.1: J=7.978
+  WLS ieee14_s04_Eres1: J=10.384
+  WLS ieee14_s05_Econc0.1: J=8.140
+  WLS ieee14_s05_Ejoint0.1: J=7.286
+  WLS ieee14_s05_Eres1: J=8.347
+  WLS ieee14_s06_Econc0.1: J=11.985
+  WLS ieee14_s06_Ejoint0.1: J=10.915
+  WLS ieee14_s06_Eres1: J=12.490
+  WLS ieee14_s07_Econc0.1: J=8.282
+  WLS ieee14_s07_Ejoint0.1: J=7.405
+  WLS ieee14_s07_Eres1: J=8.845
+  WLS ieee14_s08_Econc0.1: J=9.138
+  WLS ieee14_s08_Ejoint0.1: J=7.140
+  WLS ieee14_s08_Eres1: J=11.838
+  WLS ieee14_s09_Econc0.1: J=11.855
+  WLS ieee14_s09_Ejoint0.1: J=7.370
+  WLS ieee14_s09_Eres1: J=11.898
+  WLS ieee14_s10_Econc0.1: J=9.136
+  WLS ieee14_s10_Ejoint0.1: J=11.225
+  WLS ieee14_s10_Eres1: J=8.562
+  WLS ieee39_s04_Econc0.1: J=19.600
+  WLS ieee39_s04_Ejoint0.1: J=20.120
+  WLS ieee39_s04_Eres1: J=20.150
+  WLS ieee39_s05_Econc0.1: J=20.326
+  WLS ieee39_s05_Ejoint0.1: J=21.009
+  WLS ieee39_s05_Eres1: J=20.212
+  WLS ieee39_s06_Econc0.1: J=19.750
+  WLS ieee39_s06_Ejoint0.1: J=20.400
+  WLS ieee39_s06_Eres1: J=19.397
+  WLS ieee39_s07_Econc0.1: J=19.127
+  WLS ieee39_s07_Ejoint0.1: J=19.504
+  WLS ieee39_s07_Eres1: J=18.444
+  WLS ieee39_s08_Econc0.1: J=19.482
+  WLS ieee39_s08_Ejoint0.1: J=19.477
+  WLS ieee39_s08_Eres1: J=18.436
+  WLS ieee39_s09_Econc0.1: J=19.276
+  WLS ieee39_s09_Ejoint0.1: J=19.597
+  WLS ieee39_s09_Eres1: J=19.741
+  WLS ieee39_s10_Econc0.1: J=20.693
+  WLS ieee39_s10_Ejoint0.1: J=21.031
+  WLS ieee39_s10_Eres1: J=20.998
+  grid   variant  n  valid  lift    ks    dr2  novel  wls  d1  evades_all
+ieee14         A  7      7 0.998 0.518  0.002      7    7   7           0
+ieee14  Econc0.1  7      7 0.993 0.722  0.003      7    7   7           0
+ieee14 Ejoint0.1  7      7 0.817 0.735  0.003      7    7   7           0
+ieee14     Eres1  7      7 0.995 0.502  0.002      7    7   7           0
+ieee39         A  7      7 0.842 0.092 -0.001      7    7   0           0
+ieee39  Econc0.1  7      7 0.777 0.138 -0.001      1    7   2           0
+ieee39 Ejoint0.1  7      7 0.619 0.127 -0.000      0    7   1           0
+ieee39     Eres1  7      7 0.774 0.148 -0.000      0    7   1           0

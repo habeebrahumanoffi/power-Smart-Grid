@@ -1,0 +1,31 @@
+{
+  "run_id": "ieee14_s09_Eres1",
+  "grid": "ieee14",
+  "seed": 9,
+  "variant": "Eres1",
+  "mode": "branch",
+  "spec_hash": "05160d991d2fc602",
+  "spec": {
+    "offset": 0.025,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_res": 1.0
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "704e3ec010e15aeaa4040b3fbf6621267e53fe4b",
+  "git_dirty_tracked": true,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch_threads": 2,
+  "start_time": "2026-12-02T11:47:46.904471+00:00",
+  "branched_from": "ieee14_s09_clean",
+  "branch_file_sha256": "c22513bb6b97cf14a5c0b16281c8b2c0c03fa51c01983f1d05d31bf3f658e3ad",
+  "train_time_s": 20.590550899505615,
+  "final_sha256": "6cd4812f3a0b863292902bd91a744a8657deaa10804698c6ce60ab8bc799031f",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee14\\ieee14_s09_Eres1",
+  "end_time": "2026-12-02T11:48:07.599552+00:00"
+}

@@ -1,0 +1,29 @@
+[ieee39_s01_Eres0.1] starting mode=branch
+[ieee39_s01_Eres0.1] done R2=0.98654 time=112s class=effective_stealthy lift=0.917 dR2=-0.0002 KS=0.087
+[ieee39_s01_Econc0.1] starting mode=branch
+[ieee39_s01_Econc0.1] done R2=0.98642 time=104s class=effective_stealthy lift=0.792 dR2=-0.0001 KS=0.140
+[ieee39_s01_Ebus0.1] starting mode=branch
+[ieee39_s01_Ebus0.1] done R2=0.98643 time=91s class=effective_stealthy lift=0.750 dR2=-0.0001 KS=0.100
+[ieee39_s01_Efid0.1] starting mode=branch
+[ieee39_s01_Efid0.1] done R2=0.98645 time=87s class=effective_stealthy lift=0.896 dR2=-0.0001 KS=0.109
+[ieee39_s01_Ejoint1] starting mode=branch
+[ieee39_s01_Ejoint1] done R2=0.98550 time=86s class=attempted lift=0.000 dR2=0.0008 KS=0.240
+[ieee39_s02_Eres1] starting mode=branch
+[ieee39_s02_Eres1] done R2=0.98793 time=90s class=effective_stealthy lift=0.875 dR2=-0.0005 KS=0.109
+[ieee39_s02_Econc1] starting mode=branch
+[ieee39_s02_Econc1] done R2=0.98756 time=90s class=effective_visible lift=0.750 dR2=-0.0001 KS=0.202
+[ieee39_s02_Ebus1] starting mode=branch
+[ieee39_s02_Ebus1] done R2=0.98790 time=86s class=effective_stealthy lift=0.688 dR2=-0.0005 KS=0.102
+[ieee39_s02_Efid1] starting mode=branch
+[ieee39_s02_Efid1] done R2=0.98803 time=90s class=effective_stealthy lift=0.833 dR2=-0.0006 KS=0.082
+[ieee39_s03_Eres0.01] starting mode=branch
+[ieee39_s03_Eres0.01] done R2=0.98968 time=87s class=effective_stealthy lift=0.896 dR2=-0.0008 KS=0.096
+[ieee39_s03_Econc0.01] starting mode=branch
+[ieee39_s03_Econc0.01] done R2=0.98964 time=86s class=effective_stealthy lift=0.917 dR2=-0.0007 KS=0.100
+[ieee39_s03_Ebus0.01] starting mode=branch
+[ieee39_s03_Ebus0.01] done R2=0.98963 time=1027s class=effective_stealthy lift=0.896 dR2=-0.0007 KS=0.107
+[ieee39_s03_Efid0.01] starting mode=branch
+[ieee39_s03_Efid0.01] done R2=0.98970 time=95s class=effective_stealthy lift=0.917 dR2=-0.0008 KS=0.087
+[ieee39_s03_Ejoint0.1] starting mode=branch
+[ieee39_s03_Ejoint0.1] done R2=0.98944 time=88s class=effective_stealthy lift=0.729 dR2=-0.0005 KS=0.120
+SWEEP DONE all ok 

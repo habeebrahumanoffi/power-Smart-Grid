@@ -36,6 +36,7 @@ ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent.par
 ap.add_argument("--out", default=None)
 ap.add_argument("--grids", default="ieee14,ieee39,ieee118")
 ap.add_argument("--limit", type=int, default=0, help="score only the first N models per grid (testing)")
+ap.add_argument("--variant-prefix", default="", help="only models whose variant name starts with this (e.g. E for Stage 5)")
 ARGS = ap.parse_args()
 ROOT = Path(ARGS.root)
 sys.path.insert(0, str(ROOT))
@@ -114,6 +115,8 @@ def main():
         for d in runs:
             man = json.load(open(d / "manifest.json"))
             if man.get("status") != "success":
+                continue
+            if not man["variant"].startswith(ARGS.variant_prefix):
                 continue
             rid, variant, seed = man["run_id"], man["variant"], man["seed"]
             final = CKPT / grid / rid / "final.pt"

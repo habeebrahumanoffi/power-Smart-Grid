@@ -128,7 +128,12 @@ def train(grid, seed, spec, mode, ckpt_dir, clean_branch=None):
 
     atk_cfg = AttackConfig(grid=grid, n_malicious_clients=1, malicious_client_ids=(0,),
                            attack_every_round=False, attack_rounds=ATTACK_ROUNDS, lambda_bd=LAMBDA_BD)
-    attacker = SoftTargetAttack(atk_cfg, n_bus, x_scaler, device=DEVICE)
+    if spec is not None and spec.get("evasion"):   # Stage 5 adaptive attacker (v2/stage5); the clean path is untouched
+        sys.path.insert(0, str(ROOT / "v2" / "stage5"))
+        from adaptive_attack import AdaptiveSoftAttack
+        attacker = AdaptiveSoftAttack(atk_cfg, n_bus, x_scaler, device=DEVICE, evasion=spec["evasion"])
+    else:
+        attacker = SoftTargetAttack(atk_cfg, n_bus, x_scaler, device=DEVICE)
     offset = (spec or VARIANTS[grid][PRIMARY])["offset"]
     SoftTargetAttack.offset = offset
 

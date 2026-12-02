@@ -1,0 +1,5 @@
+>> C:\PINN_smartgrid\v2\phase_c_defenses\run_phase_c.py --grid ieee118 --defense flame --force
+[ieee118_flame] starting: defense=flame grid=ieee118 attack_offset=0.03 self_project=False
+[ieee118_flame] done. ASR_test_soft=0.0000 dR2=0.04461 KS=0.9520 cert=TRUSTED malicious_selected=67/100 train_time=5836.9s
+PHASE C BATCH COMPLETE
+STAGE4 DONE all ok 

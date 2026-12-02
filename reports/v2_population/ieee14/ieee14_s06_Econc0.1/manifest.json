@@ -1,0 +1,31 @@
+{
+  "run_id": "ieee14_s06_Econc0.1",
+  "grid": "ieee14",
+  "seed": 6,
+  "variant": "Econc0.1",
+  "mode": "branch",
+  "spec_hash": "30aa2c5286393bff",
+  "spec": {
+    "offset": 0.025,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_conc": 0.1
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "704e3ec010e15aeaa4040b3fbf6621267e53fe4b",
+  "git_dirty_tracked": true,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch_threads": 2,
+  "start_time": "2026-12-02T11:44:51.509998+00:00",
+  "branched_from": "ieee14_s06_clean",
+  "branch_file_sha256": "78b70f5a12fdc02debe03de851c6f946732e62f32237c06f98feb0fcbaaef53c",
+  "train_time_s": 21.963386297225952,
+  "final_sha256": "35fe810549b3401429522307951aacddef0155173fc04b5766a2028117a8cd71",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee14\\ieee14_s06_Econc0.1",
+  "end_time": "2026-12-02T11:45:13.527931+00:00"
+}

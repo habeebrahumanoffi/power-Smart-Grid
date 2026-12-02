@@ -1,0 +1,34 @@
+{
+  "run_id": "ieee14_s10_Ejoint0.1",
+  "grid": "ieee14",
+  "seed": 10,
+  "variant": "Ejoint0.1",
+  "mode": "branch",
+  "spec_hash": "837d4f9e164d32ae",
+  "spec": {
+    "offset": 0.025,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_res": 0.1,
+      "mu_conc": 0.1,
+      "mu_bus": 0.1,
+      "mu_fid": 0.1
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "704e3ec010e15aeaa4040b3fbf6621267e53fe4b",
+  "git_dirty_tracked": true,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch_threads": 2,
+  "start_time": "2026-12-02T11:49:29.891762+00:00",
+  "branched_from": "ieee14_s10_clean",
+  "branch_file_sha256": "4f51a13d03adc25b2a2c8ee11db7655a7332f7bd17ab7d9da285c933c5317ff4",
+  "train_time_s": 18.5923855304718,
+  "final_sha256": "9422abad135f6b09f716a9395a438f88686cf1e4d8dd32788aea36f679b33ea0",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee14\\ieee14_s10_Ejoint0.1",
+  "end_time": "2026-12-02T11:49:48.535145+00:00"
+}
