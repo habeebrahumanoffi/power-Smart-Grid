@@ -18,7 +18,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | D Detector redesign | D | **FAIL (model level, Stage 3)** | 90-model population, 10 seeds: IEEE14 trivial (1.00), IEEE39 D5 trajectory 0.90, IEEE118 only D3 0.85; detection follows attack strength not success; learned fusion mixed; D4-v2 not built |
 | E Calibration + certificate | E | **FAIL (Stage 3)** | clean-population KS certificate works only on IEEE14 (8/8, 1/4 false); IEEE39/118 fail; round-9 early-checkpoint reference saturates; 6 clean dev models too few for q95/q99 |
 | F Realism | F | **Not evaluable yet** | F1 twin built on 3 grids (IEEE14 decent, IEEE39/118 weak); F2, F4, F5 not started; F3 only for the twin |
-| G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm), seed variance now reported (Stage 2/3, 10-25 seeds per grid); pre-registered blind tests used (Stage 3); G1, G2, G3, G5 not started |
+| G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm), seed variance reported (Stage 2/3), pre-registered blind tests used (Stage 3); G1 adaptive attacker built and run on IEEE14/39 (Stage 5; IEEE118 not run); G2 co-evolution, G3 derived bound, G5 not done |
 
 ### 12 objectives: 1 met, 5 partial, 6 not met (as of 2026-11-29)
 
