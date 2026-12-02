@@ -1,3 +1,9 @@
+# RESUME HERE (written 2026-12-02, end of session)
+- State: Stages 0-4 done, Stage 5 first round done (`v2/stage5/STAGE5_REPORT.md`). HEAD = latest commit; nothing running, nothing uncommitted. ~65% of planned work; objectives 1 met / 6 partial / 5 not met (`v2/ROADMAP_FROM_HERE.md`).
+- Open, in suggested order: (1) Stage 5 leftovers: G2 co-evolution (retune the defender against the adaptive attacker, e.g. novel-bus rule + per-model WLS-BDD aggregate), IEEE118 adaptive runs (~15 min per run), an attacker that targets the chi-square statistic directly, a derived G3 bound; (2) Stage 6 realism (N-1 audit = objective 10, noise, topology twin); (3) Stage 7 final gate + manuscript. Also open: IEEE118 resume-exactness check (explains the bus-115 false positives of the novel-bus v3 test), collusion vs FLAME/FoolsGold, IEEE300 for objectives 11/12.
+- Conventions that bit us: pre-register before running any test and commit the file first; a clean+branch pair must use the SAME torch thread count (3 for IEEE39/118, 2 for IEEE14 seeds 2+); long runs die with the laptop session -> use `v2/stage2/run_queue.py` (`--reset-locks` after a crash) and `v2/stage2/run_population_job.py` / `run_phase_c.py` resume (relaunch WITHOUT --force); launch with PowerShell Start-Process -WindowStyle Hidden, request keep-awake; never re-extract committed features at a different thread count (restore committed npz); Kaggle browser upload is blocked (Chrome local-network protection, 10 MB tool cap) so run locally unless the user drags files in.
+- Commit with explicit pathspecs; attribution line `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+
 # Project
 - **PhysBDD** — Physics-Residual Integrity Auditing for Federated Physics-Informed Digital Twins in Smart Power Grids.
 - Objective: characterize a training-time/federated backdoor on a PINN grid digital twin, build PhysBDD to catch it, then harden/validate the result.
