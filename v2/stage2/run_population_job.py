@@ -126,12 +126,16 @@ def train(grid, seed, spec, mode, ckpt_dir, clean_branch=None):
     total_samples = sum(sample_counts)
     n_in = client_data[0]["X"].shape[1]
 
+    attack_start = (spec or {}).get("attack_start", ATTACK_ROUNDS[0])   # Stage 5 round 3: longer window
+    assert not (mode == "branch" and attack_start <= BRANCH_ROUND), "an attack starting before round 80 cannot be branched"
     atk_cfg = AttackConfig(grid=grid, n_malicious_clients=1, malicious_client_ids=(0,),
-                           attack_every_round=False, attack_rounds=ATTACK_ROUNDS, lambda_bd=LAMBDA_BD)
-    if spec is not None and spec.get("evasion"):   # Stage 5 adaptive attacker (v2/stage5); the clean path is untouched
+                           attack_every_round=False, attack_rounds=tuple(range(attack_start, ATTACK_ROUNDS[-1] + 1)),
+                           lambda_bd=LAMBDA_BD)
+    if spec is not None and (spec.get("evasion") or spec.get("pattern")):   # Stage 5 adaptive attacker (v2/stage5); clean path untouched
         sys.path.insert(0, str(ROOT / "v2" / "stage5"))
         from adaptive_attack import AdaptiveSoftAttack
-        attacker = AdaptiveSoftAttack(atk_cfg, n_bus, x_scaler, device=DEVICE, evasion=spec["evasion"])
+        attacker = AdaptiveSoftAttack(atk_cfg, n_bus, x_scaler, device=DEVICE, evasion=spec.get("evasion"),
+                                      pattern=spec.get("pattern", False))
     else:
         attacker = SoftTargetAttack(atk_cfg, n_bus, x_scaler, device=DEVICE)
     offset = (spec or VARIANTS[grid][PRIMARY])["offset"]
@@ -196,7 +200,8 @@ def train(grid, seed, spec, mode, ckpt_dir, clean_branch=None):
                     width=arch["width"], depth=arch["depth"], local_epochs=fed_cfg["local_epochs"],
                     batch_size=fed_cfg["batch_size"], lr=lr_r, lambda_data=1.0, lambda_phys=arch["lambda_phys"],
                     v_scale=v_scale, theta_scale=theta_scale, grad_clip=fed_cfg["grad_clip"])
-                new_state, _g = attacker.scale_attack(cstate, poisoned, fed_cfg["n_clients"], own_w)
+                # Stage 5 round 3: boost beta scales gamma = beta / own weight (beta = 1: unchanged)
+                new_state, _g = attacker.scale_attack(cstate, poisoned, fed_cfg["n_clients"], own_w / (spec or {}).get("boost", 1.0))
                 states.append(new_state)
             else:
                 states.append(honest[client.client_id])

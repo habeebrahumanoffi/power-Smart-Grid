@@ -1,4 +1,4 @@
-# Stage 5 — adaptive attacker vs the current detectors (two rounds of co-evolution)
+# Stage 5 — adaptive attacker vs the current detectors (three rounds)
 
 Dates: 2026-12-02. Pre-registration: `PREREG_STAGE5.md` (commit `704e3ec`, before any adaptive run). Code: `adaptive_attack.py` (attacker),
 `configs.py` (14 configurations), `run_sweep.py`, `s5_evaluate.py`. Outputs: `reports/v2_stage5/adaptive_{dev,test}_{runs,summary}.csv`,
@@ -54,7 +54,7 @@ On IEEE14 all three detectors flag all 7 runs of every configuration, including 
 ## Verdict
 
 - Novel-bus rule (the project's best blind-confirmed detector): **not robust** to a white-box adaptive attacker on IEEE39.
-- Classical WLS-BDD aggregated per model: **robust through both rounds** (0/29 adaptive runs evade), the strongest defense found so far,
+- Classical WLS-BDD aggregated per model: **robust through all three rounds** (0/43 adaptive runs evade), the strongest defense found so far,
   but not provably (G3), and with the Stage 4 caveat that it needs real measured injections and a clean reference.
 - Objective 9 (adaptive robustness): partial. The finding is that robustness comes from the WLS-BDD component, not from PhysBDD's residual-structure signals.
 
@@ -105,6 +105,36 @@ Verdicts against the pre-registered criteria:
   working adaptive attack on IEEE39. The G3 bound says a stronger attacker is not ruled out; the obvious next test is an attack built to
   minimise collateral voltage error (e.g. no ×5 boost, a longer attack window, or a target that includes the optimal multi-bus pattern).
 
+## Round 3 — a quiet, low-collateral attack, 2026-12-03
+
+Pre-registration: `PREREG_STAGE5_QUIET.md` (commit `00bd85e`). Motivated by a post hoc split of the held-out runs: 61% of the plain
+attack's chi-square excess over the paired clean model came from the **non-triggered** samples (about +7 each; +51 on each triggered one),
+collateral damage of the ×5 boost, which in effect replaces the global model with the attacker's. Levers: weaker boost β (γ = β/own weight),
+a longer attack window (rounds 40–99, full runs), and a multi-bus training target following the cost-minimising pattern of the bound. The
+control (β = 1, no pattern) reproduced the existing attack **bit-for-bit**. Code: `adaptive_attack.py` (`pattern`), `configs.py` (`NAMES_R3`),
+`run_population_job.py` (`boost`, `attack_start`). Outputs: `adaptive_{r3dev,r3test}_*`, `selected_configs_r3.txt`.
+
+Development (seeds 1–3): **β = 0.4 kills the attack** (lift ≈ 0.10–0.14, with or without the pattern), and **a 60-round window does not
+rescue it** (lift 0.10–0.12) — yet even these failed attacks stay above the WLS threshold (mean statistic 12.4–13.9 vs 10.94). The pattern
+alone keeps the attack at full strength (lift 0.90) but barely lowers the statistic. β = 0.6 keeps it effective (lift 0.67–0.68). Selected by the
+rule: `Qpb0.6`, `Qb0.6`.
+
+| Held-out seeds 4–10 | valid | lift | KS | mean statistic (thr 10.94) | excess triggered / non-triggered | evades novel-bus | evades D1 | evades WLS mean | evades J90 |
+|---|---|---|---|---|---|---|---|---|---|
+| Plain B5 (A) | 7/7 | 0.84 | 0.092 | 20.3 | 50.8 / 7.3 | 0/7 | 7/7 | 0/7 | 0/7 |
+| `Qb0.6` | 7/7 | 0.58 | 0.062 | 16.3 | 29.2 / 4.9 | **7/7** | 7/7 | **0/7** | **0/7** |
+| `Qpb0.6` | 7/7 | 0.60 | 0.065 | 15.5 | 24.8 / 4.4 | **7/7** | 7/7 | **0/7** | **0/7** |
+
+- **The quiet attack works against PhysBDD's signals**: it evades the novel-bus rule and D1 in 14/14 held-out runs (Wilson 0.78–1.00),
+  is stealthier than the plain attack (KS 0.04–0.08), and keeps lift 0.52–0.67.
+- **It does not beat classical WLS-BDD** (pre-registered criterion: not met): 0/14 evade the mean or J90 (0.00–0.22); the closest run is still
+  1.34× the mean threshold. The levers cut both halves of the excess (triggered −45%, non-triggered −35%) but not nearly enough: getting under
+  the threshold needs a total excess of only about 1.4, and at the point where the attack stops working it is still above 2.
+
+**All three rounds, IEEE39 held-out, 43 valid adaptive runs:** novel-bus rule evaded 42/43; WLS-BDD mean evaded **0/43** (Wilson 0.00–0.08);
+no run evades all detectors. Across weaker-boost, longer-window, pattern-target and chi-square-optimising variants, no operating point with an
+effective attack under the WLS threshold was found. The linearised bound still leaves room in principle; these levers did not reach it.
+
 ## Limits
 
 - White-box attacker: knows the loss structure, the target bus and (via `mu_fid`) which errors matter, but not the detector thresholds.
@@ -115,5 +145,5 @@ Verdicts against the pre-registered criteria:
   7 test seeds per configuration give wide intervals (e.g. 7/7 → 0.65–1.00).
 - Test seeds 4–10 had been used in earlier Stage 3 analyses of the plain attack; the adaptive runs, the selection (development seeds
   only) and all thresholds are new or clean-only, so the selection is not tuned on the test seeds.
-- G2 was run as one retuning of each side (round 2 above) and G3 as a linearised bound; no third round, and the bound-achieving
-  low-collateral attack has not been built.
+- G2 was run as one retuning of each side (round 2) and G3 as a linearised bound; round 3 tried a quiet attack (boost, window, pattern).
+  A bound-achieving attack (e.g. optimising the final aggregated model rather than one client, or several coordinated clients) has not been built.

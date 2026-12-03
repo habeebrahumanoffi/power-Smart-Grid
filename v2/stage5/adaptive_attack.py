@@ -28,7 +28,7 @@ TERMS = ("mu_res", "mu_conc", "mu_bus", "mu_fid", "mu_chi")
 
 
 class AdaptiveSoftAttack(SoftTargetAttack):
-    def __init__(self, cfg, n_bus, x_scaler, device="cpu", evasion=None):
+    def __init__(self, cfg, n_bus, x_scaler, device="cpu", evasion=None, pattern=False):
         super().__init__(cfg, n_bus, x_scaler, device)
         ev = dict(evasion or {})
         unknown = set(ev) - set(TERMS)
@@ -38,6 +38,24 @@ class AdaptiveSoftAttack(SoftTargetAttack):
         if self.mu["mu_chi"]:   # round 2: linearised chi-square weight (deterministic, from the training-data operating point)
             from s5_chi import chi_matrix
             self.M = chi_matrix(cfg.grid)
+        # round 3 (PREREG_STAGE5_QUIET.md): train triggered samples toward the cost-minimising multi-bus pattern of the bound
+        self.pattern = None
+        if pattern:
+            from s5_chi import chi_matrix
+            Mp = torch.linalg.pinv(chi_matrix(cfg.grid), hermitian=True)
+            tb = cfg.trigger.target_bus
+            self.pattern = (Mp[:, tb] / Mp[tb, tb]).float()          # p_b = 1, other buses about 1/3
+            self.others = torch.arange(n_bus) != tb
+
+    def falsify_target(self, V_true, mask):
+        if self.pattern is None:
+            return super().falsify_target(V_true, mask)
+        V_target = V_true.clone()
+        tv = V_true[mask, self.trigger.target_bus]
+        direction = torch.sign(torch.tensor(self.trigger.safe_vm, dtype=tv.dtype) - tv)
+        direction = torch.where(direction == 0, torch.ones_like(direction), direction)
+        V_target[mask] = V_true[mask] + (direction * self.offset)[:, None] * self.pattern
+        return V_target
 
     def _step(self, model, optimizer, X, V_true, theta_true, V_target, mask,
               P_spec, Q_spec, Gt, Bt, v_scale, theta_scale,
@@ -55,6 +73,8 @@ class AdaptiveSoftAttack(SoftTargetAttack):
         if mask.any():
             tb = self.trigger.target_bus
             bd_loss = ((V_pred[mask, tb] - V_target[mask, tb]) ** 2).mean()
+            if self.pattern is not None:   # plus the mean over all other buses toward the pattern
+                bd_loss = bd_loss + ((V_pred[mask][:, self.others] - V_target[mask][:, self.others]) ** 2).mean()
             et = e[mask]
             tot = et.sum(dim=1) + 1e-12
             if self.mu["mu_res"]:

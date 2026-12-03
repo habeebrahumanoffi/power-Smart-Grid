@@ -13,7 +13,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import configs  # noqa: E402,F401  (registers the variants)
-from run_population_job import run_job  # noqa: E402
+from run_population_job import run_job, VARIANTS as J_VARIANTS  # noqa: E402
 from run_matrix import parse_seeds  # noqa: E402
 
 THREADS = {"ieee14": lambda s: 3 if s == 1 else 2, "ieee39": lambda s: 3, "ieee118": lambda s: 3}
@@ -32,7 +32,8 @@ for k, (seed, v) in enumerate(jobs):
     if k % n != i:
         continue
     torch.set_num_threads(THREADS[a.grid](seed))
-    m = run_job(a.grid, seed, v, "branch")
+    mode = "full" if J_VARIANTS[a.grid][v].get("attack_start", 80) < 80 else "branch"
+    m = run_job(a.grid, seed, v, mode)
     if m["status"] != "success":
         failed.append((seed, v, m.get("error")))
 print("SWEEP DONE", "failed:" if failed else "all ok", failed or "", flush=True)

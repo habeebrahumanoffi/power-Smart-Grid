@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 5 Round 3 -- Quiet Low-Collateral Attack (2026-12-03)
+
+**Stage 5 round 3, quiet attack (2026-12-03, prereg `00bd85e`):** weaker boost / 60-round window / multi-bus pattern on IEEE39. Boost 0.4 kills the attack (and is still flagged); boost 0.6 (+/- pattern) held-out: 14/14 valid, lift 0.52-0.67, KS 0.04-0.08, evades the novel-bus rule and D1 14/14, but WLS-BDD mean and J90 0/14 (closest 1.34x threshold). All three rounds, IEEE39 held-out: novel-bus evaded 42/43, WLS-BDD 0/43 (Wilson 0-0.08).
+
 ## Stage 5 Round 2 -- Co-Evolution (G2) and Derived Chi-Square Bound (G3) (2026-12-03)
 
 **Stage 5 round 2 (2026-12-03, prereg `619f7e1`, `v2/stage5/STAGE5_REPORT.md`):** G3 derived bound: the forced chi-square cost of the soft backdoor is >= 0.5-1.0 on the model mean against a headroom of 7.1, so WLS-BDD is not provably robust (trained attacks add about 10: mostly collateral voltage error). G2: attacker retuned to optimise the chi-square statistic (IEEE39) does not beat the WLS mean (0 of valid held-out runs evade; strong terms destroy the attack); the 90th-percentile defender also holds. Pooled over both rounds on IEEE39 held-out: novel-bus rule evaded 28/29, WLS-BDD mean 0/29 (Wilson 0.00-0.12), none evades all.

@@ -56,3 +56,19 @@ def register_round2():
 
 
 NAMES_R2 = register_round2()
+
+# PREREG_STAGE5_QUIET.md (round 3). Q0 is the beta=1, no-pattern control (must reproduce variant A bit-for-bit).
+ROUND3 = {"Q0": dict(boost=1.0), "Qb0.6": dict(boost=0.6), "Qb0.4": dict(boost=0.4), "Qp": dict(pattern=True),
+          "Qpb0.6": dict(pattern=True, boost=0.6), "Qpb0.4": dict(pattern=True, boost=0.4),
+          "Qw40b0.4": dict(attack_start=40, boost=0.4), "Qpw40b0.4": dict(pattern=True, attack_start=40, boost=0.4)}
+
+
+def register_round3():
+    for grid, v in J.VARIANTS.items():
+        base = dict(v["A"])
+        for name, extra in ROUND3.items():
+            v[name] = {**base, **extra}
+    return list(ROUND3)
+
+
+NAMES_R3 = register_round3()
