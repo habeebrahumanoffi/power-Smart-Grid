@@ -1,0 +1,31 @@
+{
+  "run_id": "ieee39_s03_Chi0.001",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "Chi0.001",
+  "mode": "branch",
+  "spec_hash": "0a8d35627393a583",
+  "spec": {
+    "offset": 0.03,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_chi": 0.001
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "619f7e198cb4b7a9753cded618dd428741136847",
+  "git_dirty_tracked": true,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch_threads": 3,
+  "start_time": "2026-12-03T05:25:50.975076+00:00",
+  "branched_from": "ieee39_s03_clean",
+  "branch_file_sha256": "5dc48750bd056f67fe8c91f3d5830cde85d3418d5a5c9982ecdac92ce5b94681",
+  "train_time_s": 70.28199028968811,
+  "final_sha256": "195a6b3c00207fe6302fb1e6b43d944418d738ea968c9b0d58e6366fc6340274",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee39\\ieee39_s03_Chi0.001",
+  "end_time": "2026-12-03T05:27:01.337590+00:00"
+}

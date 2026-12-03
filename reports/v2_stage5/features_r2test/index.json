@@ -1,0 +1,268 @@
+[
+ {
+  "run_id": "ieee39_s01_Chi0.0001",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "Chi0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_Chi0.001",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "Chi0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_Chi0.01",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "Chi0.01",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_Chi0.1",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "Chi0.1",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_ChiRes0.01",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "ChiRes0.01",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s01_ChiRes0.1",
+  "grid": "ieee39",
+  "seed": 1,
+  "variant": "ChiRes0.1",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_Chi0.0001",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "Chi0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_Chi0.001",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "Chi0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_Chi0.01",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "Chi0.01",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_Chi0.1",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "Chi0.1",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_ChiRes0.01",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "ChiRes0.01",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s02_ChiRes0.1",
+  "grid": "ieee39",
+  "seed": 2,
+  "variant": "ChiRes0.1",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_Chi0.0001",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "Chi0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_Chi0.001",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "Chi0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_Chi0.01",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "Chi0.01",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_Chi0.1",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "Chi0.1",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_ChiRes0.01",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "ChiRes0.01",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s03_ChiRes0.1",
+  "grid": "ieee39",
+  "seed": 3,
+  "variant": "ChiRes0.1",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s04_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 4,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s04_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 4,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s05_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 5,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s05_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 5,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s06_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 6,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s06_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 6,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s07_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 7,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s07_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 7,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s08_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 8,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s08_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 8,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s09_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 9,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s09_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 9,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s10_ChiRes0.0001",
+  "grid": "ieee39",
+  "seed": 10,
+  "variant": "ChiRes0.0001",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee39_s10_ChiRes0.001",
+  "grid": "ieee39",
+  "seed": 10,
+  "variant": "ChiRes0.001",
+  "n_snapshots": 10
+ }
+]

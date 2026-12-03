@@ -1,5 +1,9 @@
 # Changelog
 
+## Stage 5 Round 2 -- Co-Evolution (G2) and Derived Chi-Square Bound (G3) (2026-12-03)
+
+**Stage 5 round 2 (2026-12-03, prereg `619f7e1`, `v2/stage5/STAGE5_REPORT.md`):** G3 derived bound: the forced chi-square cost of the soft backdoor is >= 0.5-1.0 on the model mean against a headroom of 7.1, so WLS-BDD is not provably robust (trained attacks add about 10: mostly collateral voltage error). G2: attacker retuned to optimise the chi-square statistic (IEEE39) does not beat the WLS mean (0 of valid held-out runs evade; strong terms destroy the attack); the 90th-percentile defender also holds. Pooled over both rounds on IEEE39 held-out: novel-bus rule evaded 28/29, WLS-BDD mean 0/29 (Wilson 0.00-0.12), none evades all.
+
 ## Stage 5 First Round -- Adaptive Attacker vs Novel-Bus, WLS-BDD and D1 (2026-12-02)
 
 **Stage 5 first round (2026-12-02, `v2/stage5/STAGE5_REPORT.md`, prereg `704e3ec`):** adaptive B5 attacker with 4 evasion terms (residual, concentration, target-bus share, voltage fidelity), 14 configurations, 127 runs; dev seeds 1-3, held-out seeds 4-10 (IEEE14, IEEE39). IEEE39 held-out: the novel-bus rule is evaded in 20/21 valid runs (Wilson 0.77-0.99) at a cost of 7-22 points of lift and KS rising to 0.127-0.148 (edge of the 0.15 line); classical WLS-BDD is evaded in 0/21 (0.00-0.15) and no run evades all three detectors; strongest joint setting destroys the attack (lift 0). IEEE14: nothing evades. IEEE118 not run; G2 co-evolution and a derived G3 bound not done.

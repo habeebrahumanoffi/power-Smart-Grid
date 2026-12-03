@@ -2,13 +2,14 @@
 Stage 5 -- adaptive B5 soft-target attacker (design: v2/stage5/PREREG_STAGE5.md).
 
 Subclasses v2/phase_b_repair/soft_target_attack.py:SoftTargetAttack (B5, unchanged: soft target, scale_attack boost,
-trigger) and overrides only the per-step loss `_step` (the base `generate_poison_update` calls it), adding four evasion terms
+trigger) and overrides only the per-step loss `_step` (the base `generate_poison_update` calls it), adding evasion terms (four in round 1, a fifth in round 2)
 computed on the attacker's own batch:
 
   mu_res   mean per-sample physics residual  e = (P_spec-P_hat)^2 + (Q_spec-Q_hat)^2  on triggered samples
   mu_conc  mean Herfindahl concentration  sum_b p_b^2  of the per-bus residual shares p_b = e_b / sum e  (triggered samples)
   mu_bus   mean share of the residual at the TARGET bus  e_target / sum e  (triggered samples)   -> novel-bus rule
   mu_fid   mean squared voltage error on NON-triggered samples ((V_pred-V_true)/v_scale)^2         -> WLS-BDD / KS
+  mu_chi   (round 2) mean linearised chi-square increment dV^T M dV over ALL samples, dV = V_pred - V_true (s5_chi.chi_matrix)
 
 With all four at 0 the loss is exactly the base B5 loss (so the non-adaptive attack is the mu=0 member of the family).
 """
@@ -23,7 +24,7 @@ sys.path.insert(0, str(ROOT / "v2" / "phase_b_repair"))
 from pinn.physics_loss import power_flow_pq  # noqa: E402
 from soft_target_attack import SoftTargetAttack  # noqa: E402
 
-TERMS = ("mu_res", "mu_conc", "mu_bus", "mu_fid")
+TERMS = ("mu_res", "mu_conc", "mu_bus", "mu_fid", "mu_chi")
 
 
 class AdaptiveSoftAttack(SoftTargetAttack):
@@ -33,6 +34,10 @@ class AdaptiveSoftAttack(SoftTargetAttack):
         unknown = set(ev) - set(TERMS)
         assert not unknown, f"unknown evasion terms {unknown}"
         self.mu = {t: float(ev.get(t, 0.0)) for t in TERMS}
+        self.M = None
+        if self.mu["mu_chi"]:   # round 2: linearised chi-square weight (deterministic, from the training-data operating point)
+            from s5_chi import chi_matrix
+            self.M = chi_matrix(cfg.grid)
 
     def _step(self, model, optimizer, X, V_true, theta_true, V_target, mask,
               P_spec, Q_spec, Gt, Bt, v_scale, theta_scale,
@@ -60,6 +65,9 @@ class AdaptiveSoftAttack(SoftTargetAttack):
                 extra = extra + self.mu["mu_bus"] * (et[:, tb] / tot).mean()
         if self.mu["mu_fid"] and (~mask).any():
             extra = extra + self.mu["mu_fid"] * (((V_pred[~mask] - V_true[~mask]) / v_scale) ** 2).mean()
+        if self.mu["mu_chi"]:
+            dV = (V_pred - V_true).double()
+            extra = extra + self.mu["mu_chi"] * torch.einsum("bi,ij,bj->b", dV, self.M, dV).mean().float()
 
         total = clean_loss + lambda_bd * bd_loss + extra
         optimizer.zero_grad()

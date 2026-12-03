@@ -1,4 +1,4 @@
-# Stage 5 — adaptive attacker vs the current detectors (first round)
+# Stage 5 — adaptive attacker vs the current detectors (two rounds of co-evolution)
 
 Dates: 2026-12-02. Pre-registration: `PREREG_STAGE5.md` (commit `704e3ec`, before any adaptive run). Code: `adaptive_attack.py` (attacker),
 `configs.py` (14 configurations), `run_sweep.py`, `s5_evaluate.py`. Outputs: `reports/v2_stage5/adaptive_{dev,test}_{runs,summary}.csv`,
@@ -54,9 +54,56 @@ On IEEE14 all three detectors flag all 7 runs of every configuration, including 
 ## Verdict
 
 - Novel-bus rule (the project's best blind-confirmed detector): **not robust** to a white-box adaptive attacker on IEEE39.
-- Classical WLS-BDD aggregated per model: **robust** in this first round (0/21 evasion), the strongest defense found so far, with the
-  Stage 4 caveat that it needs real measured injections and a clean reference.
+- Classical WLS-BDD aggregated per model: **robust through both rounds** (0/29 adaptive runs evade), the strongest defense found so far,
+  but not provably (G3), and with the Stage 4 caveat that it needs real measured injections and a clean reference.
 - Objective 9 (adaptive robustness): partial. The finding is that robustness comes from the WLS-BDD component, not from PhysBDD's residual-structure signals.
+
+## Round 2 — co-evolution (G2) and derived bound (G3), 2026-12-03
+
+Pre-registration: `PREREG_STAGE5_G2.md` (commit `619f7e1`, before any of it was computed or run). Code: `s5_chi.py` (linearised
+chi-square weight and bound), `mu_chi` term in `adaptive_attack.py`, `s5_evaluate_r2.py`. Outputs: `reports/v2_stage5/g3_bound.json`,
+`g3_optimal_pattern.json`, `adaptive_{r2dev,r2test}_{runs,summary,samples}.csv`, `selected_configs_r2.txt`. IEEE39 only.
+(The evaluator is pinned to 4 torch threads: the model forward pass in float32 depends on the thread count, and its per-sample statistic
+then reproduces the committed Stage 4 file exactly. Round-1 evaluations ran at 8–10 threads; the effect is of order 1e-5 against margins
+of 1.7×.)
+
+### G3 — derived bound
+
+Linearisation check: noise floor + `δVᵀMδV` reproduces the true statistic (clean 9.61 vs 9.46; attacked 19.26 vs 19.06). A successful
+soft-target hit forces a shift of at least 0.01 p.u. at bus 35; even if the attacker may adjust every other bus optimally, the minimum
+cost is **14.9 per successful triggered sample**, i.e. at least **0.50 (lift 0.4) / 0.99 (lift 0.8)** added to the mean statistic. The
+headroom between the threshold (10.94) and the noise floor (3.85) is 7.09. **So the bound does not make the detector robust**: the forced
+part of the cost is small against the headroom.
+*Post hoc interpretation (not pre-registered):* the cost-minimising pattern also shifts all 38 other buses by about 0.003 (a third of the
+target shift) in a coordinated way, and saves only a third compared with shifting the target bus alone (14.9 vs 22.3). The trained attacks
+add about 10 to the mean statistic, roughly ten times the forced minimum — most of what gives them away is **collateral voltage error**, not
+the backdoor itself.
+
+### G2 — attacker retuned against the surviving detector, then the defender retuned
+
+Attacker round 2 adds `mu_chi · mean(δVᵀMδV)` (alone, `Chi{μ}`; or with round 1's `mu_res` = 1, `ChiRes{μ}`), μ ∈ {1e-4 … 1e-1}.
+Development, seeds 1–3: **μ ≥ 0.01 destroys the attack (lift 0.00)**; mild values keep it (lift 0.43–0.86) and lower the mean statistic
+(about 19 → 13) but never below the threshold; no configuration evaded the mean or the new 90th-percentile defender. Selected by the
+pre-registered rule: `ChiRes0.0001`, `ChiRes0.001`.
+
+Held-out seeds 4–10 (valid runs only count as evasions):
+
+| Attack (held-out) | valid | lift | KS | evades novel-bus | evades WLS mean | evades D1 | evades J90 | evades all four |
+|---|---|---|---|---|---|---|---|---|
+| Plain B5 (A) | 7/7 | 0.84 | 0.092 | 0/7 | 0/7 | 7/7 | 0/7 | 0/7 |
+| `ChiRes0.0001` (round 2) | 7/7 | 0.74 | 0.138 | 7/7 | **0/7** | 6/7 | **0/7** | 0/7 |
+| `ChiRes0.001` (round 2) | **1/7** | 0.35 | 0.132 | 1/1 | 0/1 | 1/1 | 0/1 | 0/1 |
+| Round-1 selection (3 configs) | 21/21 | 0.72 | 0.138 | 20/21 | 0/21 | 17/21 | 0/21 | 0/21 |
+| **All adaptive, pooled** | 29 valid | 0.72 | 0.137 | **28/29** (0.83–0.99) | **0/29** (0.00–0.12) | 24/29 | **0/29** (0.00–0.12) | **0/29** |
+
+Verdicts against the pre-registered criteria:
+- **Attacker round 2 does not beat the WLS mean** (0 of the valid runs of either selected configuration evade it). Pushing the statistic
+  down harder (`ChiRes0.001`) destroys the attack on 6 of 7 seeds before the statistic reaches the threshold.
+- **The J90 defender holds** (0 evasions among valid runs, round 1 and round 2). It adds nothing demonstrable over the mean here: on the one
+  invalid run where they disagree (`s08 ChiRes0.001`), the mean flags and J90 does not.
+- **Co-evolution so far favours the defender**: after one retuning on each side, classical WLS-BDD aggregated per model still flags every
+  working adaptive attack on IEEE39. The G3 bound says a stronger attacker is not ruled out; the obvious next test is an attack built to
+  minimise collateral voltage error (e.g. no ×5 boost, a longer attack window, or a target that includes the optimal multi-bus pattern).
 
 ## Limits
 
@@ -68,5 +115,5 @@ On IEEE14 all three detectors flag all 7 runs of every configuration, including 
   7 test seeds per configuration give wide intervals (e.g. 7/7 → 0.65–1.00).
 - Test seeds 4–10 had been used in earlier Stage 3 analyses of the plain attack; the adaptive runs, the selection (development seeds
   only) and all thresholds are new or clean-only, so the selection is not tuned on the test seeds.
-- Not done: G2 (two co-evolution rounds: retune the defender against this attacker, then retune the attacker) and a derived G3 bound
-  from the power-flow sensitivity matrix; only the empirical lift-vs-weight bound above exists.
+- G2 was run as one retuning of each side (round 2 above) and G3 as a linearised bound; no third round, and the bound-achieving
+  low-collateral attack has not been built.

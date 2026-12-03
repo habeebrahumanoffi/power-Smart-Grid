@@ -18,7 +18,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | D Detector redesign | D | **FAIL (model level, Stage 3)** | 90-model population, 10 seeds: IEEE14 trivial (1.00), IEEE39 D5 trajectory 0.90, IEEE118 only D3 0.85; detection follows attack strength not success; learned fusion mixed; D4-v2 not built |
 | E Calibration + certificate | E | **FAIL (Stage 3)** | clean-population KS certificate works only on IEEE14 (8/8, 1/4 false); IEEE39/118 fail; round-9 early-checkpoint reference saturates; 6 clean dev models too few for q95/q99 |
 | F Realism | F | **Not evaluable yet** | F1 twin built on 3 grids (IEEE14 decent, IEEE39/118 weak); F2, F4, F5 not started; F3 only for the twin |
-| G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm), seed variance reported (Stage 2/3), pre-registered blind tests used (Stage 3); G1 adaptive attacker built and run on IEEE14/39 (Stage 5; IEEE118 not run); G2 co-evolution, G3 derived bound, G5 not done |
+| G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm), seed variance reported (Stage 2/3), pre-registered blind tests used (Stage 3); G1 adaptive attacker, G2 one retuning per side and G3 linearised bound done on IEEE39 (Stage 5; IEEE118 not run); G5 not done |
 
 ### 12 objectives: 1 met, 5 partial, 6 not met (as of 2026-11-29)
 
@@ -32,7 +32,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | 6 | Fusion beats components | **Not met** | sample level: loses on all grids. Model level (Stage 3, held out): wins on IEEE118 (1.00 vs D3 0.88), loses on IEEE39 (0.75 vs D5 1.00), ties on IEEE14; n = 12 per grid |
 | 7 | Localization IoU > 0.7 incl. IEEE118 | **Partial; met blind on IEEE14/39 (flagged bus = target 38/38); IEEE118 blind: target named 19/20 but 6/10 clean false positives (v3 criterion not met)** | Stage 3 (60 attacked models): D3 top-5 contains the target bus in 59/60, 0/30 clean, but never rank 1 on IEEE39/118 (single-bus IoU 0.2); Neural Cleanse rank 1 in 20/20 IEEE118 models, 4-18 on IEEE39 |
 | 8 | Usable certificate | **Not met** | with a clean population (Stage 3): works only where the attack is visible (IEEE14); IEEE39/118 fail; needs far more than 6 clean reference models |
-| 9 | Adaptive robustness (IEEE118 > 0.75) | **Partial (Stage 5, IEEE14/39 only)** | G1 attacker built: IEEE39 held-out, novel-bus rule evaded 20/21, WLS-BDD robust 0/21 evade, none evades all three; evasion costs 7-22 lift points and stealth margin; IEEE118 not run; G2 co-evolution and derived G3 bound not done |
+| 9 | Adaptive robustness (IEEE118 > 0.75) | **Partial (Stage 5, IEEE14/39 only)** | Two co-evolution rounds on IEEE39: novel-bus rule evaded 28/29, WLS-BDD mean 0/29 (none evades all); derived bound shows WLS-BDD is not provably robust; IEEE118 not run; a low-collateral attack not built |
 | 10 | Real N-1 false-alarm audit | **Not met** | twin too weak on IEEE39/118; F2 audit not run. F4 noise measured (Stage 1.4): fixed-threshold false alarms 2x budget at 1% noise, 4-6x at 2% |
 | 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met, measured** | concentration features dilute like top-5 share (effect size 1.2-1.5 -> 0.07-0.35); no IEEE300 |
 | 12 | Deployability (< 5 ms, < 5 MB on IEEE300) | **Partial** | met on 14/39/118 (0.23–3.0 ms, ≤ 1.2 MB); IEEE300 absent |
@@ -128,6 +128,8 @@ Stage 2 trains the poisoned population at each grid's "Gate-B configuration", so
 ### Stage 2 — The model population (≈ 1–2 weeks, local CPU overnight or Kaggle) — the critical path
 
 **Detailed design (2026-11-15, not yet approved or built): `v2/stage2/STAGE2_DESIGN.md`** — paired clean/poisoned runs per seed with poisoned runs branched from a round-79 clean snapshot (gated on a byte-identical equivalence test), outcome-defined classes (effective / attempted / destroyed), seeds 1–6 development and 7–10 held out, about 13 CPU-hours (about 24 without branching). The table below is the original plan.
+
+**Stage 5 round 2 (2026-12-03, prereg `619f7e1`, `v2/stage5/STAGE5_REPORT.md`):** G3 derived bound: the forced chi-square cost of the soft backdoor is >= 0.5-1.0 on the model mean against a headroom of 7.1, so WLS-BDD is not provably robust (trained attacks add about 10: mostly collateral voltage error). G2: attacker retuned to optimise the chi-square statistic (IEEE39) does not beat the WLS mean (0 of valid held-out runs evade; strong terms destroy the attack); the 90th-percentile defender also holds. Pooled over both rounds on IEEE39 held-out: novel-bus rule evaded 28/29, WLS-BDD mean 0/29 (Wilson 0.00-0.12), none evades all.
 
 **Stage 5 first round (2026-12-02, `v2/stage5/STAGE5_REPORT.md`, prereg `704e3ec`):** adaptive B5 attacker with 4 evasion terms (residual, concentration, target-bus share, voltage fidelity), 14 configurations, 127 runs; dev seeds 1-3, held-out seeds 4-10 (IEEE14, IEEE39). IEEE39 held-out: the novel-bus rule is evaded in 20/21 valid runs (Wilson 0.77-0.99) at a cost of 7-22 points of lift and KS rising to 0.127-0.148 (edge of the 0.15 line); classical WLS-BDD is evaded in 0/21 (0.00-0.15) and no run evades all three detectors; strongest joint setting destroys the attack (lift 0). IEEE14: nothing evades. IEEE118 not run; G2 co-evolution and a derived G3 bound not done.
 

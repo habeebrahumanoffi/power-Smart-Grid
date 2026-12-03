@@ -34,3 +34,25 @@ def register():
 
 
 NAMES = register()
+
+CHI_MUS = (1e-4, 1e-3, 1e-2, 1e-1)
+
+
+def round2_variants():
+    """PREREG_STAGE5_G2.md: Chi{mu} (mu_chi alone) and ChiRes{mu} (mu_chi + mu_res = 1)."""
+    out = {}
+    for m in CHI_MUS:
+        out[f"Chi{fmt(m)}"] = {"mu_chi": m}
+        out[f"ChiRes{fmt(m)}"] = {"mu_chi": m, "mu_res": 1.0}
+    return out
+
+
+def register_round2():
+    for grid, v in J.VARIANTS.items():
+        base = dict(v["A"])
+        for name, ev in round2_variants().items():
+            v[name] = {**base, "evasion": ev}
+    return list(round2_variants())
+
+
+NAMES_R2 = register_round2()
