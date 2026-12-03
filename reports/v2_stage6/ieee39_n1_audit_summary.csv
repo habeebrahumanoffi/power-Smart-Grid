@@ -1,0 +1,9 @@
+grid,cls,admittance,n_models,n_samples_per_model,d1_flag_rate_mean,d1_flag_rate_ci,wls_flag_rate_mean,wls_flag_rate_ci
+ieee39,base,base,10,60,0.043333333333333335,"[np.float64(0.03), np.float64(0.063)]",0.26666666666666666,"[np.float64(0.233), np.float64(0.303)]"
+ieee39,post_outage_line10,base,10,20,1.0,"[np.float64(0.981), 1]",1.0,"[np.float64(0.981), 1]"
+ieee39,post_outage_line10,oracle,10,20,1.0,"[np.float64(0.981), 1]",1.0,"[np.float64(0.981), 1]"
+ieee39,post_outage_line11,base,10,20,1.0,"[np.float64(0.981), 1]",1.0,"[np.float64(0.981), 1]"
+ieee39,post_outage_line11,oracle,10,20,1.0,"[np.float64(0.981), 1]",1.0,"[np.float64(0.981), 1]"
+ieee39,post_outage_line12,base,10,20,1.0,"[np.float64(0.981), 1]",0.665,"[np.float64(0.597), np.float64(0.727)]"
+ieee39,post_outage_line12,oracle,10,20,0.9499999999999998,"[np.float64(0.91), np.float64(0.973)]",0.665,"[np.float64(0.597), np.float64(0.727)]"
+ieee39,stress_top10load,base,10,45,0.08222222222222222,"[np.float64(0.06), np.float64(0.111)]",0.34444444444444444,"[np.float64(0.302), np.float64(0.389)]"
