@@ -1,0 +1,31 @@
+{
+  "run_id": "ieee118_s01_Efid0.01",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Efid0.01",
+  "mode": "branch",
+  "spec_hash": "e7cc6ade64069e73",
+  "spec": {
+    "offset": 0.03,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_fid": 0.01
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "b2ce234a090f4c141f43fe4626b477d5c4bbf1d3",
+  "git_dirty_tracked": false,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch_threads": 3,
+  "start_time": "2026-12-03T08:26:31.063610+00:00",
+  "branched_from": "ieee118_s01_clean",
+  "branch_file_sha256": "2cfee40d76c764e3e1ab55813f38d8bd04d2febc63874712263ec2f776c7d618",
+  "train_time_s": 2002.1137645244598,
+  "final_sha256": "d132628a033a546f0f981d54fd5034c2c8d0966ef7763b41312432da09e3b5af",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee118\\ieee118_s01_Efid0.01",
+  "end_time": "2026-12-03T08:59:53.673695+00:00"
+}

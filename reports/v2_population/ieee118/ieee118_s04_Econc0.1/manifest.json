@@ -1,0 +1,25 @@
+{
+  "run_id": "ieee118_s04_Econc0.1",
+  "grid": "ieee118",
+  "seed": 4,
+  "variant": "Econc0.1",
+  "mode": "branch",
+  "spec_hash": "f73fd1d5908e5166",
+  "spec": {
+    "offset": 0.03,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_conc": 0.1
+    }
+  },
+  "status": "running",
+  "error": null,
+  "git_commit": "d91b8c5e5ab11e8d10f01f65bb4dff814c8a5c0a",
+  "git_dirty_tracked": false,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch_threads": 3,
+  "start_time": "2026-12-04T06:44:59.248982+00:00"
+}

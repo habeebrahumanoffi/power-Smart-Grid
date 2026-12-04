@@ -1,0 +1,25 @@
+{
+  "run_id": "ieee118_s05_Ebus0.01",
+  "grid": "ieee118",
+  "seed": 5,
+  "variant": "Ebus0.01",
+  "mode": "branch",
+  "spec_hash": "26ea85c6c7c8a6d7",
+  "spec": {
+    "offset": 0.03,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_bus": 0.01
+    }
+  },
+  "status": "running",
+  "error": null,
+  "git_commit": "d91b8c5e5ab11e8d10f01f65bb4dff814c8a5c0a",
+  "git_dirty_tracked": false,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch_threads": 3,
+  "start_time": "2026-12-04T06:45:01.515970+00:00"
+}

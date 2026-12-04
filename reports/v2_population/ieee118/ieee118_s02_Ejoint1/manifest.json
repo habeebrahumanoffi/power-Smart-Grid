@@ -1,0 +1,34 @@
+{
+  "run_id": "ieee118_s02_Ejoint1",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Ejoint1",
+  "mode": "branch",
+  "spec_hash": "ee393a588451221c",
+  "spec": {
+    "offset": 0.03,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_res": 1.0,
+      "mu_conc": 1.0,
+      "mu_bus": 1.0,
+      "mu_fid": 1.0
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "d91b8c5e5ab11e8d10f01f65bb4dff814c8a5c0a",
+  "git_dirty_tracked": false,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch_threads": 3,
+  "start_time": "2026-12-03T16:14:53.580044+00:00",
+  "branched_from": "ieee118_s02_clean",
+  "branch_file_sha256": "b39a966019ee86c7b5effce59fb170008caf9fa69b42c89b2127702cc6292e8b",
+  "train_time_s": 1050.7779576778412,
+  "final_sha256": "3d12d39b474e70a2c6aaa07b12a22569e7bc529bfad0a41ec45e9b80c1111e09",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee118\\ieee118_s02_Ejoint1",
+  "end_time": "2026-12-03T16:32:24.834471+00:00"
+}
