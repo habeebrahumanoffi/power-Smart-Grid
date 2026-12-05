@@ -1,5 +1,12 @@
 # Changelog
 
+## Stage 6.3 N-1 Audit Complete, All 3 Grids; Stage 5 Closed (2026-12-05)
+
+- **(2026-12-05) Stage 6.3 N-1 audit COMPLETE, all 3 grids.** Deployed (topology-blind) pipeline's false-alarm rate jumps from ~0.05-0.14 (base/stress) to 0.59-1.00 (D1) / 0.60-1.00 (WLS) on genuine post-outage states, every grid. Oracle (true post-outage) admittance does not fix IEEE39/118 -- the twin's own prediction error at unseen topologies dominates, matching F1's R2=-1.27 generalization failure. Objective 10 met as a measured deployment-risk finding (`v2/stage6/STAGE6_N1_REPORT.md`).
+
+- **(2026-12-05) Stage 5 CLOSED (all 3 grids).** IEEE118 round-1 extension (prereg `067f9f3`) reproduces the IEEE39 pattern: D1 already misses the plain attack; novel-bus rule evaded 14/20 adaptive runs; WLS-BDD mean evaded 0/20. All 3 grids combined: WLS-BDD evaded 0/63 adaptive runs total, novel-bus evaded 62/63 -- WLS-BDD is the one detector never beaten.
+
+
 ## Stage 5 Round 3 -- Quiet Low-Collateral Attack (2026-12-03)
 
 **Stage 5 round 3, quiet attack (2026-12-03, prereg `00bd85e`):** weaker boost / 60-round window / multi-bus pattern on IEEE39. Boost 0.4 kills the attack (and is still flagged); boost 0.6 (+/- pattern) held-out: 14/14 valid, lift 0.52-0.67, KS 0.04-0.08, evades the novel-bus rule and D1 14/14, but WLS-BDD mean and J90 0/14 (closest 1.34x threshold). All three rounds, IEEE39 held-out: novel-bus evaded 42/43, WLS-BDD 0/43 (Wilson 0-0.08).

@@ -20,7 +20,9 @@ The full v2 program was later authorized and has since run Phases A-E plus most 
 1n. **Stage 5 first round — DONE 2026-12-02** (`v2/stage5/STAGE5_REPORT.md`): novel-bus rule evaded 20/21 on IEEE39; WLS-BDD robust (0/21); evasion has a cost window.
 1o. **Stage 5 round 2 (G2 + G3) — DONE 2026-12-03:** WLS-BDD mean unevaded (0/29 on IEEE39 held-out) but not provably robust; novel-bus rule evaded 28/29.
 1p. **Quiet attack — DONE 2026-12-03:** evades PhysBDD's signals (14/14) but never WLS-BDD (0/14).
-1q. **Next (decision):** Stage 6 (realism, N-1 false-alarm audit; test whether WLS-BDD survives topology change and noise); optionally IEEE118 adaptive runs. Open small items: IEEE118 resume-exactness check; collusion vs FLAME/FoolsGold.
+1q. **Stage 5 IEEE118 extension -- DONE 2026-12-05:** novel-bus evaded 14/20, WLS-BDD 0/20 (same pattern as IEEE39). Stage 5 CLOSED on all 3 grids: WLS-BDD evaded 0/63 total.
+1r. **Stage 6.3 N-1 audit -- DONE 2026-12-05, all 3 grids:** false-alarm rate saturates near 1.0 on genuine post-outage states; objective 10 met as a measurement.
+1s. **Next (decision):** Stage 6 remainder (F3 non-IID defense re-run, F5 IEEE300) or Stage 7 (final gate + manuscript). Open small items: IEEE118 resume-exactness check; collusion vs FLAME/FoolsGold.
 2. **Stage 2 — DONE 2026-11-27** (population; see 1g). Original plan: multi-seed model population (≥10 clean + 10 poisoned per grid, per-round snapshots, run manifests), ~18-25 CPU-hours. Unblocks objectives 5, 6, 8, seed variance, D4-v2, D5 and early-checkpoint calibration.
 3. Stage 3 done (1h-1k); Stage 4 code ready 2026-11-29 (FLAME, FoolsGold; runs pending); Stages 5-7 not started: adaptive attacker G1-G3 (should target the novel-bus detector), remaining realism (F2/F3/F5), final gate and manuscript.
 
