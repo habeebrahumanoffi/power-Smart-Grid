@@ -33,7 +33,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | 7 | Localization IoU > 0.7 incl. IEEE118 | **Partial; met blind on IEEE14/39 (flagged bus = target 38/38); IEEE118 blind: target named 19/20 but 6/10 clean false positives (v3 criterion not met)** | Stage 3 (60 attacked models): D3 top-5 contains the target bus in 59/60, 0/30 clean, but never rank 1 on IEEE39/118 (single-bus IoU 0.2); Neural Cleanse rank 1 in 20/20 IEEE118 models, 4-18 on IEEE39 |
 | 8 | Usable certificate | **Not met** | with a clean population (Stage 3): works only where the attack is visible (IEEE14); IEEE39/118 fail; needs far more than 6 clean reference models |
 | 9 | Adaptive robustness (IEEE118 > 0.75) | **Partial, all 3 grids tested** | IEEE39: 3 rounds, novel-bus evaded 42/43, WLS-BDD 0/43; IEEE118: round 1, novel-bus evaded 14/20, WLS-BDD 0/20; IEEE14: nothing evades (visible attack). Across all grids: WLS-BDD evaded 0/63; derived bound says it is not provably robust |
-| 10 | Real N-1 false-alarm audit | **Not met** | twin too weak on IEEE39/118; F2 audit not run. F4 noise measured (Stage 1.4): fixed-threshold false alarms 2x budget at 1% noise, 4-6x at 2% |
+| 10 | Real N-1 false-alarm audit | **Met, as a deployment-risk measurement (Stage 6.3)** | false-alarm rate jumps from ~0.05-0.14 to 0.59-1.00 on genuine post-outage states, all 3 grids; not fixable by recalibration (gap is topology-blindness, not threshold slack); F4 noise measured separately: fixed-threshold false alarms 2x budget at 1% noise, 4-6x at 2% |
 | 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met, measured** | concentration features dilute like top-5 share (effect size 1.2-1.5 -> 0.07-0.35); no IEEE300 |
 | 12 | Deployability (< 5 ms, < 5 MB on IEEE300) | **Partial** | met on 14/39/118 (0.23–3.0 ms, ≤ 1.2 MB); IEEE300 absent |
 
@@ -209,6 +209,8 @@ Budget, from recorded CPU timings (FedAvg 237 / 932 / 1733 s, attack 64 / 1264 /
 | 6.4 F5 IEEE300 | 11, 12 | existing MATPOWER CSV loader; dataset gen + fixed-topology twin + timing | 4th point on dilution curve; < 5 ms, < 5 MB check |
 
 Gate F's R² > 0.97 bar on unseen outages is very unlikely at this compute scale; plan to report it as a stated, quantified miss rather than chase it.
+
+**Stage 6.3 N-1 false-alarm audit -- COMPLETE, all 3 grids (2026-12-03/05, prereg `31665f2`, `v2/stage6/STAGE6_N1_REPORT.md`):** deployed (topology-blind) pipeline's false-alarm rate on genuine post-outage states jumps to 0.59-1.00 (D1) / 0.60-1.00 (WLS) on every grid, vs 0.04-0.14 on base/within-topology-stress inputs. Oracle (true post-outage) admittance does not fix it on IEEE39/118 -- the twin's own prediction error at unseen topologies dominates (consistent with F1's R2=-1.27 generalization failure). Objective 10: the practical false-alarm risk is real and large; not fixable by threshold recalibration alone.
 
 ### Stage 7 — Final gate and manuscript (≈ 1 week)
 
