@@ -13,7 +13,7 @@
       "mu_conc": 0.1
     }
   },
-  "status": "running",
+  "status": "success",
   "error": null,
   "git_commit": "d91b8c5e5ab11e8d10f01f65bb4dff814c8a5c0a",
   "git_dirty_tracked": false,
@@ -21,5 +21,11 @@
   "python": "3.11.9",
   "platform": "Windows-10-10.0.26300-SP0",
   "torch_threads": 3,
-  "start_time": "2026-12-04T06:44:59.248982+00:00"
+  "start_time": "2026-12-04T06:44:59.248982+00:00",
+  "branched_from": "ieee118_s04_clean",
+  "branch_file_sha256": "27a7576c63fe4f077add78d2b62739678fd48c4b8708e17df76ef158d19067a8",
+  "train_time_s": 1008.916405916214,
+  "final_sha256": "a41b87208e5eaef77c6f2df1f93511447ed24e5ac946c4177d9e390b57fef57e",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee118\\ieee118_s04_Econc0.1",
+  "end_time": "2026-12-04T07:01:48.660809+00:00"
 }

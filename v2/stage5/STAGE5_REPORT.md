@@ -1,4 +1,4 @@
-# Stage 5 — adaptive attacker vs the current detectors (three rounds)
+# Stage 5 — adaptive attacker vs the current detectors (three rounds on IEEE39, plus IEEE118)
 
 Dates: 2026-12-02. Pre-registration: `PREREG_STAGE5.md` (commit `704e3ec`, before any adaptive run). Code: `adaptive_attack.py` (attacker),
 `configs.py` (14 configurations), `run_sweep.py`, `s5_evaluate.py`. Outputs: `reports/v2_stage5/adaptive_{dev,test}_{runs,summary}.csv`,
@@ -54,7 +54,7 @@ On IEEE14 all three detectors flag all 7 runs of every configuration, including 
 ## Verdict
 
 - Novel-bus rule (the project's best blind-confirmed detector): **not robust** to a white-box adaptive attacker on IEEE39.
-- Classical WLS-BDD aggregated per model: **robust through all three rounds** (0/43 adaptive runs evade), the strongest defense found so far,
+- Classical WLS-BDD aggregated per model: **robust on all three grids, through all rounds tested** (0/63 adaptive runs evade), the strongest defense found so far,
   but not provably (G3), and with the Stage 4 caveat that it needs real measured injections and a clean reference.
 - Objective 9 (adaptive robustness): partial. The finding is that robustness comes from the WLS-BDD component, not from PhysBDD's residual-structure signals.
 
@@ -135,6 +135,29 @@ rule: `Qpb0.6`, `Qb0.6`.
 no run evades all detectors. Across weaker-boost, longer-window, pattern-target and chi-square-optimising variants, no operating point with an
 effective attack under the WLS threshold was found. The linearised bound still leaves room in principle; these levers did not reach it.
 
+## IEEE118 extension of round 1, 2026-12-03/05
+
+Pre-registration: `PREREG_STAGE5_IEEE118.md` (commit `067f9f3`), the unmodified round-1 protocol applied to the third grid, branched
+from the already-trained Stage 2 clean checkpoints (no new clean training). Development (seeds 1–3, 14 configurations, 42 runs):
+`Ebus0.01`, `Eres1`, `Econc0.1` selected by the pre-registered rule.
+
+| Held-out seeds 4–10, IEEE118 | n valid | lift | KS | evades novel-bus | evades D1 | evades WLS mean | evades all |
+|---|---|---|---|---|---|---|---|
+| Plain B5 (A) | 7/7 | 0.52 | 0.055 | 0/7 | 7/7 | 0/7 | 0/7 |
+| `Ebus0.01` | 6/7 | 0.51 | 0.064 | 4/6 | 6/6 | 0/6 | 0/6 |
+| `Econc0.1` | 7/7 | 0.50 | 0.079 | 5/7 | 6/7 | 0/7 | 0/7 |
+| `Eres1` | 7/7 | 0.53 | 0.046 | 5/7 | 7/7 | 0/7 | 0/7 |
+| **Pooled adaptive (3 configs)** | 20 valid | 0.51 | 0.063 | **14/20** (Wilson 0.48–0.85) | 19/20 | **0/20** (0.00–0.16) | **0/20** |
+
+IEEE118 reproduces the IEEE39 pattern exactly: **D1 already misses the plain attack** (consistent with the Stage 3 finding that D1 is
+near chance on this grid), the novel-bus rule is evaded by most adaptive runs (14/20), and **WLS-BDD mean is evaded by none** (0/20).
+No IEEE118 run evades all three detectors. Rounds 2 (chi-square-aware) and 3 (quiet attack) were not extended to IEEE118 (scope
+decision in `PREREG_STAGE5_IEEE118.md`); this closes the round-1 gap on all three grids.
+
+**All grids, all rounds combined, held-out seeds, valid runs:** novel-bus rule evaded in 62/63 adaptive attacks (IEEE14 0/20, IEEE39
+42/43, IEEE118 14/20, with weighting for n — IEEE14 contributes 0); WLS-BDD mean evaded in **0/63**. Classical WLS-BDD aggregated per
+model is the only detector that held against every adaptive attack tried, on every grid tested.
+
 ## Limits
 
 - White-box attacker: knows the loss structure, the target bus and (via `mu_fid`) which errors matter, but not the detector thresholds.
@@ -145,5 +168,5 @@ effective attack under the WLS threshold was found. The linearised bound still l
   7 test seeds per configuration give wide intervals (e.g. 7/7 → 0.65–1.00).
 - Test seeds 4–10 had been used in earlier Stage 3 analyses of the plain attack; the adaptive runs, the selection (development seeds
   only) and all thresholds are new or clean-only, so the selection is not tuned on the test seeds.
-- G2 was run as one retuning of each side (round 2) and G3 as a linearised bound; round 3 tried a quiet attack (boost, window, pattern).
-  A bound-achieving attack (e.g. optimising the final aggregated model rather than one client, or several coordinated clients) has not been built.
+- G2/G3/quiet-attack rounds stay IEEE39-only (round 1 is the IEEE118 result); a bound-achieving attack (coordinated multiple clients,
+  or optimising the aggregated model rather than one client) has not been built on any grid.
