@@ -90,7 +90,10 @@ def per_sample_J(grid, V_pred):
 
 
 def main():
-    grid = "ieee39"
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--grid", default="ieee39")
+    grid = ap.parse_args().grid
     n_bus, _, _, d = grid_arrays(grid)
     tb = AttackConfig(grid=grid).trigger.target_bus
     M = chi_matrix(grid)
@@ -128,7 +131,7 @@ def main():
                noise_floor_mean_J=float(floor.mean()), threshold_mean_J=thr, headroom=thr - float(floor.mean()),
                clean_mean_J_range=[float(clean.J_mean.min()), thr], linearisation_check=check)
     (ROOT / "reports" / "v2_stage5").mkdir(parents=True, exist_ok=True)
-    json.dump(out, open(ROOT / "reports" / "v2_stage5" / "g3_bound.json", "w"), indent=2)
+    json.dump(out, open(ROOT / "reports" / "v2_stage5" / f"g3_bound_{grid}.json", "w"), indent=2)
     print(json.dumps(out, indent=1))
 
 

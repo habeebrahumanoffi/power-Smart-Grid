@@ -30,7 +30,7 @@ from run_matrix import parse_seeds  # noqa: E402
 from s5_chi import per_sample_J, grid_arrays  # noqa: E402
 from s5_evaluate import wilson  # noqa: E402
 
-GRID = "ieee39"
+GRID = "ieee39"   # overridden by --grid at runtime (module-level default kept for import-time use elsewhere)
 POP = ROOT / "reports" / "v2_population"
 CKPT = ROOT / "v2" / "stage2" / "checkpoints"
 S3F = ROOT / "reports" / "v2_stage3" / "features"
@@ -53,11 +53,14 @@ def model_J(rid):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--grid", default="ieee39")
     ap.add_argument("--seeds", required=True)
     ap.add_argument("--runs", default="r2", help="comma list of r2, r1, A")
     ap.add_argument("--variants-r2", default="", help="restrict round-2 variants (comma list)")
     ap.add_argument("--tag", required=True)
     a = ap.parse_args()
+    global GRID
+    GRID = a.grid
     torch.set_num_threads(4)   # Stage 4 per-sample J was computed at 4 threads; float32 forward passes depend on it
     seeds = set(parse_seeds(a.seeds))
     groups = a.runs.split(",")
