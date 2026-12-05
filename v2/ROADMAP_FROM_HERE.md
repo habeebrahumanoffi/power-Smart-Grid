@@ -20,7 +20,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | F Realism | F | **Not evaluable yet** | F1 twin built on 3 grids (IEEE14 decent, IEEE39/118 weak); F2, F4, F5 not started; F3 only for the twin |
 | G Adaptive + statistics | G | **Partial** | G4 done (bootstrap CI, DeLong, Holm), seed variance reported (Stage 2/3), pre-registered blind tests used (Stage 3); G1 adaptive attacker, G2 one retuning per side and G3 linearised bound done on IEEE39 (Stage 5; IEEE118 not run); G5 not done |
 
-### 12 objectives: 1 met, 5 partial, 6 not met (as of 2026-11-29)
+### 12 objectives: 2 met, 6 partial, 4 not met (as of 2026-12-05)
 
 | # | Objective | Status | What is missing |
 |---|---|---|---|
