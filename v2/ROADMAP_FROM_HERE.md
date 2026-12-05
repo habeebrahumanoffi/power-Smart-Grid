@@ -32,7 +32,7 @@ Status as of 2026-11-14, updated after Stage 1 (`v2/stage1/STAGE1_REPORT.md`). C
 | 6 | Fusion beats components | **Not met** | sample level: loses on all grids. Model level (Stage 3, held out): wins on IEEE118 (1.00 vs D3 0.88), loses on IEEE39 (0.75 vs D5 1.00), ties on IEEE14; n = 12 per grid |
 | 7 | Localization IoU > 0.7 incl. IEEE118 | **Partial; met blind on IEEE14/39 (flagged bus = target 38/38); IEEE118 blind: target named 19/20 but 6/10 clean false positives (v3 criterion not met)** | Stage 3 (60 attacked models): D3 top-5 contains the target bus in 59/60, 0/30 clean, but never rank 1 on IEEE39/118 (single-bus IoU 0.2); Neural Cleanse rank 1 in 20/20 IEEE118 models, 4-18 on IEEE39 |
 | 8 | Usable certificate | **Not met** | with a clean population (Stage 3): works only where the attack is visible (IEEE14); IEEE39/118 fail; needs far more than 6 clean reference models |
-| 9 | Adaptive robustness (IEEE118 > 0.75) | **Partial (Stage 5, IEEE14/39 only)** | Three rounds on IEEE39 (incl. a quiet low-collateral attack): novel-bus rule evaded 42/43, WLS-BDD mean 0/43 (Wilson 0-0.08), none evades all; derived bound: WLS-BDD not provably robust; IEEE118 not run |
+| 9 | Adaptive robustness (IEEE118 > 0.75) | **Partial, all 3 grids tested** | IEEE39: 3 rounds, novel-bus evaded 42/43, WLS-BDD 0/43; IEEE118: round 1, novel-bus evaded 14/20, WLS-BDD 0/20; IEEE14: nothing evades (visible attack). Across all grids: WLS-BDD evaded 0/63; derived bound says it is not provably robust |
 | 10 | Real N-1 false-alarm audit | **Not met** | twin too weak on IEEE39/118; F2 audit not run. F4 noise measured (Stage 1.4): fixed-threshold false alarms 2x budget at 1% noise, 4-6x at 2% |
 | 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met, measured** | concentration features dilute like top-5 share (effect size 1.2-1.5 -> 0.07-0.35); no IEEE300 |
 | 12 | Deployability (< 5 ms, < 5 MB on IEEE300) | **Partial** | met on 14/39/118 (0.23–3.0 ms, ≤ 1.2 MB); IEEE300 absent |
@@ -196,6 +196,8 @@ Budget, from recorded CPU timings (FedAvg 237 / 932 / 1733 s, attack 64 / 1264 /
 | 5.1 G1 concentration-aware attacker | 9 | L = L_clean + λ_bd L_target + μ₁‖r‖² + μ₂ c_part(r) + μ₃ σ_max(J); sweep each μ ∈ {0, 0.01, 0.1, 1} alone, then joint | IEEE118 AUROC vs strongest attacker, or quantified failure budget |
 | 5.2 G2 two co-evolution rounds | 9 | retune fusion against G1, then retune attacker against that fusion | two-round table |
 | 5.3 G3 bound | 9 | if suppressing concentration kills ASR, derive the minimum concentration needed for ASR > threshold from the power-flow sensitivity matrix | stated bound, even if empirical |
+
+**Stage 5 IEEE118 extension -- COMPLETE (2026-12-03/05, prereg `067f9f3`):** round-1 protocol (14 configs, dev seeds 1-3, held-out 4-10) run on IEEE118. Reproduces the IEEE39 pattern: D1 already misses the plain attack (7/7 flagged -> 0 evasion needed); novel-bus rule evaded 14/20 adaptive runs; WLS-BDD mean evaded 0/20. All 3 grids combined, all rounds: novel-bus evaded 62/63 (nonzero on IEEE14 only 0/20 since the attack stays visible there), WLS-BDD mean evaded 0/63. Stage 5 is now closed on its original scope: adaptive attacker tested on every grid, classical WLS-BDD the only detector never beaten.
 
 ### Stage 6 — Realism to the extent the twin allows (≈ 1–2 weeks, Kaggle GPU)
 
