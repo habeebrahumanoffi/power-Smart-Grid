@@ -1,0 +1,28 @@
+{
+  "grid": "ieee118",
+  "target_bus": 75,
+  "s_min": 0.009999999999999998,
+  "e_b_range_residual": 7.811979210481562e-14,
+  "dJ_min_per_triggered_hit": 2.514202979156694,
+  "dJ_single_bus_shift_only": 20.025838843306005,
+  "triggered_share_of_60": 0.13333333333333333,
+  "dJ_mean_min_at_lift_0p4": 0.1340908255550237,
+  "dJ_mean_min_at_lift_0p8": 0.2681816511100474,
+  "noise_floor_mean_J": 19.38421302882343,
+  "threshold_mean_J": 25.98348833032636,
+  "headroom": 6.599275301502928,
+  "clean_mean_J_range": [
+    24.21343180152777,
+    25.98348833032636
+  ],
+  "linearisation_check": {
+    "ieee118_s01_clean": {
+      "true_J": 24.732903579533783,
+      "linearised": 24.974322817101747
+    },
+    "ieee118_s01_A": {
+      "true_J": 33.044382416632494,
+      "linearised": 33.1854227303313
+    }
+  }
+}

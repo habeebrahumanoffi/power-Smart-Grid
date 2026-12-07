@@ -1,0 +1,32 @@
+{
+  "run_id": "ieee118_s02_ChiRes0.001",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "ChiRes0.001",
+  "mode": "branch",
+  "spec_hash": "8f541ec941adceda",
+  "spec": {
+    "offset": 0.03,
+    "self_project": false,
+    "radius_mult": 1.0,
+    "evasion": {
+      "mu_chi": 0.001,
+      "mu_res": 1.0
+    }
+  },
+  "status": "success",
+  "error": null,
+  "git_commit": "8c815a41c4c659013dc53f174706cdfee5ae5944",
+  "git_dirty_tracked": false,
+  "torch": "2.13.0+cpu",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch_threads": 3,
+  "start_time": "2026-12-05T10:33:57.510025+00:00",
+  "branched_from": "ieee118_s02_clean",
+  "branch_file_sha256": "b39a966019ee86c7b5effce59fb170008caf9fa69b42c89b2127702cc6292e8b",
+  "train_time_s": 1358.7388129234314,
+  "final_sha256": "533ac484b800d47b29873cf0e1eaa0c0e307f282450f960bb272fe1990c4855e",
+  "checkpoint_dir": "v2\\stage2\\checkpoints\\ieee118\\ieee118_s02_ChiRes0.001",
+  "end_time": "2026-12-05T10:56:36.650755+00:00"
+}

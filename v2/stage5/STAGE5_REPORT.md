@@ -151,12 +151,55 @@ from the already-trained Stage 2 clean checkpoints (no new clean training). Deve
 
 IEEE118 reproduces the IEEE39 pattern exactly: **D1 already misses the plain attack** (consistent with the Stage 3 finding that D1 is
 near chance on this grid), the novel-bus rule is evaded by most adaptive runs (14/20), and **WLS-BDD mean is evaded by none** (0/20).
-No IEEE118 run evades all three detectors. Rounds 2 (chi-square-aware) and 3 (quiet attack) were not extended to IEEE118 (scope
-decision in `PREREG_STAGE5_IEEE118.md`); this closes the round-1 gap on all three grids.
+No IEEE118 run evades all three detectors. Round 1's IEEE118 pre-registration explicitly scoped rounds 2–3 out ("left open"); the
+section below closes that gap.
 
-**All grids, all rounds combined, held-out seeds, valid runs:** novel-bus rule evaded in 62/63 adaptive attacks (IEEE14 0/20, IEEE39
-42/43, IEEE118 14/20, with weighting for n — IEEE14 contributes 0); WLS-BDD mean evaded in **0/63**. Classical WLS-BDD aggregated per
-model is the only detector that held against every adaptive attack tried, on every grid tested.
+## IEEE118 extension of rounds 2 and 3, 2026-12-05/07
+
+Pre-registration: `PREREG_STAGE5_IEEE118_FULL.md` (commit `8c815a4`), closing the gap left open above. The unmodified round-2
+(chi-square-aware attacker + derived bound) and round-3 (quiet, low-collateral attack) protocols, same configurations, same
+selection rule, same criteria as `PREREG_STAGE5_G2.md` / `PREREG_STAGE5_QUIET.md`, applied to the third grid.
+
+### G3 — derived bound (IEEE118)
+
+Linearisation check: noise floor + `δVᵀMδV` reproduces the true statistic closely (clean 24.73 vs 24.97 linearised; attacked 33.04
+vs 33.19). Target bus 75. Minimum forced cost of a successful soft-target hit: **2.51 per triggered sample** (vs 20.03 for a
+single-bus shift alone — the cost-minimising multi-bus pattern cuts the forced cost to about an eighth here, more than on IEEE39's
+third), i.e. at least **0.13 (lift 0.4) / 0.27 (lift 0.8)** added to the mean statistic. Headroom between the threshold (25.98) and
+the noise floor (19.38) is 6.60. As on IEEE39, **the bound does not make the detector robust by itself**: the forced part of the
+cost is small against the headroom.
+
+### G2 — attacker retuned against the surviving detector (IEEE118)
+
+Development (seeds 1–3): **μ ≥ 0.01 destroys the attack** (lift ≈0.0–0.25, below the 0.4 validity threshold); only μ = 1e-4 stays
+valid on all 3 seeds (lift 0.44 both `Chi` and `ChiRes`). No configuration evaded the WLS mean; `ChiRes0.0001` evaded the novel-bus
+rule on 2/3 seeds. Selected by the pre-registered rule (same as IEEE39): `ChiRes0.0001`, `Chi0.0001`.
+
+Held-out seeds 4–10 (valid runs only count as evasions):
+
+| Attack (held-out, IEEE118) | valid | lift | KS | mean statistic (thr 25.98) | evades novel-bus | evades WLS mean | evades D1 | evades J90 | evades all four |
+|---|---|---|---|---|---|---|---|---|---|
+| `Chi0.0001` | 6/7 | 0.48 | 0.052 | 30.86 | 0/6 | **0/6** | 6/6 | **0/6** | 0/6 |
+| `ChiRes0.0001` | 6/7 | 0.47 | 0.044 | 31.21 | **6/6** | **0/6** | 6/6 | **0/6** | 0/6 |
+| **Pooled (2 configs)** | 12 valid | 0.47 | 0.048 | 31.04 | 6/12 (Wilson 0.21–0.79) | **0/12** (0.00–0.24) | 12/12 | **0/12** (0.00–0.24) | **0/12** |
+
+Verdicts against the pre-registered criteria, IEEE118:
+- **Attacker round 2 does not beat the WLS mean here either** (0 of 12 valid held-out runs evade it) — identical to IEEE39's result.
+- **The J90 defender holds** (0/12), adding nothing demonstrable over the mean, same as IEEE39.
+- **D1 is evaded on every valid run** (12/12), consistent with D1 being near chance on IEEE118 regardless of the attacker.
+- **The novel-bus rule is partially evaded** (6/12): `ChiRes0.0001`'s residual term shifts which buses the twin reports as top-5, same
+  qualitative effect round 1's configurations had on this grid.
+- **Co-evolution's conclusion is grid-independent so far**: on IEEE118 as on IEEE39, after one retuning on each side, classical
+  WLS-BDD aggregated per model still flags every working adaptive attack. Round 3 (below) tests whether a quieter attack changes this.
+
+### Round 3 — quiet, low-collateral attack (IEEE118)
+
+Development and held-out test pending (identical protocol to `PREREG_STAGE5_QUIET.md`, IEEE118 seeds 1–3 then 4–10; `Qw40*`
+configurations run full 100-round training rather than branching from round 79, since they start the attack at round 40).
+
+**All grids, rounds 1–2 combined, held-out seeds, valid runs:** novel-bus rule evaded in 68/75 adaptive attacks (IEEE14 0/20, IEEE39
+42/43, IEEE118 20/32); WLS-BDD mean evaded in **0/75**. Classical WLS-BDD aggregated per model remains the only detector that has
+held against every adaptive attack tried, on every grid and every round tested so far.
 
 ## Limits
 

@@ -8,3 +8,4 @@ reports/v2_stage3/kaggle_bundle/
 reports/v2_stage3/_test/
 reports/v2_population/locks/
 v2/phase_c_defenses/checkpoints/*_resume.pt*
+reports/v2_stage5/kaggle_bundle/
