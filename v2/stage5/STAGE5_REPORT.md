@@ -194,12 +194,23 @@ Verdicts against the pre-registered criteria, IEEE118:
 
 ### Round 3 — quiet, low-collateral attack (IEEE118)
 
-Development and held-out test pending (identical protocol to `PREREG_STAGE5_QUIET.md`, IEEE118 seeds 1–3 then 4–10; `Qw40*`
-configurations run full 100-round training rather than branching from round 79, since they start the attack at round 40).
+Development (seeds 1–3, same 7 configurations plus the `Q0` bit-exact control; `Qw40*` run full 100-round training rather than
+branching from round 79, since they start the attack at round 40): **no configuration reaches the lift > 0.4 validity bar on any of
+the 3 seeds.** The closest are `Qp` (lift 0.31/0.38/0.36, mean 0.35) and `Qpb0.6` (lift 0.33/0.38/0.29, mean 0.33); every other lever
+combination stays at or below lift 0.27, and the full-window variants are weakest of all (`Qw40b0.4` ≤0.14, `Qpw40b0.4` ≤0.02). ΔR²
+is never the limiting criterion (|ΔR²| ≤ 0.001 throughout, far inside the 0.05 bound) — on IEEE118, cutting the boost (or lengthening
+the attack window) to reduce collateral damage also cuts the backdoor itself, well before the attack gets near the WLS-BDD threshold.
+
+Per the pre-registered stopping rule (`PREREG_STAGE5_QUIET.md`): *"If no configuration is valid on ≥ 2 of 3 development seeds, no
+test runs are made and that is the result."* Valid-seed count is 0/3 for all 7 configurations, so **no held-out test is run for
+IEEE118's round 3** — this absence is itself the pre-registered result. It is a different outcome from IEEE39, where `Qb0.6` and
+`Qpb0.6` stayed valid (lift 0.58–0.67) while still failing to beat WLS-BDD: on IEEE118 the same levers kill the attack before
+quietness becomes a live question.
 
 **All grids, rounds 1–2 combined, held-out seeds, valid runs:** novel-bus rule evaded in 68/75 adaptive attacks (IEEE14 0/20, IEEE39
-42/43, IEEE118 20/32); WLS-BDD mean evaded in **0/75**. Classical WLS-BDD aggregated per model remains the only detector that has
-held against every adaptive attack tried, on every grid and every round tested so far.
+42/43, IEEE118 20/32); WLS-BDD mean evaded in **0/75**. Round 3 adds 14 more valid held-out runs on IEEE39 (0 further WLS-BDD
+evasions) and no held-out runs on IEEE118 (stopped at development per the rule above). Classical WLS-BDD aggregated per model remains
+the only detector that has held against every adaptive attack tried, on every grid and every round tested so far.
 
 ## Limits
 
@@ -211,5 +222,7 @@ held against every adaptive attack tried, on every grid and every round tested s
   7 test seeds per configuration give wide intervals (e.g. 7/7 → 0.65–1.00).
 - Test seeds 4–10 had been used in earlier Stage 3 analyses of the plain attack; the adaptive runs, the selection (development seeds
   only) and all thresholds are new or clean-only, so the selection is not tuned on the test seeds.
-- G2/G3/quiet-attack rounds stay IEEE39-only (round 1 is the IEEE118 result); a bound-achieving attack (coordinated multiple clients,
-  or optimising the aggregated model rather than one client) has not been built on any grid.
+- All three rounds (plain, chi-square-aware, quiet) have now been run on IEEE14/IEEE39/IEEE118; round 3's IEEE118 arm stopped at
+  development with no valid configuration, per its own pre-registered rule, so it has no held-out runs on that grid. A
+  bound-achieving attack (coordinated multiple clients, or optimising the aggregated model rather than one client) has not been
+  built on any grid.

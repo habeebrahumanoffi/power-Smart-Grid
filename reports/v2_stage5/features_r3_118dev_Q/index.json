@@ -1,0 +1,170 @@
+[
+ {
+  "run_id": "ieee118_s01_Q0",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Q0",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_Qb0.4",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Qb0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_Qb0.6",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Qb0.6",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_Qp",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Qp",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_Qpb0.4",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Qpb0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_Qpb0.6",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Qpb0.6",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_Qpw40b0.4",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Qpw40b0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s01_Qw40b0.4",
+  "grid": "ieee118",
+  "seed": 1,
+  "variant": "Qw40b0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Q0",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Q0",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Qb0.4",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Qb0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Qb0.6",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Qb0.6",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Qp",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Qp",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Qpb0.4",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Qpb0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Qpb0.6",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Qpb0.6",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Qpw40b0.4",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Qpw40b0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s02_Qw40b0.4",
+  "grid": "ieee118",
+  "seed": 2,
+  "variant": "Qw40b0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Q0",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Q0",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Qb0.4",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Qb0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Qb0.6",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Qb0.6",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Qp",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Qp",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Qpb0.4",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Qpb0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Qpb0.6",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Qpb0.6",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Qpw40b0.4",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Qpw40b0.4",
+  "n_snapshots": 10
+ },
+ {
+  "run_id": "ieee118_s03_Qw40b0.4",
+  "grid": "ieee118",
+  "seed": 3,
+  "variant": "Qw40b0.4",
+  "n_snapshots": 10
+ }
+]

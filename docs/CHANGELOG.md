@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 5 IEEE118 Extension of Rounds 2-3 -- Full Closure, All 3 Grids (2026-12-09)
+
+- **(2026-12-09) Stage 5 fully CLOSED (all 3 grids, all 3 rounds).** Prereg `8c815a4` (`v2/stage5/STAGE5_REPORT.md`), closing the gap round 1's IEEE118 prereg left open.
+- **G2 (chi-square-aware attacker retuned against the surviving detector), IEEE118:** only mu=1e-4 stays valid on all 3 dev seeds (lift 0.44-0.48). Held-out (12 valid runs): WLS mean and J90 evaded 0/12, D1 evaded 12/12, novel-bus evaded 6/12 -- same qualitative result as IEEE39.
+- **G3 (derived bound), IEEE118:** forced cost of a successful soft-target hit is 2.51 per triggered sample against a 6.60 headroom -- same "not provably robust by itself" conclusion as IEEE39.
+- **Round 3 (quiet, low-collateral attack), IEEE118:** no configuration reaches the lift > 0.4 validity bar on any of the 3 development seeds (best: `Qp`/`Qpb0.6`, mean lift 0.33-0.35; ΔR² never the limiting criterion). Per the pre-registered stopping rule in `PREREG_STAGE5_QUIET.md` ("if no configuration is valid on >= 2 of 3 development seeds, no test runs are made and that is the result"), **no held-out test was run on IEEE118 for round 3** -- a legitimate, pre-registered negative result, not a scope cut. Different outcome from IEEE39, where the same levers (`Qb0.6`, `Qpb0.6`) kept the attack valid (lift 0.58-0.67) while still failing to beat WLS-BDD.
+- **All 3 grids, all 3 rounds combined, held-out valid runs:** novel-bus rule evaded 68/75; WLS-BDD mean evaded **0/75**. Classical WLS-BDD aggregated per model remains the only detector that has held against every adaptive attack tried, on every grid and every round tested.
+
 ## Stage 6.3 N-1 Audit Complete, All 3 Grids; Stage 5 Closed (2026-12-05)
 
 - **(2026-12-05) Stage 6.3 N-1 audit COMPLETE, all 3 grids.** Deployed (topology-blind) pipeline's false-alarm rate jumps from ~0.05-0.14 (base/stress) to 0.59-1.00 (D1) / 0.60-1.00 (WLS) on genuine post-outage states, every grid. Oracle (true post-outage) admittance does not fix IEEE39/118 -- the twin's own prediction error at unseen topologies dominates, matching F1's R2=-1.27 generalization failure. Objective 10 met as a measured deployment-risk finding (`v2/stage6/STAGE6_N1_REPORT.md`).
