@@ -30,6 +30,9 @@ GRID_CONFIG = {
     "ieee14":  dict(width=128, depth=4, epochs_adam=600, batch_size=128, lbfgs_steps=80,  lambda_phys=1.0),
     "ieee39":  dict(width=128, depth=4, epochs_adam=600, batch_size=128, lbfgs_steps=80,  lambda_phys=1.0),
     "ieee118": dict(width=224, depth=5, epochs_adam=900, batch_size=128, lbfgs_steps=150, lambda_phys=2.0),
+    # Stage 6.4: scaled up from IEEE118's config in proportion to bus count (300 vs 118);
+    # not iteratively tuned the way the first 3 grids were -- report whatever R2 results.
+    "ieee300": dict(width=384, depth=6, epochs_adam=1200, batch_size=128, lbfgs_steps=200, lambda_phys=2.0),
 }
 
 

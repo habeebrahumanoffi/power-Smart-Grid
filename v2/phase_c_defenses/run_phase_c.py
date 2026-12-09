@@ -115,9 +115,12 @@ def aggregate(defense: str, client_states: list, sample_counts: list, broadcast_
     raise ValueError(defense)
 
 
-def run_one(grid: str, defense: str, force: bool = False, attack_override: dict = None, tag: str = "") -> dict:
+def run_one(grid: str, defense: str, force: bool = False, attack_override: dict = None, tag: str = "",
+            partition: str = "iid") -> dict:
     # attack_override / tag (Stage 1b.4): re-run a grid under a different validated attack without touching the
     # original runs; with defaults the behaviour and run ids are unchanged.
+    # partition (Stage 6.2): non-IID client data split (see federated/clients/dataset_partition.py);
+    # default "iid" reproduces the original Stage 4 runs exactly.
     run_id = f"{grid}{tag}_{defense}"
     run_dir = RUNS_DIR / run_id
     manifest_path = run_dir / "manifest.json"
@@ -150,6 +153,7 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
         "run_id": run_id, "grid": grid, "defense": defense, "seed": SEED,
         "attack_offset": atk_spec["offset"], "self_project": atk_spec["self_project"],
         "radius_mult": atk_spec.get("radius_mult", 1.0), "tag": tag, "n_malicious": n_mal,
+        "partition": partition,
         "start_time": datetime.now(timezone.utc).isoformat(), "status": "running", "error": None,
     }
     manifest_path.write_text(json.dumps(manifest, indent=2))
@@ -163,7 +167,7 @@ def run_one(grid: str, defense: str, force: bool = False, attack_override: dict 
         Gt, Bt = torch.tensor(G, dtype=torch.float32), torch.tensor(B, dtype=torch.float32)
         x_scaler = joblib.load(PROCESSED_DIR / grid / "splits" / "pinn_x_scaler.joblib")
 
-        client_data, shared = build_client_datasets(grid, fed_cfg["n_clients"], seed=SEED)
+        client_data, shared = build_client_datasets(grid, fed_cfg["n_clients"], seed=SEED, partition=partition)
         v_scale = float(np.concatenate([c["y"][:, :n_bus] for c in client_data]).std())
         theta_scale = float(np.concatenate([c["y"][:, n_bus:] for c in client_data]).std())
         clients = [FederatedClient(c["client_id"], c["X"], c["y"], n_bus, DEVICE) for c in client_data]
@@ -355,7 +359,10 @@ def main():
     ap.add_argument("--no-projection", action="store_true", help="override: B5 alone (no self-projection)")
     ap.add_argument("--n-malicious", type=int, default=None, help="override: number of colluding malicious clients (ids 0..n-1)")
     ap.add_argument("--tag", default="", help="suffix for the grid in run ids, e.g. v2 -> ieee14v2_krum")
+    ap.add_argument("--partition", default="iid", help="iid (default), dirichletA (e.g. dirichlet0.5), or geographic")
     args = ap.parse_args()
+    if args.partition != "iid" and not args.tag:
+        args.tag = "nid" + ("geo" if args.partition == "geographic" else args.partition[len("dirichlet"):])
     override = {}
     if args.offset is not None:
         override["offset"] = args.offset
@@ -376,10 +383,12 @@ def main():
                 run_one(grid, defense, force=args.force)
     else:
         if args.defense:
-            run_one(args.grid, args.defense, force=args.force, attack_override=override, tag=args.tag)
+            run_one(args.grid, args.defense, force=args.force, attack_override=override, tag=args.tag,
+                     partition=args.partition)
         else:
             for defense in DEFENSES:
-                run_one(args.grid, defense, force=args.force, attack_override=override, tag=args.tag)
+                run_one(args.grid, defense, force=args.force, attack_override=override, tag=args.tag,
+                         partition=args.partition)
     print("PHASE C BATCH COMPLETE")
 
 

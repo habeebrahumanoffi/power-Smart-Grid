@@ -11,6 +11,7 @@ Grids:
     IEEE 39-bus   -> pandapower.networks.case39()       (built-in benchmark, New England)
     IEEE 118-bus  -> data/raw/ieee118/{bus,branch,generator}.csv (MATPOWER-format,
                       provided dataset, converted via pandapower's pypower importer)
+    IEEE 300-bus  -> pandapower.networks.case300()     (built-in benchmark; Stage 6.4)
 
 Non-convergent draws are discarded, not imputed.
 """
@@ -34,6 +35,7 @@ N_SAMPLES = {
     "ieee14": 3000,
     "ieee39": 3000,
     "ieee118": 2500,
+    "ieee300": 2500,
 }
 
 
@@ -58,6 +60,8 @@ def build_network(grid: str) -> pp.pandapowerNet:
         return nw.case39()
     if grid == "ieee118":
         return build_ieee118_net()
+    if grid == "ieee300":
+        return nw.case300()
     raise ValueError(f"unknown grid '{grid}'")
 
 
