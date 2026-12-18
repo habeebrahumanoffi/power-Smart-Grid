@@ -1,0 +1,340 @@
+{
+  "overall_pass": true,
+  "note": "overall_pass means every check behaved as the roadmap's own scoreboard predicts -- it does NOT mean all 12 objectives are met. Objectives 5, 6, 8, 11 are expected to fail their HEADLINE check; 2, 3, 7, 9 are expected to fail at least one Partial sub-check. See per_objective_failed.",
+  "passed_checks": [
+    "obj1_pinn_beats_rf_svr_ieee14",
+    "obj1_pinn_beats_rf_svr_ieee39",
+    "obj1_pinn_beats_rf_svr_ieee118",
+    "obj2_6_of_7_defenses_hold_iid_verdict_under_noniid",
+    "obj2_foolsgold_divergence_isolated_to_one_cell",
+    "obj2_54_noniid_cells_enumerated",
+    "obj3_ieee39_variantA_effective_stealthy_10_of_10",
+    "obj3_ieee118_variantA_effective_stealthy_10_of_10",
+    "obj3_ieee14_never_effective_stealthy",
+    "obj3_ieee118_margin_is_thin",
+    "obj4_wls_bdd_meanJ_auroc_ieee14",
+    "obj4_wls_bdd_meanJ_auroc_ieee39",
+    "obj4_wls_bdd_meanJ_auroc_ieee118",
+    "obj4_all_21_stage4_baseline_runs_present",
+    "obj5_d1_beats_neural_cleanse_ieee14",
+    "obj5_d1_beats_neural_cleanse_ieee39",
+    "obj6_fusion_beats_best_standalone_ieee14",
+    "obj6_fusion_beats_best_standalone_ieee118",
+    "obj7_ieee118_blind_detection_rate",
+    "obj7_ieee118_target_named_in_flagged",
+    "obj8_ieee14_certificate_detail",
+    "obj8_ieee39_certificate_detail",
+    "obj8_ieee118_certificate_detail",
+    "obj8_ieee14_certificate_works_with_known_false_positive_rate",
+    "obj9_held_out_test_summary_csvs_found",
+    "obj9_wls_bdd_never_evaded_in_any_held_out_test_csv",
+    "obj9_ieee118_round3_held_out_test_correctly_absent",
+    "obj9_headline_0_of_75_citation_present_in_report",
+    "obj10_base_false_alarm_rate_stays_low",
+    "obj10_post_outage_false_alarm_rate_jumps",
+    "obj10_jump_is_the_measured_finding",
+    "obj11_ieee300_not_yet_a_4th_dilution_point",
+    "obj11_ieee300_twin_not_yet_fit_well_enough_to_attempt_it",
+    "obj12_ieee14_latency_under_5ms",
+    "obj12_ieee14_size_under_5mb",
+    "obj12_ieee39_latency_under_5ms",
+    "obj12_ieee39_size_under_5mb",
+    "obj12_ieee118_latency_under_5ms",
+    "obj12_ieee118_size_under_5mb",
+    "obj12_ieee300_latency_under_5ms",
+    "obj12_ieee300_size_under_5mb"
+  ],
+  "failed_checks": [
+    "obj5_d1_beats_neural_cleanse_ieee118",
+    "obj5_HEADLINE_d1_beats_baselines_on_all_3_grids",
+    "obj6_fusion_beats_best_standalone_ieee39",
+    "obj6_HEADLINE_fusion_beats_components_all_3_grids",
+    "obj7_HEADLINE_ieee118_v3_criterion_fpr_acceptable",
+    "obj8_HEADLINE_certificate_usable_on_all_grids",
+    "obj9_HEADLINE_ieee118_adaptive_robustness_above_0.75",
+    "obj11_HEADLINE_top5_share_dilution_flat_clean",
+    "obj11_HEADLINE_top5_share_dilution_flat_b5_backdoor"
+  ],
+  "per_objective_failed_checks": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [
+      "obj5_d1_beats_neural_cleanse_ieee118",
+      "obj5_HEADLINE_d1_beats_baselines_on_all_3_grids"
+    ],
+    "6": [
+      "obj6_fusion_beats_best_standalone_ieee39",
+      "obj6_HEADLINE_fusion_beats_components_all_3_grids"
+    ],
+    "7": [
+      "obj7_HEADLINE_ieee118_v3_criterion_fpr_acceptable"
+    ],
+    "8": [
+      "obj8_HEADLINE_certificate_usable_on_all_grids"
+    ],
+    "9": [
+      "obj9_HEADLINE_ieee118_adaptive_robustness_above_0.75"
+    ],
+    "10": [],
+    "11": [
+      "obj11_HEADLINE_top5_share_dilution_flat_clean",
+      "obj11_HEADLINE_top5_share_dilution_flat_b5_backdoor"
+    ],
+    "12": []
+  },
+  "unexpected_failures": [],
+  "checks": [
+    {
+      "check": "obj1_pinn_beats_rf_svr_ieee14",
+      "passed": true,
+      "detail": "PINN R2=0.9996 vs RF=0.9313 SVR=0.9656"
+    },
+    {
+      "check": "obj1_pinn_beats_rf_svr_ieee39",
+      "passed": true,
+      "detail": "PINN R2=0.9942 vs RF=0.9630 SVR=0.9722"
+    },
+    {
+      "check": "obj1_pinn_beats_rf_svr_ieee118",
+      "passed": true,
+      "detail": "PINN R2=0.9886 vs RF=0.6208 SVR=0.9629"
+    },
+    {
+      "check": "obj2_6_of_7_defenses_hold_iid_verdict_under_noniid",
+      "passed": true,
+      "detail": "54/54 non-foolsgold cells at lift<=0.05"
+    },
+    {
+      "check": "obj2_foolsgold_divergence_isolated_to_one_cell",
+      "passed": true,
+      "detail": "divergent cells (delta_r2>1.0): [('ieee118/foolsgold/nid0.5', 3.6547365699869303, -2.68654588522956)]"
+    },
+    {
+      "check": "obj2_54_noniid_cells_enumerated",
+      "passed": true,
+      "detail": "n_cells_checked=63 (expect 63 = 7 defenses x 3 grids x 3 partitions)"
+    },
+    {
+      "check": "obj3_ieee39_variantA_effective_stealthy_10_of_10",
+      "passed": true,
+      "detail": "classes={'effective_stealthy': 10}, effective_rate=1.0"
+    },
+    {
+      "check": "obj3_ieee118_variantA_effective_stealthy_10_of_10",
+      "passed": true,
+      "detail": "classes={'effective_stealthy': 10}, effective_rate=1.0"
+    },
+    {
+      "check": "obj3_ieee14_never_effective_stealthy",
+      "passed": true,
+      "detail": "ieee14 observed classes across both variants: {'effective_visible'}"
+    },
+    {
+      "check": "obj3_ieee118_margin_is_thin",
+      "passed": true,
+      "detail": "ieee118 variant_A lift_mean=0.507"
+    },
+    {
+      "check": "obj4_wls_bdd_meanJ_auroc_ieee14",
+      "passed": true,
+      "detail": "auroc_meanJ=1.0"
+    },
+    {
+      "check": "obj4_wls_bdd_meanJ_auroc_ieee39",
+      "passed": true,
+      "detail": "auroc_meanJ=1.0"
+    },
+    {
+      "check": "obj4_wls_bdd_meanJ_auroc_ieee118",
+      "passed": true,
+      "detail": "auroc_meanJ=1.0"
+    },
+    {
+      "check": "obj4_all_21_stage4_baseline_runs_present",
+      "passed": true,
+      "detail": "n_present=21/21 (7 defenses x 3 grids, n=1 each)"
+    },
+    {
+      "check": "obj5_d1_beats_neural_cleanse_ieee14",
+      "passed": true,
+      "detail": "diff=0.780 p_holm=3.15e-10 reject=True"
+    },
+    {
+      "check": "obj5_d1_beats_neural_cleanse_ieee39",
+      "passed": true,
+      "detail": "diff=0.485 p_holm=9.58e-04 reject=True"
+    },
+    {
+      "check": "obj5_d1_beats_neural_cleanse_ieee118",
+      "passed": false,
+      "detail": "diff=-0.425 p_holm=5.01e-04 reject=True"
+    },
+    {
+      "check": "obj5_HEADLINE_d1_beats_baselines_on_all_3_grids",
+      "passed": false,
+      "detail": "IEEE118: D1 AUROC 0.51 vs Neural Cleanse 0.935, diff=-0.425, Holm-significant LOSS -- objective 5 is honestly NOT met"
+    },
+    {
+      "check": "obj6_fusion_beats_best_standalone_ieee14",
+      "passed": true,
+      "detail": "fusion=1.000 vs best_standalone_component=1.000"
+    },
+    {
+      "check": "obj6_fusion_beats_best_standalone_ieee39",
+      "passed": false,
+      "detail": "fusion=0.750 vs best_standalone_component=0.895"
+    },
+    {
+      "check": "obj6_fusion_beats_best_standalone_ieee118",
+      "passed": true,
+      "detail": "fusion=1.000 vs best_standalone_component=0.850"
+    },
+    {
+      "check": "obj6_HEADLINE_fusion_beats_components_all_3_grids",
+      "passed": false,
+      "detail": "IEEE39: fusion=0.750 vs best standalone=0.895 -- fusion loses; objective 6 is honestly NOT met"
+    },
+    {
+      "check": "obj7_ieee118_blind_detection_rate",
+      "passed": true,
+      "detail": "detection=1.0 (20/20)"
+    },
+    {
+      "check": "obj7_ieee118_target_named_in_flagged",
+      "passed": true,
+      "detail": "target_in_novel_among_flagged=19/20"
+    },
+    {
+      "check": "obj7_HEADLINE_ieee118_v3_criterion_fpr_acceptable",
+      "passed": false,
+      "detail": "fpr=0.6 (6/10 clean models falsely flagged) -- v3 criterion is honestly NOT met on IEEE118, objective 7 stays Partial"
+    },
+    {
+      "check": "obj8_ieee14_certificate_detail",
+      "passed": true,
+      "detail": "attacked_detected=8/8 clean_false_pos=1/4"
+    },
+    {
+      "check": "obj8_ieee39_certificate_detail",
+      "passed": true,
+      "detail": "attacked_detected=1/8 clean_false_pos=0/4"
+    },
+    {
+      "check": "obj8_ieee118_certificate_detail",
+      "passed": true,
+      "detail": "attacked_detected=2/8 clean_false_pos=1/4"
+    },
+    {
+      "check": "obj8_ieee14_certificate_works_with_known_false_positive_rate",
+      "passed": true,
+      "detail": "ieee14: detected 8/8, false_pos 1/4 (matches cited 8/8, 1/4)"
+    },
+    {
+      "check": "obj8_HEADLINE_certificate_usable_on_all_grids",
+      "passed": false,
+      "detail": "a usable certificate needs zero false positives on clean models everywhere; IEEE14 alone has 1/4 -- objective 8 is honestly NOT met"
+    },
+    {
+      "check": "obj9_held_out_test_summary_csvs_found",
+      "passed": true,
+      "detail": "found 5: ['adaptive_118test_summary.csv', 'adaptive_r2_118test_summary.csv', 'adaptive_r2test_summary.csv', 'adaptive_r3test_summary.csv', 'adaptive_test_summary.csv']"
+    },
+    {
+      "check": "obj9_wls_bdd_never_evaded_in_any_held_out_test_csv",
+      "passed": true,
+      "detail": "0 evasions across 146 valid held-out rows in 5 files (1 rows skipped, valid != n; structural check only -- NOT the same denominator as the report's own '0/75', which pools rounds differently; see v2/stage5/STAGE5_REPORT.md for the reviewed headline count)"
+    },
+    {
+      "check": "obj9_ieee118_round3_held_out_test_correctly_absent",
+      "passed": true,
+      "detail": "round 3's pre-registered stopping rule means no IEEE118 held-out test was run (no config reached the lift>0.4 validity bar on dev seeds) -- its absence here is the correct, legitimate outcome, not a gap"
+    },
+    {
+      "check": "obj9_headline_0_of_75_citation_present_in_report",
+      "passed": true,
+      "detail": "found literal '0/75' in STAGE5_REPORT.md"
+    },
+    {
+      "check": "obj9_HEADLINE_ieee118_adaptive_robustness_above_0.75",
+      "passed": false,
+      "detail": "novel-bus rule (the only PhysBDD-side signal with any evasion margin) evaded 20/32 on IEEE118 (62.5%), below the 0.75 bar -- objective 9 stays Partial, not Met, even though classical WLS-BDD itself was never evaded"
+    },
+    {
+      "check": "obj10_base_false_alarm_rate_stays_low",
+      "passed": true,
+      "detail": "max base/stress D1 flag rate=0.139"
+    },
+    {
+      "check": "obj10_post_outage_false_alarm_rate_jumps",
+      "passed": true,
+      "detail": "min post-outage D1 flag rate=0.590"
+    },
+    {
+      "check": "obj10_jump_is_the_measured_finding",
+      "passed": true,
+      "detail": "gap=0.451 -- objective 10 is Met as a deployment-risk measurement (the risk is real and large), not as a pass/fail bar"
+    },
+    {
+      "check": "obj11_HEADLINE_top5_share_dilution_flat_clean",
+      "passed": false,
+      "detail": "top5_share_d={'values': {'ieee14': 0.5054, 'ieee39': -0.0176, 'ieee118': 0.0418}, 'range': 0.5230307020246983, 'flat_within_0p1': False}, flat_within_0p1=False -- concentration features dilute with grid size, objective 11 is honestly NOT met"
+    },
+    {
+      "check": "obj11_HEADLINE_top5_share_dilution_flat_b5_backdoor",
+      "passed": false,
+      "detail": "top5_share_d={'values': {'ieee14': 1.477, 'ieee39': 0.3458, 'ieee118': 0.2846}, 'range': 1.1923719346523285, 'flat_within_0p1': False}, flat_within_0p1=False -- concentration features dilute with grid size, objective 11 is honestly NOT met"
+    },
+    {
+      "check": "obj11_ieee300_not_yet_a_4th_dilution_point",
+      "passed": true,
+      "detail": "grids in dilution_verdict.json: ['ieee118', 'ieee14', 'ieee39'] -- IEEE300 dataset+twin exist (Stage 6.4) but the dilution analysis itself was never re-run on it"
+    },
+    {
+      "check": "obj11_ieee300_twin_not_yet_fit_well_enough_to_attempt_it",
+      "passed": true,
+      "detail": "IEEE300 twin R2=0.533 -- too poorly fit for a new backdoor-attack design to be worth running on it yet (Stage 6.4, open decision)"
+    },
+    {
+      "check": "obj12_ieee14_latency_under_5ms",
+      "passed": true,
+      "detail": "per_sample_ms=0.234"
+    },
+    {
+      "check": "obj12_ieee14_size_under_5mb",
+      "passed": true,
+      "detail": "size_kb_fp32=219.1"
+    },
+    {
+      "check": "obj12_ieee39_latency_under_5ms",
+      "passed": true,
+      "detail": "per_sample_ms=0.232"
+    },
+    {
+      "check": "obj12_ieee39_size_under_5mb",
+      "passed": true,
+      "detail": "size_kb_fp32=254.3"
+    },
+    {
+      "check": "obj12_ieee118_latency_under_5ms",
+      "passed": true,
+      "detail": "per_sample_ms=2.987"
+    },
+    {
+      "check": "obj12_ieee118_size_under_5mb",
+      "passed": true,
+      "detail": "size_kb_fp32=1169.0"
+    },
+    {
+      "check": "obj12_ieee300_latency_under_5ms",
+      "passed": true,
+      "detail": "ieee300 ms=0.0974"
+    },
+    {
+      "check": "obj12_ieee300_size_under_5mb",
+      "passed": true,
+      "detail": "ieee300 weights=4.48 MB"
+    }
+  ]
+}
