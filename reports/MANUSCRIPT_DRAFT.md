@@ -420,6 +420,139 @@ the size of the system being defended.
 
 ---
 
+## Addendum: The v2 Twelve-Objective Program
+
+*Sections 1–11 above are frozen as the original Phase-B Core / scar-audit
+paper and are not altered by this addendum. What follows is a separate,
+later research phase (`v2/`, full plan and live scoreboard in
+`v2/ROADMAP_FROM_HERE.md`) that re-tests this project's claims against an
+external 12-objective guide, at model-population scale and across three
+grid sizes. It supersedes nothing above — Sections 1–11's single-attack,
+single-checkpoint, screening-scale results stand as reported — but it tests
+several of the same questions with far more statistical power, and reaches
+a materially different answer on durability. Source of truth for every
+number below: `v2/validation_gate.py`, which reads the cited artifact
+directly rather than restating a number from memory; it fails on purpose
+on the objectives named below as not met.*
+
+**A1. Durability, re-tested across 10 seeds per grid.** Section 6's RED
+decision was reached on a *late-round-injection* attack; the v2 program's
+Stage 2 population (10 clean + 20 poisoned models per grid, paired by seed)
+instead tests an *every-round* attack at model-population scale. Result:
+IEEE39 and IEEE118 both reach `effective_stealthy` in 10 of 10 seeds
+(`reports/v2_population/population_summary.json`); IEEE14 reaches only
+`effective_visible` in every variant tested — the attack succeeds on
+IEEE14 but is never simultaneously stealthy there. This is the opposite
+grid ordering from an early, since-withdrawn hypothesis that physics
+consistency drives durability; the actual driver has not been isolated,
+and no causal "physics-inconsistent targets erode" claim is made. IEEE118's
+margin is thin (mean lift ≈0.51, vs. a stealthy configuration needing to
+clear roughly 0.4), so this result is reported as present but marginal,
+not as a wide margin.
+
+**A2. The defense result, generalized from a screening pair to all seven
+defenses, all three grids, and three non-IID client-data regimes.**
+Section 8 screened two defenses (trimmed mean, Multi-Krum) against one
+attack configuration. Stage 4 (`reports/v2_stage4/`) runs all seven
+candidate aggregation defenses (adding Krum, coordinate-wise median,
+norm-clip-plus-noise, FLAME, FoolsGold) against the stronger every-round
+attack, on all three grids: six of seven reduce attack lift to 0.000;
+FoolsGold fails on every grid it was tested on. Stage 6.2
+(`v2/stage6/STAGE6_NONIID_REPORT.md`) re-runs this full seven-defense,
+three-grid matrix under three non-IID client-data partitions (Dirichlet
+α∈{0.5,5}, geographic), 63 runs total: the same six defenses hold their
+IID verdict in all 54 of those cells with no exception, and FoolsGold's
+pre-existing failure does not get systematically worse under non-IID — except
+one run (IEEE118, FoolsGold, Dirichlet α=0.5) where training itself diverged
+outright (R²=−2.69 against a 0.97 clean baseline), a new, non-IID-specific
+instability distinct from the steady-state ASR question the rest of the
+matrix answers. A second, independent finding from the same matrix: in six
+(grid, defense, partition) cells, the PFIS certificate reads more suspicious
+under non-IID client data despite the measured attack lift staying at
+exactly 0.000 — a detector-side false-positive cost of non-IID that is
+separate from, and not explained by, the defense-side result.
+
+**A3. Gate D (detector redesign) and Gate E (certificate), reported as
+negative results with a located mechanism, not a vague shortfall.** At
+model-population scale (Stage 3, `reports/v2_stage3/`), PhysBDD's D1
+component beats Neural Cleanse with Holm-corrected significance on IEEE14
+and IEEE39, but *loses* to it on IEEE118 (AUROC 0.51 vs. 0.935,
+Holm-corrected p≈5×10⁻⁴) — the same residual-dilution mechanism Section 3
+already names (D1 averages a signal across far more buses on a large grid,
+diluting a localized attack's effect) reproduces here at population scale,
+not just in a screening-sized sample. The learned PFIS fusion beats its
+best standalone component on IEEE118 (1.00 vs. 0.85) and ties on IEEE14,
+but *loses* to standalone D5 on IEEE39 (0.75 vs. 0.895) — fusion is not a
+uniform win. The clean-population KS certificate (the reference-free
+successor to the fixed-threshold certificate used in Sections 6–8) detects
+8 of 8 attacked IEEE14 models but false-flags 1 of 4 clean ones, and this
+is the certificate's *best* grid: it does not work at all as a usable,
+low-false-positive signal on IEEE39/118. Localization (D3's top-5 residual
+buses) names the true target bus in 19 of 20 attacked IEEE118 models in a
+blind test, but false-flags 6 of 10 clean ones under the same blind
+protocol — detection without ground truth is not the open problem here;
+an acceptable false-positive rate at scale is.
+
+**A4. Adaptive-attacker robustness: classical WLS-BDD never evaded,
+PhysBDD-side signals partially evaded on the largest grid.** Stage 5
+(`v2/stage5/STAGE5_REPORT.md`) runs a three-round co-evolution protocol
+(adaptive attacker vs. retuned detector, then a derived robustness bound)
+against the per-model classical chi-square test (re-pointed at the twin's
+own output, the same re-pointing described in Section 3) across all three
+grids. Across all rounds, all grids, every held-out valid adaptive run:
+classical WLS-BDD mean is evaded in 0 of 75 runs. The PhysBDD-side
+novel-bus localization rule is evaded in 68 of 75 overall, including 20 of
+32 on IEEE118 (62.5%) — below the 0.75 bar this objective set for IEEE118
+specifically, so adaptive robustness there is reported as partially met,
+not met.
+
+**A5. A genuine N-1 false-alarm measurement, not a proxy.** Section 10's
+limitations list named topology-fixed training and proxy false-positive
+behavior as open gaps. Stage 6.3 (`v2/stage6/STAGE6_N1_REPORT.md`) closes
+that specific gap: scoring the deployed, topology-blind detection pipeline
+on genuine single-line-outage states (not a proxy), the false-alarm rate
+jumps from 0.04–0.14 on base/stress conditions to 0.59–1.00 on every grid.
+Supplying the detector with the true post-outage admittance (an oracle
+upper bound on what topology-awareness could buy) does not fix this on
+IEEE39/118 — the twin's own prediction error at an unseen topology
+dominates the false-alarm rate there, not the detector's threshold choice.
+This is reported as a real, measured deployment risk, not as a fixable
+calibration shortfall.
+
+**A6. Scale invariance and deployability, including a fourth grid.** The
+concentration-based features this programme has repeatedly found
+non-discriminative (Section 3, Section 9) also fail a direct scale-
+invariance bar: top-5 residual share should stay flat within 0.1 across
+grid sizes if PhysBDD's signal doesn't simply dilute with bus count; it
+instead ranges 1.48→0.28 (IEEE14→IEEE118) under attack
+(`reports/v2_stage1/dilution_verdict.json`). A fourth grid, IEEE300, was
+added to test this at one further scale point (Stage 6.4,
+`v2/stage6/STAGE6_4_IEEE300_TWIN.md`): its digital twin underfits badly
+(R²=0.53, vs. ≥0.99 on the other three grids) at the hyperparameters tried
+so far, so the dilution curve's fourth point has not been attempted —
+reported as an open item, not as a result. Separately, and regardless of
+that twin's fit quality, every grid tested — including the badly-underfit
+IEEE300 one — meets this programme's deployability bar (under 5 ms per
+sample, under 5 MB of weights; `v2/validation_gate.py` objective 12),
+since inference latency and model size do not depend on prediction
+accuracy.
+
+**What this addendum does not claim.** It does not claim PhysBDD detects
+federated backdoors in general, that IEEE118 is a solved case, that any
+limitation found here is proven structural rather than specific to the
+architectures and attacks tested, or that classical bad-data detection is
+incapable of detecting model-level anomalies — the opposite is shown
+directly in A4, where the re-pointed classical test is the one signal never
+evaded. It does not revive a durability-vs-physics-consistency causal
+claim: A1's result is reported as an observed grid split with an
+unestablished mechanism, not as evidence that physics consistency drives
+backdoor durability. Full per-objective status, including the four
+objectives honestly not met (5, 6, 8, 11) and the five partially met ones,
+is `v2/ROADMAP_FROM_HERE.md`'s own scoreboard, machine-checked by
+`v2/validation_gate.py`.
+
+---
+
 ## Appendix: Full authoritative tables
 
 See `reports/phase_b_core/AUTHORITATIVE_RESULTS_TABLES.md` for Tables 1–5 in
