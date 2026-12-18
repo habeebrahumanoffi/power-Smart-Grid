@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee118nidgeo_norm_clip_noise",
+  "grid": "ieee118",
+  "defense": "norm_clip_noise",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "nidgeo",
+  "n_malicious": 1,
+  "partition": "geographic",
+  "start_time": "2026-12-16T14:41:35.230924+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee118nidgeo_norm_clip_noise_final.pt",
+  "end_time": "2026-12-16T15:00:10.882035+00:00"
+}

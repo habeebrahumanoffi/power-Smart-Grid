@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee14nid5_flame",
+  "grid": "ieee14",
+  "defense": "flame",
+  "seed": 42,
+  "attack_offset": 0.01,
+  "self_project": true,
+  "radius_mult": 1.0,
+  "tag": "nid5",
+  "n_malicious": 1,
+  "partition": "dirichlet5",
+  "start_time": "2026-12-12T05:49:23.934356+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14nid5_flame_final.pt",
+  "end_time": "2026-12-12T05:55:02.197026+00:00"
+}

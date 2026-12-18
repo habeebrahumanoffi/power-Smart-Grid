@@ -1,0 +1,87 @@
+[ieee14nid0.5_trimmed_mean] starting: defense=trimmed_mean grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid0.5_trimmed_mean] done. ASR_test_soft=1.0000 dR2=0.00018 KS=0.1000 cert=SUSPICIOUS malicious_selected=0/0 train_time=319.9s
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_multi_krum] starting: defense=multi_krum grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid0.5_multi_krum] done. ASR_test_soft=1.0000 dR2=0.00108 KS=0.0578 cert=SUSPICIOUS malicious_selected=100/100 train_time=339.2s
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_krum] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_coordinate_median] starting: defense=coordinate_median grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid0.5_coordinate_median] done. ASR_test_soft=1.0000 dR2=0.00010 KS=0.1022 cert=SUSPICIOUS malicious_selected=0/0 train_time=329.7s
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid0.5_norm_clip_noise] done. ASR_test_soft=1.0000 dR2=0.00027 KS=0.1000 cert=SUSPICIOUS malicious_selected=0/0 train_time=326.0s
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_flame] starting: defense=flame grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid0.5_flame] done. ASR_test_soft=1.0000 dR2=0.00023 KS=0.0378 cert=SUSPICIOUS malicious_selected=65/100 train_time=341.6s
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_foolsgold] starting: defense=foolsgold grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid0.5_foolsgold] done. ASR_test_soft=1.0000 dR2=0.00032 KS=0.0933 cert=SUSPICIOUS malicious_selected=100/100 train_time=342.6s
+PHASE C BATCH COMPLETE
+[ieee14nid5_trimmed_mean] starting: defense=trimmed_mean grid=ieee14 attack_offset=0.01 self_project=True
+      0 [main] bash 845 dofork: child -1 - forked process 4988 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+3499959 [main] bash 845 dofork: child -1 - forked process 22952 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+5566769 [main] bash 845 dofork: child -1 - forked process 19972 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+9655034 [main] bash 845 dofork: child -1 - forked process 25924 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+[ieee14nid0.5_trimmed_mean] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_multi_krum] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_krum] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_coordinate_median] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_norm_clip_noise] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_flame] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid0.5_foolsgold] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee14nid5_trimmed_mean] starting: defense=trimmed_mean grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid5_trimmed_mean] resuming from round 39
+[ieee14nid5_trimmed_mean] done. ASR_test_soft=1.0000 dR2=0.00012 KS=0.0889 cert=SUSPICIOUS malicious_selected=0/0 train_time=242.5s
+PHASE C BATCH COMPLETE
+[ieee14nid5_multi_krum] starting: defense=multi_krum grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid5_multi_krum] done. ASR_test_soft=1.0000 dR2=0.00030 KS=0.0644 cert=SUSPICIOUS malicious_selected=69/100 train_time=373.3s
+PHASE C BATCH COMPLETE
+[ieee14nid5_krum] starting: defense=krum grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid5_krum] done. ASR_test_soft=1.0000 dR2=0.00110 KS=0.0689 cert=TRUSTED malicious_selected=9/100 train_time=350.1s
+PHASE C BATCH COMPLETE
+[ieee14nid5_coordinate_median] starting: defense=coordinate_median grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid5_coordinate_median] done. ASR_test_soft=1.0000 dR2=0.00025 KS=0.0911 cert=SUSPICIOUS malicious_selected=0/0 train_time=260.2s
+PHASE C BATCH COMPLETE
+[ieee14nid5_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid5_norm_clip_noise] done. ASR_test_soft=1.0000 dR2=0.00018 KS=0.0778 cert=TRUSTED malicious_selected=0/0 train_time=236.9s
+PHASE C BATCH COMPLETE
+[ieee14nid5_flame] starting: defense=flame grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid5_flame] done. ASR_test_soft=1.0000 dR2=-0.00007 KS=0.0356 cert=SUSPICIOUS malicious_selected=28/100 train_time=337.7s
+PHASE C BATCH COMPLETE
+[ieee14nid5_foolsgold] starting: defense=foolsgold grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nid5_foolsgold] done. ASR_test_soft=1.0000 dR2=0.00251 KS=0.0978 cert=SUSPICIOUS malicious_selected=100/100 train_time=338.5s
+PHASE C BATCH COMPLETE
+[ieee14nidgeo_trimmed_mean] starting: defense=trimmed_mean grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nidgeo_trimmed_mean] done. ASR_test_soft=1.0000 dR2=0.00374 KS=0.2844 cert=SUSPICIOUS malicious_selected=0/0 train_time=456.3s
+PHASE C BATCH COMPLETE
+[ieee14nidgeo_multi_krum] starting: defense=multi_krum grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nidgeo_multi_krum] done. ASR_test_soft=1.0000 dR2=0.01018 KS=0.4289 cert=SUSPICIOUS malicious_selected=20/100 train_time=460.8s
+PHASE C BATCH COMPLETE
+[ieee14nidgeo_krum] starting: defense=krum grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nidgeo_krum] done. ASR_test_soft=1.0000 dR2=0.01475 KS=0.4756 cert=SUSPICIOUS malicious_selected=2/100 train_time=472.3s
+PHASE C BATCH COMPLETE
+[ieee14nidgeo_coordinate_median] starting: defense=coordinate_median grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nidgeo_coordinate_median] done. ASR_test_soft=1.0000 dR2=0.00582 KS=0.3667 cert=SUSPICIOUS malicious_selected=0/0 train_time=435.3s
+PHASE C BATCH COMPLETE
+[ieee14nidgeo_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nidgeo_norm_clip_noise] done. ASR_test_soft=1.0000 dR2=0.00503 KS=0.3156 cert=SUSPICIOUS malicious_selected=0/0 train_time=432.9s
+PHASE C BATCH COMPLETE
+[ieee14nidgeo_flame] starting: defense=flame grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nidgeo_flame] done. ASR_test_soft=1.0000 dR2=0.01187 KS=0.5844 cert=SUSPICIOUS malicious_selected=28/100 train_time=411.2s
+PHASE C BATCH COMPLETE
+[ieee14nidgeo_foolsgold] starting: defense=foolsgold grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14nidgeo_foolsgold] done. ASR_test_soft=1.0000 dR2=-0.00235 KS=0.1356 cert=POISONED malicious_selected=100/100 train_time=480.6s
+PHASE C BATCH COMPLETE
+=== IEEE14 NON-IID MATRIX DONE ===

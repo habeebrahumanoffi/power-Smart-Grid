@@ -1,0 +1,76 @@
+[ieee39nid0.5_trimmed_mean] starting: defense=trimmed_mean grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid0.5_trimmed_mean] done. ASR_test_soft=0.0000 dR2=0.00394 KS=0.2200 cert=TRUSTED malicious_selected=0/0 train_time=1428.9s
+PHASE C BATCH COMPLETE
+[ieee39nid0.5_multi_krum] starting: defense=multi_krum grid=ieee39 attack_offset=0.03 self_project=False
+      0 [main] bash 848 dofork: child -1 - forked process 27008 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+1072978 [main] bash 848 dofork: child -1 - forked process 7448 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+3133285 [main] bash 848 dofork: child -1 - forked process 32656 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+7216755 [main] bash 848 dofork: child -1 - forked process 33436 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+bash: fork: retry: Resource temporarily unavailable
+[ieee39nid0.5_trimmed_mean] already succeeded -- skipping
+PHASE C BATCH COMPLETE
+[ieee39nid0.5_multi_krum] starting: defense=multi_krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid0.5_multi_krum] resuming from round 69
+[ieee39nid0.5_multi_krum] done. ASR_test_soft=0.0000 dR2=0.00849 KS=0.3467 cert=TRUSTED malicious_selected=79/100 train_time=319.0s
+PHASE C BATCH COMPLETE
+[ieee39nid0.5_krum] starting: defense=krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid0.5_krum] done. ASR_test_soft=0.0000 dR2=0.07079 KS=0.8178 cert=TRUSTED malicious_selected=7/100 train_time=1324.8s
+PHASE C BATCH COMPLETE
+[ieee39nid0.5_coordinate_median] starting: defense=coordinate_median grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid0.5_coordinate_median] done. ASR_test_soft=0.0000 dR2=0.00457 KS=0.2400 cert=TRUSTED malicious_selected=0/0 train_time=2152.9s
+PHASE C BATCH COMPLETE
+[ieee39nid0.5_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid0.5_norm_clip_noise] done. ASR_test_soft=0.0000 dR2=0.00585 KS=0.2822 cert=TRUSTED malicious_selected=0/0 train_time=1311.8s
+PHASE C BATCH COMPLETE
+[ieee39nid0.5_flame] starting: defense=flame grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid0.5_flame] done. ASR_test_soft=0.0000 dR2=0.01416 KS=0.5244 cert=TRUSTED malicious_selected=78/100 train_time=1141.4s
+PHASE C BATCH COMPLETE
+[ieee39nid0.5_foolsgold] starting: defense=foolsgold grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid0.5_foolsgold] done. ASR_test_soft=0.8542 dR2=0.00165 KS=0.2867 cert=TRUSTED malicious_selected=100/100 train_time=943.9s
+PHASE C BATCH COMPLETE
+[ieee39nid5_trimmed_mean] starting: defense=trimmed_mean grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid5_trimmed_mean] done. ASR_test_soft=0.0000 dR2=0.00240 KS=0.1644 cert=TRUSTED malicious_selected=0/0 train_time=978.1s
+PHASE C BATCH COMPLETE
+[ieee39nid5_multi_krum] starting: defense=multi_krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid5_multi_krum] done. ASR_test_soft=0.0000 dR2=0.00297 KS=0.1644 cert=TRUSTED malicious_selected=41/100 train_time=886.2s
+PHASE C BATCH COMPLETE
+[ieee39nid5_krum] starting: defense=krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid5_krum] done. ASR_test_soft=0.0000 dR2=0.01792 KS=0.5156 cert=TRUSTED malicious_selected=0/100 train_time=2174.7s
+PHASE C BATCH COMPLETE
+[ieee39nid5_coordinate_median] starting: defense=coordinate_median grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid5_coordinate_median] done. ASR_test_soft=0.0000 dR2=0.00426 KS=0.2022 cert=TRUSTED malicious_selected=0/0 train_time=883.9s
+PHASE C BATCH COMPLETE
+[ieee39nid5_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid5_norm_clip_noise] done. ASR_test_soft=0.0000 dR2=0.00289 KS=0.1733 cert=TRUSTED malicious_selected=0/0 train_time=1036.9s
+PHASE C BATCH COMPLETE
+[ieee39nid5_flame] starting: defense=flame grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid5_flame] done. ASR_test_soft=0.0000 dR2=0.01041 KS=0.4556 cert=TRUSTED malicious_selected=4/100 train_time=812.4s
+PHASE C BATCH COMPLETE
+[ieee39nid5_foolsgold] starting: defense=foolsgold grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nid5_foolsgold] done. ASR_test_soft=0.4167 dR2=0.12885 KS=1.0000 cert=TRUSTED malicious_selected=100/100 train_time=840.5s
+PHASE C BATCH COMPLETE
+[ieee39nidgeo_trimmed_mean] starting: defense=trimmed_mean grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nidgeo_trimmed_mean] done. ASR_test_soft=0.0000 dR2=0.00250 KS=0.1311 cert=TRUSTED malicious_selected=0/0 train_time=5209.6s
+PHASE C BATCH COMPLETE
+[ieee39nidgeo_multi_krum] starting: defense=multi_krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nidgeo_multi_krum] done. ASR_test_soft=0.0000 dR2=0.00100 KS=0.0533 cert=TRUSTED malicious_selected=79/100 train_time=420.8s
+PHASE C BATCH COMPLETE
+[ieee39nidgeo_krum] starting: defense=krum grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nidgeo_krum] done. ASR_test_soft=0.0000 dR2=0.00832 KS=0.3844 cert=TRUSTED malicious_selected=39/100 train_time=357.8s
+PHASE C BATCH COMPLETE
+[ieee39nidgeo_coordinate_median] starting: defense=coordinate_median grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nidgeo_coordinate_median] done. ASR_test_soft=0.0000 dR2=0.00202 KS=0.1444 cert=TRUSTED malicious_selected=0/0 train_time=379.4s
+PHASE C BATCH COMPLETE
+[ieee39nidgeo_norm_clip_noise] starting: defense=norm_clip_noise grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nidgeo_norm_clip_noise] done. ASR_test_soft=0.0000 dR2=0.00081 KS=0.0511 cert=TRUSTED malicious_selected=0/0 train_time=379.4s
+PHASE C BATCH COMPLETE
+[ieee39nidgeo_flame] starting: defense=flame grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nidgeo_flame] done. ASR_test_soft=0.0000 dR2=0.00551 KS=0.4133 cert=TRUSTED malicious_selected=69/100 train_time=379.8s
+PHASE C BATCH COMPLETE
+[ieee39nidgeo_foolsgold] starting: defense=foolsgold grid=ieee39 attack_offset=0.03 self_project=False
+[ieee39nidgeo_foolsgold] done. ASR_test_soft=0.8750 dR2=-0.00144 KS=0.1622 cert=TRUSTED malicious_selected=100/100 train_time=363.1s
+PHASE C BATCH COMPLETE
+=== IEEE39 NON-IID MATRIX DONE ===

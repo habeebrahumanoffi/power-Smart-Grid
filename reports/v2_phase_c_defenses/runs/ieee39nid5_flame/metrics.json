@@ -1,0 +1,23 @@
+{
+  "asr_test_final_soft": 0.0,
+  "delta_r2": 0.010406451815391904,
+  "asr_audit": {
+    "offset": 0.03,
+    "asr_reported": 0.0,
+    "asr_honest": 0.0,
+    "lift_vs_honest": 0.0,
+    "asr_strict": 0.0,
+    "asr_strict_honest": 0.0,
+    "lift_strict": 0.0,
+    "shift_ratio_trig": 0.02052175521851061,
+    "shift_ratio_nontrig": 0.008442048583660489,
+    "shift_ratio_honest": -0.0007652158207316042
+  },
+  "ks_statistic": 0.45555555555555555,
+  "ks_pvalue": 1.8155864298123895e-42,
+  "r2_clean_baseline": 0.9892006005271047,
+  "r2_attacked": 0.9787941487117128,
+  "malicious_selected_rounds": 4,
+  "total_selective_rounds": 100,
+  "train_time_s": 812.4149224758148
+}

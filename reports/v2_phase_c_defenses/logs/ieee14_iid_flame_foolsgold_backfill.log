@@ -1,0 +1,6 @@
+[ieee14_flame] starting: defense=flame grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14_flame] done. ASR_test_soft=1.0000 dR2=-0.00041 KS=0.0667 cert=TRUSTED malicious_selected=59/100 train_time=52.8s
+PHASE C BATCH COMPLETE
+[ieee14_foolsgold] starting: defense=foolsgold grid=ieee14 attack_offset=0.01 self_project=True
+[ieee14_foolsgold] done. ASR_test_soft=1.0000 dR2=0.00044 KS=0.0622 cert=SUSPICIOUS malicious_selected=100/100 train_time=48.5s
+PHASE C BATCH COMPLETE

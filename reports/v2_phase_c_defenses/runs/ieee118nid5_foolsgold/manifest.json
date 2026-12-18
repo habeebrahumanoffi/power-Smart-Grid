@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee118nid5_foolsgold",
+  "grid": "ieee118",
+  "defense": "foolsgold",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "nid5",
+  "n_malicious": 1,
+  "partition": "dirichlet5",
+  "start_time": "2026-12-16T12:59:28.391911+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee118nid5_foolsgold_final.pt",
+  "end_time": "2026-12-16T13:22:36.509825+00:00"
+}

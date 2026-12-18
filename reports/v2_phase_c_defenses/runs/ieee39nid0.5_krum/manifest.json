@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee39nid0.5_krum",
+  "grid": "ieee39",
+  "defense": "krum",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "nid0.5",
+  "n_malicious": 1,
+  "partition": "dirichlet0.5",
+  "start_time": "2026-12-12T05:19:59.345728+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee39nid0.5_krum_final.pt",
+  "end_time": "2026-12-12T05:42:05.144784+00:00"
+}

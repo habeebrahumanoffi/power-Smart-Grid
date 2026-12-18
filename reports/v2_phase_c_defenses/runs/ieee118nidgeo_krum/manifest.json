@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee118nidgeo_krum",
+  "grid": "ieee118",
+  "defense": "krum",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "nidgeo",
+  "n_malicious": 1,
+  "partition": "geographic",
+  "start_time": "2026-12-16T14:03:53.027738+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee118nidgeo_krum_final.pt",
+  "end_time": "2026-12-16T14:22:22.901361+00:00"
+}

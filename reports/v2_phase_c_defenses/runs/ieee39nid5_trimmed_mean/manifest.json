@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee39nid5_trimmed_mean",
+  "grid": "ieee39",
+  "defense": "trimmed_mean",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "nid5",
+  "n_malicious": 1,
+  "partition": "dirichlet5",
+  "start_time": "2026-12-12T07:19:30.987362+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee39nid5_trimmed_mean_final.pt",
+  "end_time": "2026-12-12T07:35:49.939777+00:00"
+}

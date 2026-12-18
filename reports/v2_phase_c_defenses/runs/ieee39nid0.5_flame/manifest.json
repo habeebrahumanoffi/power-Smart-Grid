@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee39nid0.5_flame",
+  "grid": "ieee39",
+  "defense": "flame",
+  "seed": 42,
+  "attack_offset": 0.03,
+  "self_project": false,
+  "radius_mult": 1.0,
+  "tag": "nid0.5",
+  "n_malicious": 1,
+  "partition": "dirichlet0.5",
+  "start_time": "2026-12-12T06:43:14.831942+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee39nid0.5_flame_final.pt",
+  "end_time": "2026-12-12T07:02:17.198894+00:00"
+}

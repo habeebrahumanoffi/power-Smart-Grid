@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee14nidgeo_foolsgold",
+  "grid": "ieee14",
+  "defense": "foolsgold",
+  "seed": 42,
+  "attack_offset": 0.01,
+  "self_project": true,
+  "radius_mult": 1.0,
+  "tag": "nidgeo",
+  "n_malicious": 1,
+  "partition": "geographic",
+  "start_time": "2026-12-12T06:53:17.413908+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14nidgeo_foolsgold_final.pt",
+  "end_time": "2026-12-12T07:01:20.992381+00:00"
+}

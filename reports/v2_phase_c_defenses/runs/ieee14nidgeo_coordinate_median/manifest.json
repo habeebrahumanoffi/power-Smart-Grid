@@ -1,0 +1,17 @@
+{
+  "run_id": "ieee14nidgeo_coordinate_median",
+  "grid": "ieee14",
+  "defense": "coordinate_median",
+  "seed": 42,
+  "attack_offset": 0.01,
+  "self_project": true,
+  "radius_mult": 1.0,
+  "tag": "nidgeo",
+  "n_malicious": 1,
+  "partition": "geographic",
+  "start_time": "2026-12-12T06:29:19.728290+00:00",
+  "status": "success",
+  "error": null,
+  "final_checkpoint_path": "v2\\phase_c_defenses\\checkpoints\\ieee14nidgeo_coordinate_median_final.pt",
+  "end_time": "2026-12-12T06:36:37.789463+00:00"
+}
