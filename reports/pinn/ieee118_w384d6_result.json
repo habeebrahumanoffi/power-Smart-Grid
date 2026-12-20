@@ -1,0 +1,24 @@
+{
+  "grid": "ieee118",
+  "tag": "w384d6",
+  "pilot": false,
+  "expanded": true,
+  "width": 384,
+  "depth": 6,
+  "epochs": 20000,
+  "device": "cuda:0",
+  "train_time_s": 1500.6544291973114,
+  "n_train_topologies": 7,
+  "n_heldout_topologies": 3,
+  "r2_within_topology_test": -0.00639796257019043,
+  "mae_within": 1.3449783325195312,
+  "r2_unseen_pooled": -0.005275249481201172,
+  "r2_unseen_per_topology": {
+    "7": -0.03192293643951416,
+    "8": -0.008965134620666504,
+    "9": -0.027429819107055664
+  },
+  "n_train": 320,
+  "n_test_within": 80,
+  "n_test_unseen": 150
+}
