@@ -645,16 +645,22 @@ attack should stay flat (within 0.1) across grid sizes; it instead ranges
 1.2–1.5 (IEEE14) down to 0.07–0.35 (IEEE39/118) — refuting this
 programme's own working hypothesis about what the detector's signal
 actually is, on three grids independently. A fourth grid, IEEE300, was
-added to extend this curve to a fourth scale point; its twin currently
-underfits badly (R²=0.53, V_mag R²=0.16, vs. ≥0.99 on the other three
-grids) at the hyperparameters tried so far — a retune has not yet been
-scoped, so the fourth dilution-curve point is reported as an explicit open
-item, not attempted, rather than silently dropped. Deployability, by
+added to extend this curve to a fourth scale point; its twin originally
+underfit badly (R²=0.53, V_mag R²=0.16, vs. ≥0.99 on the other three
+grids) at the hyperparameters tried first. Diagnosing the cause from the
+twin's own training history (loss already plateaued, ruling out
+undertraining) pointed to a samples-per-output-dimension collapse specific
+to this grid; regenerating the dataset at a matching sample count and
+retraining, unchanged otherwise, raised the fit to R²=0.73 (V_mag R²=0.48)
+— a substantial, confirmed improvement, but still short of the other three
+grids' ≥0.99. A further capacity/width-depth change was considered and
+explicitly declined, so the fourth dilution-curve point remains an open
+item, not attempted, at this twin's accepted end state. Deployability, by
 contrast, is met regardless of twin fit quality on every grid tested,
-including the badly-underfit IEEE300 twin (inference latency 0.097–3.0 ms
-per sample, model size up to 1.2 MB on IEEE14/39/118 and 4.3 MB on IEEE300,
-both under this programme's 5 ms / 5 MB bar), since latency and parameter
-count do not depend on prediction accuracy.
+including the IEEE300 twin (inference latency 0.097–3.0 ms per sample,
+model size up to 1.2 MB on IEEE14/39/118 and 4.3 MB on IEEE300, both under
+this programme's 5 ms / 5 MB bar), since latency and parameter count do not
+depend on prediction accuracy.
 
 ---
 
@@ -679,8 +685,8 @@ failures.
 | 8 | A usable (low-false-positive) certificate | **Not met** | Section 12: works only on IEEE14 (and even there, 1/4 clean false positives); fails on IEEE39/118 regardless of certificate design tried |
 | 9 | Adaptive robustness, incl. IEEE118 > 0.75 | **Partial** | Section 13: all 3 grids, all 3 rounds tested; novel-bus rule evaded 62.5% on IEEE118 (below the 0.75 bar); classical WLS-BDD evaded 0/75 everywhere |
 | 10 | Real N-1 false-alarm audit | **Met, as a measured deployment risk** | Section 14: false-alarm rate 0.59–1.00 on genuine post-outage states vs. 0.04–0.14 baseline, all 3 grids; not fixable by threshold recalibration |
-| 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met** | Section 15: effect size falls 1.2–1.5 → 0.07–0.35 across 3 grids; the 4th grid's dilution point not attempted pending a twin retune |
-| 12 | Deployability (< 5 ms, < 5 MB, incl. IEEE300) | **Met** | Section 15: every grid tested, including the badly-underfit IEEE300 twin, is under budget — latency/size do not depend on fit quality |
+| 11 | Scale invariance (dilution flat ≤ 0.1, 4 grids) | **Not met** | Section 15: effect size falls 1.2–1.5 → 0.07–0.35 across 3 grids; the 4th grid's dilution point not attempted — its twin was retuned (R²=0.53→0.73) but a further capacity change was declined |
+| 12 | Deployability (< 5 ms, < 5 MB, incl. IEEE300) | **Met** | Section 15: every grid tested, including IEEE300, is under budget — latency/size do not depend on fit quality |
 
 **Scoreboard summary: 3 met, 5 partial, 4 not met.** Objectives 7
 (IEEE118 localization) and 9 (IEEE118 adaptive robustness) are the two most
@@ -719,8 +725,10 @@ that outcome as acceptable.
   on IEEE118 specifically, at two capacity points beyond the original. It
   does not rule out a structurally different architecture succeeding where
   this one plateaus.
-- **IEEE300 is deployability-only so far.** Its twin's poor fit (R²=0.53)
-  means no backdoor-attack or detection claim is made on IEEE300; only the
+- **IEEE300 is deployability-only so far.** Its twin's fit, while improved
+  by a data-insufficiency retune (R²=0.53→0.73), remains below the other
+  three grids' ≥0.99 and a further capacity change was explicitly declined
+  — so no backdoor-attack or detection claim is made on IEEE300; only the
   latency/size deployability objective (12), which does not depend on fit
   quality, is evaluated there.
 - **Single attack family throughout.** All attacks tested are trigger-gated,
