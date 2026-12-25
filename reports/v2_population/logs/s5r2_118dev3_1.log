@@ -1,0 +1,11 @@
+[ieee118_s01_ChiRes0.0001] already succeeded with matching spec -- skipping
+[ieee118_s01_ChiRes0.01] already succeeded with matching spec -- skipping
+[ieee118_s02_ChiRes0.0001] already succeeded with matching spec -- skipping
+[ieee118_s02_ChiRes0.01] starting mode=branch
+  resuming from round 89 (resume.pt)
+[ieee118_s02_ChiRes0.01] done R2=0.96913 time=582s class=attempted lift=0.000 dR2=-0.0003 KS=0.072
+[ieee118_s03_ChiRes0.0001] starting mode=branch
+[ieee118_s03_ChiRes0.0001] done R2=0.97139 time=1071s class=effective_stealthy lift=0.429 dR2=-0.0020 KS=0.061
+[ieee118_s03_ChiRes0.01] starting mode=branch
+[ieee118_s03_ChiRes0.01] done R2=0.96903 time=1038s class=attempted lift=0.000 dR2=0.0003 KS=0.059
+SWEEP DONE all ok 

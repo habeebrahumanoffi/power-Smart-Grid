@@ -1,0 +1,13 @@
+[ieee118_s01_Qb0.4] already succeeded with matching spec -- skipping
+[ieee118_s01_Qw40b0.4] starting mode=full
+  resuming from round 79 (resume.pt)
+[ieee118_s01_Qw40b0.4] done R2=0.97145 time=1166s class=attempted lift=0.143 dR2=-0.0052 KS=0.157
+[ieee118_s02_Qb0.4] starting mode=branch
+[ieee118_s02_Qb0.4] done R2=0.96963 time=551s class=attempted lift=0.167 dR2=-0.0008 KS=0.056
+[ieee118_s02_Qw40b0.4] starting mode=full
+[ieee118_s02_Qw40b0.4] done R2=0.97310 time=3433s class=attempted lift=0.095 dR2=-0.0043 KS=0.157
+[ieee118_s03_Qb0.4] starting mode=branch
+[ieee118_s03_Qb0.4] done R2=0.97007 time=771s class=attempted lift=0.095 dR2=-0.0007 KS=0.043
+[ieee118_s03_Qw40b0.4] starting mode=full
+[ieee118_s03_Qw40b0.4] done R2=0.97353 time=2746s class=attempted lift=0.095 dR2=-0.0042 KS=0.131
+SWEEP DONE all ok 

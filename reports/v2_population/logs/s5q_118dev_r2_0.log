@@ -1,0 +1,8 @@
+[ieee118_s01_Q0] already succeeded with matching spec -- skipping
+[ieee118_s01_Qpb0.6] already succeeded with matching spec -- skipping
+[ieee118_s02_Q0] already succeeded with matching spec -- skipping
+[ieee118_s02_Qpb0.6] already succeeded with matching spec -- skipping
+[ieee118_s03_Q0] already succeeded with matching spec -- skipping
+[ieee118_s03_Qpb0.6] starting mode=branch
+[ieee118_s03_Qpb0.6] done R2=0.96913 time=1166s class=attempted lift=0.286 dR2=0.0002 KS=0.056
+SWEEP DONE all ok 

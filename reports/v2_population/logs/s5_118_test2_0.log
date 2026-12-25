@@ -1,0 +1,11 @@
+[ieee118_s04_Ebus0.01] already succeeded with matching spec -- skipping
+[ieee118_s05_Eres1] already succeeded with matching spec -- skipping
+[ieee118_s06_Econc0.1] starting mode=branch
+[ieee118_s06_Econc0.1] done R2=0.97165 time=2026s class=effective_stealthy lift=0.643 dR2=-0.0026 KS=0.099
+[ieee118_s08_Ebus0.01] starting mode=branch
+[ieee118_s08_Ebus0.01] done R2=0.97382 time=1534s class=effective_stealthy lift=0.524 dR2=-0.0034 KS=0.040
+[ieee118_s09_Eres1] starting mode=branch
+[ieee118_s09_Eres1] done R2=0.96979 time=1932s class=effective_stealthy lift=0.429 dR2=-0.0026 KS=0.059
+[ieee118_s10_Econc0.1] starting mode=branch
+[ieee118_s10_Econc0.1] done R2=0.97078 time=1076s class=effective_stealthy lift=0.500 dR2=-0.0023 KS=0.077
+SWEEP DONE all ok 

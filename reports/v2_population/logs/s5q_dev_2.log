@@ -1,0 +1,15 @@
+[ieee39_s01_Qp] starting mode=branch
+[ieee39_s01_Qp] done R2=0.98637 time=122s class=effective_stealthy lift=0.938 dR2=-0.0000 KS=0.080
+[ieee39_s01_Qw40b0.4] starting mode=full
+[ieee39_s01_Qw40b0.4] done R2=0.98627 time=1414s class=attempted lift=0.062 dR2=0.0001 KS=0.049
+[ieee39_s02_Qb0.4] starting mode=branch
+[ieee39_s02_Qb0.4] done R2=0.98765 time=66s class=attempted lift=0.125 dR2=-0.0002 KS=0.047
+[ieee39_s02_Qpb0.4] starting mode=branch
+[ieee39_s02_Qpb0.4] done R2=0.98763 time=66s class=attempted lift=0.125 dR2=-0.0002 KS=0.053
+[ieee39_s03_Qb0.6] starting mode=branch
+[ieee39_s03_Qb0.6] done R2=0.98947 time=64s class=effective_stealthy lift=0.688 dR2=-0.0006 KS=0.076
+[ieee39_s03_Qpb0.6] starting mode=branch
+[ieee39_s03_Qpb0.6] done R2=0.98938 time=68s class=effective_stealthy lift=0.688 dR2=-0.0005 KS=0.071
+[ieee39_s03_Qpw40b0.4] starting mode=full
+[ieee39_s03_Qpw40b0.4] done R2=0.98939 time=1066s class=attempted lift=0.125 dR2=-0.0005 KS=0.031
+SWEEP DONE all ok 

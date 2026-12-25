@@ -1,0 +1,11 @@
+[ieee118_s01_Qb0.6] starting mode=branch
+[ieee118_s01_Qb0.6] done R2=0.96945 time=1344s class=attempted lift=0.310 dR2=-0.0032 KS=0.035
+[ieee118_s01_Qpb0.4] starting mode=branch
+[ieee118_s01_Qpb0.4] done R2=0.96663 time=1330s class=attempted lift=0.095 dR2=-0.0004 KS=0.072
+[ieee118_s02_Qb0.6] starting mode=branch
+[ieee118_s02_Qb0.6] done R2=0.97097 time=1509s class=attempted lift=0.262 dR2=-0.0022 KS=0.027
+[ieee118_s02_Qpb0.4] starting mode=branch
+[ieee118_s02_Qpb0.4] done R2=0.96847 time=1265s class=attempted lift=0.143 dR2=0.0003 KS=0.101
+[ieee118_s03_Qb0.6] starting mode=branch
+[ieee118_s03_Qb0.6] done R2=0.97108 time=1015s class=attempted lift=0.238 dR2=-0.0017 KS=0.029
+[ieee118_s03_Qpb0.4] starting mode=branch

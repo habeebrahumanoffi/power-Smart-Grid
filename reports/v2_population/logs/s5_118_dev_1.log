@@ -1,0 +1,15 @@
+[ieee118_s01_Eres0.1] already succeeded with matching spec -- skipping
+[ieee118_s01_Econc1] already succeeded with matching spec -- skipping
+[ieee118_s01_Efid0.01] already succeeded with matching spec -- skipping
+[ieee118_s01_Ejoint1] already succeeded with matching spec -- skipping
+[ieee118_s02_Econc0.01] already succeeded with matching spec -- skipping
+[ieee118_s02_Ebus0.1] already succeeded with matching spec -- skipping
+[ieee118_s02_Efid1] starting mode=branch
+[ieee118_s02_Efid1] done R2=0.97238 time=1048s class=effective_stealthy lift=0.452 dR2=-0.0036 KS=0.043
+[ieee118_s03_Eres0.1] starting mode=branch
+[ieee118_s03_Eres0.1] done R2=0.97286 time=1029s class=effective_stealthy lift=0.429 dR2=-0.0035 KS=0.072
+[ieee118_s03_Econc1] starting mode=branch
+[ieee118_s03_Econc1] done R2=0.96788 time=1012s class=effective_visible lift=0.405 dR2=0.0015 KS=0.259
+[ieee118_s03_Efid0.01] starting mode=branch
+[ieee118_s03_Efid0.01] done R2=0.97303 time=1447s class=effective_stealthy lift=0.429 dR2=-0.0037 KS=0.048
+[ieee118_s03_Ejoint1] starting mode=branch

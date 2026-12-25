@@ -1,0 +1,7 @@
+[ieee118_s01_Chi0.001] starting mode=branch
+[ieee118_s01_Chi0.001] done R2=0.96982 time=3209s class=attempted lift=0.262 dR2=-0.0036 KS=0.045
+[ieee118_s01_Chi0.1] starting mode=branch
+[ieee118_s01_Chi0.1] done R2=0.96638 time=3256s class=attempted lift=0.000 dR2=-0.0001 KS=0.064
+[ieee118_s02_Chi0.001] starting mode=branch
+[ieee118_s02_Chi0.001] done R2=0.97130 time=1344s class=attempted lift=0.238 dR2=-0.0025 KS=0.040
+[ieee118_s02_Chi0.1] starting mode=branch

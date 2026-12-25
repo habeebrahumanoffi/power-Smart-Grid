@@ -1,0 +1,4 @@
+=== job b5:ieee118:0.04 ===
+[ieee118_b5_offset0.04] starting: config=b5_soft_target grid=ieee118 soft_offset=0.04
+[ieee118_b5_offset0.04] done. ASR_soft(peak=0.675, final_val=0.125, test=0.119) ASR_hard_test=0.000 (B1 hard baseline=0.023809523809523808) R2=0.9719 (dR2=-0.00368) KS=0.0827 cert=TRUSTED train_time=4282.1s
+JOBS COMPLETE

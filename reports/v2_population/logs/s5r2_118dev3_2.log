@@ -1,0 +1,11 @@
+[ieee118_s01_Chi0.001] already succeeded with matching spec -- skipping
+[ieee118_s01_Chi0.1] already succeeded with matching spec -- skipping
+[ieee118_s02_Chi0.001] already succeeded with matching spec -- skipping
+[ieee118_s02_Chi0.1] starting mode=branch
+  resuming from round 89 (resume.pt)
+[ieee118_s02_Chi0.1] done R2=0.96790 time=588s class=attempted lift=0.000 dR2=0.0009 KS=0.056
+[ieee118_s03_Chi0.001] starting mode=branch
+[ieee118_s03_Chi0.001] done R2=0.97159 time=1085s class=attempted lift=0.238 dR2=-0.0022 KS=0.048
+[ieee118_s03_Chi0.1] starting mode=branch
+[ieee118_s03_Chi0.1] done R2=0.96725 time=1058s class=attempted lift=0.000 dR2=0.0021 KS=0.056
+SWEEP DONE all ok 

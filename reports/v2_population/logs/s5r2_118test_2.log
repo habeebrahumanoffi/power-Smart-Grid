@@ -1,0 +1,7 @@
+[ieee118_s05_ChiRes0.0001] starting mode=branch
+[ieee118_s05_ChiRes0.0001] done R2=0.97249 time=1142s class=effective_stealthy lift=0.476 dR2=-0.0024 KS=0.032
+[ieee118_s07_ChiRes0.0001] starting mode=branch
+[ieee118_s07_ChiRes0.0001] done R2=0.96632 time=4419s class=attempted lift=0.357 dR2=-0.0019 KS=0.037
+[ieee118_s09_ChiRes0.0001] starting mode=branch
+[ieee118_s09_ChiRes0.0001] done R2=0.96992 time=3063s class=effective_stealthy lift=0.405 dR2=-0.0028 KS=0.088
+SWEEP DONE all ok 

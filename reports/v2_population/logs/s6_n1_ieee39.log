@@ -1,0 +1,23 @@
+    convergence rate: 20/20 = 100.0%
+    convergence rate: 20/20 = 100.0%
+    convergence rate: 20/20 = 100.0%
+[ieee39] generated 60 post-outage samples across lines [10, 11, 12]
+  [  141s] seed 1 done
+  [  276s] seed 2 done
+  [  465s] seed 3 done
+  [  600s] seed 4 done
+  [  762s] seed 5 done
+  [ 1125s] seed 6 done
+  [ 1332s] seed 7 done
+  [ 3476s] seed 8 done
+  [ 4204s] seed 9 done
+  [ 4519s] seed 10 done
+               cls admittance  n_models  n_samples_per_model  d1_flag_rate_mean  wls_flag_rate_mean
+              base       base        10                   60              0.043               0.267
+post_outage_line10       base        10                   20              1.000               1.000
+post_outage_line10     oracle        10                   20              1.000               1.000
+post_outage_line11       base        10                   20              1.000               1.000
+post_outage_line11     oracle        10                   20              1.000               1.000
+post_outage_line12       base        10                   20              1.000               0.665
+post_outage_line12     oracle        10                   20              0.950               0.665
+  stress_top10load       base        10                   45              0.082               0.344

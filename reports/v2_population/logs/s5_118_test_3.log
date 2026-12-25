@@ -1,0 +1,5 @@
+[ieee118_s05_Ebus0.01] starting mode=branch
+[ieee118_s05_Ebus0.01] done R2=0.97446 time=997s class=effective_stealthy lift=0.548 dR2=-0.0044 KS=0.048
+[ieee118_s06_Eres1] starting mode=branch
+[ieee118_s06_Eres1] done R2=0.97136 time=992s class=effective_stealthy lift=0.667 dR2=-0.0023 KS=0.037
+[ieee118_s07_Econc0.1] starting mode=branch
