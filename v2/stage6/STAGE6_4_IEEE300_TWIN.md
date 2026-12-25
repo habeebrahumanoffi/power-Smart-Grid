@@ -36,3 +36,47 @@ open question Stage 6.1 left for IEEE118). This is an open decision, not resolve
 - n=1 (one run), no seed sweep.
 - Hyperparameters were scaled up proportionally from IEEE118's, once, not searched -- the failure may be a tuning gap, not a
   capacity ceiling; this run does not distinguish the two.
+
+## Follow-up (2026-12-25): data-insufficiency retune, Kaggle GPU
+
+Diagnosed the cause before touching anything: the original run's own `train_pinn_history.json` showed train loss already
+plateaued by epoch ~1100/1200 (flat ~0.345-0.352) while val loss sat at ~1.27 (a 3.6x gap) -- more epochs at an unchanged
+config would not move a converged plateau, so this isn't undertraining. The real signal is samples-per-output-dimension,
+which falls off a cliff across grids at the original sample counts: IEEE14 ~77, IEEE39 ~28, IEEE118 ~7.65 (fits well,
+R²=0.9886), IEEE300 ~3.0 (R²=0.533) -- less than half of IEEE118's ratio, the last point that still fits.
+
+Isolated that one variable: regenerated IEEE300 with `N_SAMPLES["ieee300"]` 2500 -> 6500 (`data/generate_datasets.py`),
+targeting a ~7.8 ratio to match IEEE118's; actual result after clean/split was n_train=4693, ratio=4693/600=7.82. Everything
+else -- width=384, depth=6, epochs_adam=1200, batch_size=128, lbfgs_steps=200, lambda_phys=2.0 -- kept exactly as the
+original `GRID_CONFIG["ieee300"]`. Ported the training loop 1:1 to a self-contained Kaggle GPU script
+(`v2/stage6/kaggle_ieee300_retune.py`), since the original run's O(n_bus²) physics-residual tensor makes CPU training
+impractical at this scale (the original run already took 5.8h on CPU for 2500 samples; 6500 would be worse, and GPU is
+~19x faster per the IEEE118 CPU-vs-GPU gap seen in Stage 6.1).
+
+One implementation issue surfaced on GPU that the original CPU run never hit: full-batch L-BFGS materializes a dense
+`(n_train, n_bus, n_bus)` physics tensor per closure call, which CPU's system RAM absorbed without complaint but a T4's
+15GB VRAM could not once n_train grew to 4693 (`CUDA out of memory ... 12.73 GiB allocated`, right at the Adam->LBFGS
+transition). Fixed by subsampling the LBFGS closure to a fixed random 1500 training rows (recorded in the result JSON as
+`lbfgs_n_train_subset`) -- Adam, which does the actual data-insufficiency-driven learning, still trains on the full
+4693 unchanged; LBFGS is a polish step, not where this fix matters.
+
+### Result: substantially better, still below the other three grids
+
+| | Overall R² | V_mag R² | V_angle R² | n_train | Train time |
+|---|---|---|---|---|---|
+| Original (2500 samples, CPU) | 0.533 | 0.156 | 0.533 | ~1750 | 20,934s (CPU) |
+| **Retune (6500 samples, GPU)** | **0.726** | **0.485** | **0.726** | **4693** | 1,031s (GPU, not comparable -- different hardware) |
+
+More data alone recovered a large fraction of the gap: overall R² +0.19 (0.533->0.726), V_mag R² more than tripled
+(0.156->0.485, MAE=0.0052 pu, RMSE=0.0112 pu). Adam alone reached val_total=0.496; the subsampled L-BFGS polish improved
+it slightly further to 0.486. Physics residual on the test set: mean=26.9, median=21.7, p95=61.3 (in the same P/Q-squared
+units as the other grids' reports -- not independently re-normalized here).
+
+This confirms data-insufficiency was a real, substantial contributor -- but IEEE300 still does not fit as well as
+IEEE118 (R²=0.9886) at this sample count, so the twin is improved, not resolved. The open question from the original
+report (more epochs and/or capacity) still stands as a possible next step; it was not attempted here per the user's
+explicit choice to isolate the data fix first before stacking a capacity/width-depth change on top of it.
+
+**Still not recommended to proceed with the IEEE300 attack pipeline (dilution-curve point, objective 11)** -- R²=0.726
+is a meaningful improvement but well short of the ~0.95+ the other three grids reach; attacking a twin that still misses
+~27% of test variance would not produce a result comparable to the other grids' attack work.

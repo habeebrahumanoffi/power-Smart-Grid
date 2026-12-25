@@ -35,7 +35,12 @@ N_SAMPLES = {
     "ieee14": 3000,
     "ieee39": 3000,
     "ieee118": 2500,
-    "ieee300": 2500,
+    # Stage 6.4 retune (2026-12-25): 2500 gave a train/output-dim ratio of
+    # only ~3.0 (IEEE300 has 600 output dims, vs IEEE118's 236), well below
+    # every other grid's ratio (IEEE118 ~7.65, IEEE39 ~28, IEEE14 ~77) --
+    # the likely cause of the twin's 0.53 R^2. 6500 targets a ~7.8 ratio,
+    # matching IEEE118's own (successful) ratio.
+    "ieee300": 6500,
 }
 
 
