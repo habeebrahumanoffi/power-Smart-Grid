@@ -74,8 +74,10 @@ units as the other grids' reports -- not independently re-normalized here).
 
 This confirms data-insufficiency was a real, substantial contributor -- but IEEE300 still does not fit as well as
 IEEE118 (R²=0.9886) at this sample count, so the twin is improved, not resolved. The open question from the original
-report (more epochs and/or capacity) still stands as a possible next step; it was not attempted here per the user's
-explicit choice to isolate the data fix first before stacking a capacity/width-depth change on top of it.
+report (more epochs and/or capacity) was deliberately not attempted here, to isolate the data fix first; asked
+explicitly afterward whether to pursue a capacity/width-depth sweep next (the same treatment applied to IEEE118 in
+Stage 6.1), **the user chose to leave it here** (2026-12-25). The IEEE300 twin's end state for this program is
+therefore R²=0.726 -- improved from the original 0.533, not closed to parity with the other 3 grids.
 
 **Still not recommended to proceed with the IEEE300 attack pipeline (dilution-curve point, objective 11)** -- R²=0.726
 is a meaningful improvement but well short of the ~0.95+ the other three grids reach; attacking a twin that still misses
