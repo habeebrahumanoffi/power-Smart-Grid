@@ -9,3 +9,9 @@ reports/v2_stage3/_test/
 reports/v2_population/locks/
 v2/phase_c_defenses/checkpoints/*_resume.pt*
 reports/v2_stage5/kaggle_bundle/
+
+# IEEE300 raw CSVs regenerate via data/generate_datasets.py and exceed GitHub's
+# 100MB file limit at 6500 samples; the derived splits/*.npz files are tracked instead
+data/processed/ieee300/operating_conditions.csv
+data/processed/ieee300/operating_conditions_clean.csv
+data/processed/ieee300/operating_conditions_features.csv
